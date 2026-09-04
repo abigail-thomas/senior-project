@@ -2,7 +2,7 @@ from django.db import models
 
 # Create your models here.
 # City model
-class City(models.City):
+class City(models.Model):
     '''
     Telling django what to store about each city -
     city code, city name, city's state
@@ -21,7 +21,14 @@ class City(models.City):
     INTPTLONG - longitude
     '''
 
-    return null
+    city_ID = models.CharField(max_length=5, unique=True)
+    name = models.CharField(max_length=200)
+    state = models.CharField(max_length=20)
+    is_metro = models.BooleanField()
+    lat = models.FloatField()
+    long = models.FloatField()
+
+
 
 # After making any edits to a field, run 'makemigrations'
 
