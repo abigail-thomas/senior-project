@@ -24,9 +24,10 @@ function CityLookup() {
         loadCities();
     }, [])
 
+    {/* filtering the drop down and limiting to top 10 results*/}
     const filteredCities = cities.filter((city) =>
-        city.name.toLowerCase().includes(query.toLowerCase())
-    )
+        city.name.toLowerCase().startsWith(query.toLowerCase())
+    ).slice(0, 10)
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -59,6 +60,7 @@ function CityLookup() {
             <div className="mx-auto p-4">
                 <form className="grid grid-row grid-cols-4 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
 
+                    <div className="relative row-2 col-span-4">
 
                     {/* the city searching*/}
                     <input
@@ -117,6 +119,7 @@ function CityLookup() {
                         className="row-2 col-span-2 btn"
                     >Analyze Costs</button>
 
+                    </div>
                 </form>
 
             </div>
