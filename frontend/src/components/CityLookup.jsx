@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 
 function CityLookup() {
 
@@ -7,25 +7,45 @@ function CityLookup() {
     it's not a static value, basically a var
     */
 
-    let [city, setCity] = useState("");
-    let [currency, setCurrency] = useState("USD");
+    let [query, setQuery] = useState(""); // what the user types to filter the dropdown
+    let [cities, setCities] = useState([]); // list of cities from django that user selects from
+    let [selectedCity, setSelectedCity] = useState(""); // what the user actually selects
+    let [currency, setCurrency] = useState("USD"); // if we are only doing US cities we may be able to remove this
     let [results, setResults] = useState(null);
-    let [hasSearched, setHasSearched] = useState(false);
+    // let [hasSearched, setHasSearched] = useState(false);
+
+    useEffect(() => {
+        async function loadCities() {
+            const res = await fetch("http://127.0.0.1:8000/api/cities");
+            const data = await res.json();
+
+            setCities(data);
+        }
+        loadCities();
+    }, [])
+
+    const filteredCities = cities.filter((city) =>
+        city.name.toLowerCase().includes(query.toLowerCase())
+    )
 
     async function handleSubmit(e) {
         e.preventDefault();
 
+        if (!selectedCity.length) {
+            return
+        }
+
         {/* api fetch in here w {city} and {currency} */}
         const res = await fetch(
-            `http://127.0.0.1:8000/api/cost-of-living/?city=${city}&currency=${currency}`
+            `http://127.0.0.1:8000/api/cost-of-living/?city=${encodeURIComponent(selectedCity.name)}&currency=${currency}`
         );
         const data = await res.json();
 
         setResults(data);
 
-        setHasSearched(true);
+        // setHasSearched(true);
 
-        console.log("city: ", city);
+        console.log("city: ", selectedCity);
         console.log("currency: ", currency);
 
         console.log(data);
@@ -38,12 +58,44 @@ function CityLookup() {
             {/* form for cities */}
             <div className="mx-auto p-4">
                 <form className="grid grid-row grid-cols-4 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
-                    <select
-                        onChange={(e) => setCity(e.target.value)}
+
+
+                    {/* the city searching*/}
+                    <input
+                        type="text"
+                        value={query}
+                        onChange={(e) => {
+                            setQuery(e.target.value);
+                            setSelectedCity(null)}}
+                        placeholder="Enter city"
                         required
                         className="row-1 col-span-4 w-full p-4 rounded-xl bg-white"
                     />
-                    {/* style this later w a plugin or somethign i think */}
+
+                    {/* city dropdown */}
+                    {query && !selectedCity && (
+                        <div className="absolute z-10 w-full mt-2 bg-white rounded-xl shadow-lg overflow-hidden">
+                            {filteredCities.length > 0 ? (
+                                filteredCities.map((city) => (
+                                    <button
+                                        type="button"
+                                        key={city.id}
+                                        onClick={() => {
+                                            setSelectedCity(city)
+                                            setQuery(city.name) }}
+                                        className="block w-full text-left px-4 py-3 hover:bg-gray-100" >
+                                        {city.name}
+                                    </button>
+                                ))
+                            ) : (
+                                <div className="text-gray">
+                                    No cities matching that search
+                                </div>
+                            )}
+                            </div>
+                    )}
+
+
                     <select className="row-2 text-text col-span-2 p-2 rounded-xl bg-white"
                             name="currency"
                             id="currency"
@@ -59,6 +111,7 @@ function CityLookup() {
 
 
                     </select>
+
                     <button
                         type="submit"
                         className="row-2 col-span-2 btn"

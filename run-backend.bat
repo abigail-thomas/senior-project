@@ -1,5 +1,5 @@
 @echo off
-REM Double-click in Explorer to start the Django dev server.
+REM run backend on Windows (AI did this)
 cd /d "%~dp0backend" || exit /b 1
 
 if not exist "venv\Scripts\python.exe" (

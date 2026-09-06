@@ -1,5 +1,5 @@
 @echo off
-REM Double-click in Explorer to start the Vite dev server.
+REM run frontend on windows (AI did this)
 cd /d "%~dp0frontend" || exit /b 1
 
 if not exist node_modules call npm install
