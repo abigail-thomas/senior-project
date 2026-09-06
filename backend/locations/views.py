@@ -1,6 +1,6 @@
 import requests
 from django.shortcuts import render
-
+from .models import City
 # Create your views here.
 from django.http import JsonResponse
 
@@ -19,5 +19,5 @@ def cost_of_living(request):
 
 # cities endpoint
 def cities(request):
-    queries = Cities.objects.order_by("name").values("name", "state")
+    queries = City.objects.order_by("name").values("id", "name", "state")
     return JsonResponse(list(queries), safe=False)

@@ -1,3 +1,9 @@
+# imports python's OS utilities and django
+import os
+import django
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+django.setup() # initialize django for this file
+
 import csv # built-in py tool kit for reading data files arranged in rows and columns
 from locations.models import City
 
