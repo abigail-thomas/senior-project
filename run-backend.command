@@ -1,5 +1,5 @@
 #!/bin/bash
-# Double-click in Finder to start the Django dev server.
+# short cut to run the backend (AI did this)
 cd "$(dirname "$0")/backend" || exit 1
 
 if [ ! -x venv/bin/python ]; then

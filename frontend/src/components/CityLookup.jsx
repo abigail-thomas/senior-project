@@ -38,10 +38,7 @@ function CityLookup() {
             {/* form for cities */}
             <div className="mx-auto p-4">
                 <form className="grid grid-row grid-cols-4 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
-                    <input
-                        type="text"
-                        placeholder="Enter city (e.g. 'Tampa', 'London', 'Kyoto')"
-                        value={city}
+                    <select
                         onChange={(e) => setCity(e.target.value)}
                         required
                         className="row-1 col-span-4 w-full p-4 rounded-xl bg-white"

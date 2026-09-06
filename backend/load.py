@@ -2,7 +2,7 @@ import csv # built-in py tool kit for reading data files arranged in rows and co
 from locations.models import City
 
 city_data_file = open("locations/data/2023_Gaz_cbsa_national.txt", encoding="utf-8")
-# reader is an object, fieldnames is an attribute -- from the csv module
+# reader is an object
 reader = csv.DictReader(city_data_file, delimiter="\t" )
 
 for row in reader:

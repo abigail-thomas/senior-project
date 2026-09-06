@@ -4,6 +4,7 @@ from django.shortcuts import render
 # Create your views here.
 from django.http import JsonResponse
 
+# cost of living endpoint
 def cost_of_living(request):
     city = request.GET.get("city")
     currency = request.GET.get("currency")
@@ -15,3 +16,8 @@ def cost_of_living(request):
     data = response.json()
     # set safe to false so we can return a list, not a dict
     return JsonResponse(data, safe=False)
+
+# cities endpoint
+def cities(request):
+    queries = Cities.objects.order_by("name").values("name", "state")
+    return JsonResponse(list(queries), safe=False)
