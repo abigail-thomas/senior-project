@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import {useEffect, useState} from 'react'
 
 function CityLookup() {
 
@@ -7,28 +7,50 @@ function CityLookup() {
     it's not a static value, basically a var
     */
 
-    let [city, setCity] = useState("");
-    let [currency, setCurrency] = useState("USD");
+    let [query, setQuery] = useState(""); // what the user types to filter the dropdown
+    let [cities, setCities] = useState([]); // list of cities from django that user selects from
+    let [selectedCity, setSelectedCity] = useState(null); // what the user actually selects
+    // let [currency, setCurrency] = useState("USD"); // if we are only doing US cities we may be able to remove this
     let [results, setResults] = useState(null);
-    let [hasSearched, setHasSearched] = useState(false);
+    // let [hasSearched, setHasSearched] = useState(false);
+
+    useEffect(() => {
+        async function loadCities() {
+            const res = await fetch("http://127.0.0.1:8000/api/cities");
+            const data = await res.json();
+
+            setCities(data);
+        }
+        loadCities();
+    }, [])
+
+    {/* filtering the drop down and limiting to top 10 results*/}
+    const filteredCities = cities.filter((city) =>
+        city.name.toLowerCase().startsWith(query.toLowerCase())
+    ).slice(0, 10)
 
     async function handleSubmit(e) {
         e.preventDefault();
 
+        if (!selectedCity) {
+            return
+        }
+
         {/* api fetch in here w {city} and {currency} */}
         const res = await fetch(
-            `http://127.0.0.1:8000/api/cost-of-living/?city=${city}&currency=${currency}`
-        );
+            `http://127.0.0.1:8000/api/cost-of-living/?city_id=${selectedCity.city_ID}`        );
         const data = await res.json();
 
         setResults(data);
 
-        setHasSearched(true);
+        // setHasSearched(true);
 
-        console.log("city: ", city);
-        console.log("currency: ", currency);
+        console.log("city: ", selectedCity);
+        // console.log("currency: ", currency);
 
         console.log(data);
+
+        console.log("here");
     }
 
     return (
@@ -38,15 +60,45 @@ function CityLookup() {
             {/* form for cities */}
             <div className="mx-auto p-4">
                 <form className="grid grid-row grid-cols-4 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
+
+                    <div className="relative row-2 col-span-4">
+
+                    {/* the city searching*/}
                     <input
                         type="text"
-                        placeholder="Enter city (e.g. 'Tampa', 'London', 'Kyoto')"
-                        value={city}
-                        onChange={(e) => setCity(e.target.value)}
+                        value={query}
+                        onChange={(e) => {
+                            setQuery(e.target.value);
+                            setSelectedCity(null)}}
+                        placeholder="Enter city"
                         required
                         className="row-1 col-span-4 w-full p-4 rounded-xl bg-white"
                     />
-                    {/* style this later w a plugin or somethign i think */}
+
+                    {/* city dropdown */}
+                    {query && !selectedCity && (
+                        <div className="absolute z-10 w-full mt-2 bg-white rounded-xl shadow-lg overflow-hidden">
+                            {filteredCities.length > 0 ? (
+                                filteredCities.map((city) => (
+                                    <button
+                                        type="button"
+                                        key={city.id}
+                                        onClick={() => {
+                                            setSelectedCity(city)
+                                            setQuery(city.name) }}
+                                        className="block w-full text-left px-4 py-3 hover:bg-gray-100" >
+                                        {city.name}
+                                    </button>
+                                ))
+                            ) : (
+                                <div className="text-gray">
+                                    No cities matching that search
+                                </div>
+                            )}
+                            </div>
+                    )}
+
+                        {/* dont need currency anymore }
                     <select className="row-2 text-text col-span-2 p-2 rounded-xl bg-white"
                             name="currency"
                             id="currency"
@@ -61,21 +113,42 @@ function CityLookup() {
                         <option value="THB">฿THB - Thai Baht</option>
 
 
-                    </select>
+                    </select>*/}
+
                     <button
                         type="submit"
                         className="row-2 col-span-2 btn"
                     >Analyze Costs</button>
 
+                    </div>
                 </form>
 
             </div>
 
-            {results && (
-                <pre>
-                {JSON.stringify(results, null, 2)}
-                </pre>
-            )}
+            {/* 100 is the national average baseline
+             so if something is 109.0, it is 9% above the national average
+             if it is 95.00, then its 5% below the national average*/}
+            {results.BEAAPI.Results.Data.map((item) => {
+                if (item.Code === "MARPP-2") {
+                    return <p>Goods: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-3") {
+                    return <p>Housing: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-4") {
+                    return <p>Utilities: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-5") {
+                    return <p>Other Services: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-1") {
+                    return <p>All Items: {item.DataValue}</p>
+                }
+            })}
 
         </div>
     )
