@@ -9,7 +9,7 @@ function CityLookup() {
 
     let [query, setQuery] = useState(""); // what the user types to filter the dropdown
     let [cities, setCities] = useState([]); // list of cities from django that user selects from
-    let [selectedCity, setSelectedCity] = useState(""); // what the user actually selects
+    let [selectedCity, setSelectedCity] = useState(null); // what the user actually selects
     let [currency, setCurrency] = useState("USD"); // if we are only doing US cities we may be able to remove this
     let [results, setResults] = useState(null);
     // let [hasSearched, setHasSearched] = useState(false);
@@ -32,7 +32,7 @@ function CityLookup() {
     async function handleSubmit(e) {
         e.preventDefault();
 
-        if (!selectedCity.length) {
+        if (!selectedCity) {
             return
         }
 
@@ -50,6 +50,8 @@ function CityLookup() {
         console.log("currency: ", currency);
 
         console.log(data);
+
+        console.log("here");
     }
 
     return (

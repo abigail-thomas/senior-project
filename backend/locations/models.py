@@ -28,7 +28,17 @@ class City(models.Model):
     lat = models.FloatField()
     long = models.FloatField()
 
+class CityCost(models.Model):
+    city = models.OneToOneField(City, on_delete=models.CASCADE) # one city has one current cost record
+    year = models.IntegerField()
+    all_items = models.FloatField()
+    goods = models.FloatField()
+    housing = models.FloatField()
+    utilities = models.FloatField()
+    other_services = models.FloatField()
 
+    def __str__(self):
+        return f"{self.city.name} - {self.year}"
 
 # After making any edits to a field, run 'makemigrations'
 
