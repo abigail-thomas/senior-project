@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import organizeCostData from "../utils/organizeCostData.js";
 
 function CityLookup() {
 
@@ -7,10 +8,9 @@ function CityLookup() {
     it's not a static value, basically a var
     */
 
-    let [city, setCity] = useState("");
-    let [currency, setCurrency] = useState("USD");
-    let [results, setResults] = useState(null);
-    let [hasSearched, setHasSearched] = useState(false);
+    const [city, setCity] = useState("");
+    const [currency, setCurrency] = useState("USD");
+    const [organizedResults, setOrganizedResults] = useState(null);
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -21,9 +21,9 @@ function CityLookup() {
         );
         const data = await res.json();
 
-        setResults(data);
+        const organizedData = organizeCostData(data);
 
-        setHasSearched(true);
+        setOrganizedResults(organizedData);
 
         console.log("city: ", city);
         console.log("currency: ", currency);
@@ -69,13 +69,27 @@ function CityLookup() {
 
                 </form>
 
-            </div>
+                {organizedResults && (
+                    <div>
+                        <h2>
+                            Organized Results for {organizedResults.city}
+                        </h2>
 
-            {results && (
-                <pre>
-                {JSON.stringify(results, null, 2)}
-                </pre>
-            )}
+                        <p>
+                            Food items: {organizedResults.categories.food.length}
+                        </p>
+
+                        <p>
+                            Housing items: {organizedResults.categories.housing.length}
+                        </p>
+
+                        <p>
+                            Transportation items: {organizedResults.categories.transportation.length}
+                        </p>
+                    </div>
+                )}
+
+            </div>
 
         </div>
     )
