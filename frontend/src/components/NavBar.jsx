@@ -1,4 +1,12 @@
-function NavBar() {
+import { useNavigate, Link} from 'react-router-dom'
+
+function NavBar({ onSignIn} ) {
+    const navigate = useNavigate()
+
+    const hadndleRedirect = () => {
+        navigate('/auth')
+    }
+
     return (
         <nav className="bg-bg font-gabarito grid grid-cols-3 gap-5 p-4 ">
             <div className="">
@@ -15,7 +23,7 @@ function NavBar() {
             </div>
 
             <div className="flex justify-end">
-                <button className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                <button onClick={hadndleRedirect} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
                     Sign In
                 </button>
             </div>
