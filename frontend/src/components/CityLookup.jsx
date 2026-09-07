@@ -10,7 +10,7 @@ function CityLookup() {
     let [query, setQuery] = useState(""); // what the user types to filter the dropdown
     let [cities, setCities] = useState([]); // list of cities from django that user selects from
     let [selectedCity, setSelectedCity] = useState(null); // what the user actually selects
-    let [currency, setCurrency] = useState("USD"); // if we are only doing US cities we may be able to remove this
+    // let [currency, setCurrency] = useState("USD"); // if we are only doing US cities we may be able to remove this
     let [results, setResults] = useState(null);
     // let [hasSearched, setHasSearched] = useState(false);
 
@@ -38,8 +38,7 @@ function CityLookup() {
 
         {/* api fetch in here w {city} and {currency} */}
         const res = await fetch(
-            `http://127.0.0.1:8000/api/cost-of-living/?city=${encodeURIComponent(selectedCity.name)}&currency=${currency}`
-        );
+            `http://127.0.0.1:8000/api/cost-of-living/?city_id=${selectedCity.city_ID}`        );
         const data = await res.json();
 
         setResults(data);
@@ -47,7 +46,7 @@ function CityLookup() {
         // setHasSearched(true);
 
         console.log("city: ", selectedCity);
-        console.log("currency: ", currency);
+        // console.log("currency: ", currency);
 
         console.log(data);
 
@@ -99,7 +98,7 @@ function CityLookup() {
                             </div>
                     )}
 
-
+                        {/* dont need currency anymore }
                     <select className="row-2 text-text col-span-2 p-2 rounded-xl bg-white"
                             name="currency"
                             id="currency"
@@ -114,7 +113,7 @@ function CityLookup() {
                         <option value="THB">฿THB - Thai Baht</option>
 
 
-                    </select>
+                    </select>*/}
 
                     <button
                         type="submit"
@@ -126,11 +125,30 @@ function CityLookup() {
 
             </div>
 
-            {results && (
-                <pre>
-                {JSON.stringify(results, null, 2)}
-                </pre>
-            )}
+            {/* 100 is the national average baseline
+             so if something is 109.0, it is 9% above the national average
+             if it is 95.00, then its 5% below the national average*/}
+            {results.BEAAPI.Results.Data.map((item) => {
+                if (item.Code === "MARPP-2") {
+                    return <p>Goods: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-3") {
+                    return <p>Housing: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-4") {
+                    return <p>Utilities: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-5") {
+                    return <p>Other Services: {item.DataValue}</p>
+                }
+
+                if (item.Code === "MARPP-1") {
+                    return <p>All Items: {item.DataValue}</p>
+                }
+            })}
 
         </div>
     )
