@@ -1,10 +1,16 @@
 import { useNavigate, Link} from 'react-router-dom'
 
-function NavBar({ onSignIn} ) {
+function NavBar({ onSignIn, isAuthenticated, setIsAuthenticated } ) {
     const navigate = useNavigate()
 
-    const hadndleRedirect = () => {
+    const handleRedirect = () => {
         navigate('/auth')
+    }
+
+    const handleSignOut = () => {
+        localStorage.removeItem('authToken')
+        setIsAuthenticated(false)
+        navigate('/')
     }
 
     return (
@@ -23,9 +29,15 @@ function NavBar({ onSignIn} ) {
             </div>
 
             <div className="flex justify-end">
-                <button onClick={hadndleRedirect} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
-                    Sign In
-                </button>
+                {isAuthenticated ? (
+                    <button onClick={handleSignOut} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                        Sign Out
+                    </button>
+                ) : (
+                    <button onClick={handleRedirect} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                        Sign In
+                    </button>
+                )}
             </div>
         </nav>
     )

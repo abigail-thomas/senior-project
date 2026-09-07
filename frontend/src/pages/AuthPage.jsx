@@ -2,7 +2,7 @@ import NavBar from "../components/NavBar";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-function AuthPage() {
+function AuthPage({ setIsAuthenticated }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
     const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -38,7 +38,7 @@ function AuthPage() {
     }
 
     localStorage.setItem("authToken", data.token)
-    setIsLoggedIn(true)
+    setIsAuthenticated(true)
     console.log("Login successful")
     navigate("/")  
 
@@ -47,7 +47,7 @@ function AuthPage() {
 
     return (
         <>
-        <NavBar/>
+        
         
         <main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
             <section className="mx-auto max-w-md rounded-3xl bg-white p-8 shadow-sm">
@@ -91,7 +91,7 @@ function AuthPage() {
                         Sign in
                     </button>
                 </form>
-                <p>is logged in: {isLoggedIn.toString()}</p>
+                
             </section>
         </main>
         </>
