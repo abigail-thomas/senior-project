@@ -32,12 +32,18 @@ def cost_of_living(request):
     census_url = "https://api.census.gov/data/2024/acs/acs1"
 
     census_params = {
-        "get": "NAME,B25064_001E",
+        "get": "NAME,B25064_001E,B19013_001E,B25105_001E,B25077_001E,B25071_001E",        "in": f"state:{place.place_ID[:2]}",
         "for": f"place:{place.place_ID[2:]}",
         "in": f"state:{place.place_ID[:2]}",
-        "key": CENSUS_API_KEY,
-    }
-
+        "key": CENSUS_API_KEY,    }
+    '''
+    the data we are getting from census
+    B25064_001E → Median gross rent
+    B19013_001E → Median household income
+    B25105_001E → Median monthly housing costs
+    B25077_001E → Median home value
+    B25071_001E → Median gross rent as % of household income
+    '''
     census_response = requests.get(census_url, params=census_params)
 
     print("CENSUS STATUS:", census_response.status_code)
@@ -55,9 +61,12 @@ def cost_of_living(request):
     census_response.raise_for_status()
 
     census_data = census_response.json()
+
     median_rent = int(census_data[1][1])
-
-
+    median_income = int(census_data[1][2])
+    housing_costs = int(census_data[1][3])
+    median_home_value = int(census_data[1][4])
+    rent_as_percent_income = float(census_data[1][5])
 
     # BEA API - this gets us METRO AREAS
     bea_data = None
@@ -101,12 +110,18 @@ def cost_of_living(request):
                 "state": metro.state,
                 "metro_ID": metro.metro_ID,
             },
-            "place": {
+             "place": {
                 "place_ID": place.place_ID,
+                "name": place.name,
+                "state": place.state,
             },
             "bea": bea_data,
             "census": {
                 "median_rent": median_rent,
+                "median_income": median_income,
+                "housing_costs": housing_costs,
+                "median_home_value": median_home_value,
+                "rent_as_percent_income": rent_as_percent_income,
             },
     })
 

@@ -72,6 +72,18 @@ class MetroCost(models.Model):
     def __str__(self):
         return f"{self.metro.name} - {self.year}"
 
+class CensusCost(models.Model):
+    place = models.ForeignKey(
+        City,
+        on_delete=models.CASCADE,
+        related_name="census_costs"
+    )
+    year = models.IntegerField()
+    median_rent = models.FloatField()
+
+    def __str__(self):
+        return f"{self.place.name} - {self.year}"
+
 '''
 After making any edits to a field run:
 python manage.py makemigrations
