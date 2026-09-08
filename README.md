@@ -15,19 +15,24 @@ A personalized cost-of-living and planning platform that helps users determine w
 ## Tech Stack 
 ### Frontend
 - React
+- Vite
 - Tailwind
 
 ### Backend
 - Django
 - Authentication
+- GeoPandas
 
 ### Database
 - SQLite
 
-### APIs & Libraries
-- MapLibre GL JS
-- Cost of Living
-    - @(https://github.com/zackharley/cost-of-living-api)
+### Data Sources
+- **BEA Regional Price Parities** (`Regional` / `MARPP`) — price level index by metro area, where 100 = U.S. national average
+- **U.S. Census ACS 1-Year Estimates** — median gross rent, median household income, median monthly housing costs, median home value, and rent as a percent of income
+- **Census Gazetteer files** — place and CBSA identifiers
+- **Census TIGER/Line shapefiles** — geographic boundaries used to link places to metro areas
+- **MapLibre GL JS
+
 
 ## Post-MVP Ideas
 Future features may include: 
@@ -36,26 +41,39 @@ Future features may include:
 3. Gamification such as streaks and awards
 4. Interactive affordability heat map
 
-## How to Run
-### 1. Clone this repo 
-This project also uses @https://github.com/zackharley/cost-of-living-api 
+## Requirements
+- Python 3.12 or newer (Django 6.1)
+- Node.js 20 or newer (Vite 8)
 
-Clone that repo separately and follow the installation and setup instructions in its README
-### 2. Install the required dependencies
+## How to Run
+### 1. Clone this repo
+
+### 2. Add your API keys to backend/.env
+Both APIs are free and require a key. Request them     
+here:
+- BEA: https://apps.bea.gov/API/signup/
+- Census: https://api.census.gov/data/key_signup.html
+  Create a file at `backend/.env` containing:
+  ```                                                    
+  BEA_API_KEY=your_bea_key                               
+  CENSUS_API_KEY=your_census_key                         
+  ```   
+
+### 3. Install the required dependencies
 
   Navigate to the frontend directory:
 ```bash
   cd frontend
   npm install
 ```
-### 3. Create the virtual environment
+### 4. Create the virtual environment
 
   Navigate to the backend directory:
 ```bash
 cd ../backend
 python -m venv venv
 ```
-### 4. Activate virtual environment
+### 5. Activate virtual environment
 **macOS / Linus:**
   ```bash
     source venv/bin/activate
@@ -64,10 +82,20 @@ python -m venv venv
   ```bash
     source venv/Scripts/activate
   ```
-### 5. Install backend packages
+### 6. Install backend packages
 ```pip install -r requirements.txt```
-   
-### 6. Run the project
+
+### 7. Import the location data
+Run these from the `backend` directory, in this order.
+They read data files by relative path, so the working  
+directory matters.
+  ```bash                                                
+  python imports/import_metros.py                        
+  python imports/import_places.py                        
+  python imports/map_places_to_metros.py                 
+  ```
+
+### 8. Run the project
 **Start the Backend:**
   ```
     python manage.py runserver
