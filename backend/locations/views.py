@@ -44,6 +44,14 @@ def cost_of_living(request):
     print("CENSUS URL:", census_response.url)
     print("CENSUS RESPONSE:", census_response.text)
 
+    # if the city doesnt have 1 year data, return 404
+    # later we can make it so if it doesnt have 1 year data, check if it has 5 year data
+    # (smaller cities might not have the updated 2024 data yet)
+    if not census_response.text:
+        return JsonResponse({
+            "error": "Not enough data available for this location."
+        }, status=404)
+
     census_response.raise_for_status()
 
     census_data = census_response.json()
