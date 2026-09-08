@@ -38,7 +38,8 @@ function CityLookup() {
 
         {/* api fetch in here w {city} and {currency} */}
         const res = await fetch(
-            `http://127.0.0.1:8000/api/cost-of-living/?city_id=${selectedCity.city_ID}`        );
+            `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
+        );
         const data = await res.json();
 
         setResults(data);
@@ -85,9 +86,10 @@ function CityLookup() {
                                         key={city.id}
                                         onClick={() => {
                                             setSelectedCity(city)
-                                            setQuery(city.name) }}
+                                            setQuery(`${city.name}, ${city.state}`)
+                                        }}
                                         className="block w-full text-left px-4 py-3 hover:bg-gray-100" >
-                                        {city.name}
+                                        {city.name}, {city.state}
                                     </button>
                                 ))
                             ) : (

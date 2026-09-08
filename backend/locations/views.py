@@ -10,49 +10,31 @@ load_dotenv()
 
 # cost of living endpoint
 def cost_of_living(request):
-    city_id = request.GET.get("city_id")
-    city = City.objects.get(city_ID=city_id)
+    # BEA metro area
+    # metro_id = request.GET.get("metro_id")
+    # metro = City.objects.get(metro_ID=metro_id)
+
+    # Census city
+    place_id = request.GET.get("place_id")
+    place = City.objects.get(place_ID=place_id)
+
+
+    # get the BEA metro area connected to a census place
+    metro = place.metro_area
+
+
     # currency = request.GET.get("currency")
 
-    API_KEY = os.environ["BEA_API_KEY"]
 
-    # BEA API data
-    url = "https://apps.bea.gov/api/data/"
-
-    # if we wanted to only get metro cities
-    # cities = City.objects.filter(is_metro == 1)
-
-    params = {
-        "UserID": API_KEY,
-        "method": "GetData",
-        "datasetname": "Regional",
-        "TableName": "MARPP",
-        "LineCode": "ALL",
-        "GeoFips": city.city_ID,
-        "Year": "2024",
-        "ResultFormat": "JSON",
-
-    }
-    '''
-    the most updated data is from 2024, we can get 2025 hopefully before presenting
-    2024 → available now
-    2025 → expected December 10, 2026
-    2026 → not available yet
-    '''
-
-    response = requests.get(url, params=params)
-    response.raise_for_status()
-
-    bea_data = response.json()
-
-    # CENSUS API
+    # CENSUS API - this gets us CITIES
     CENSUS_API_KEY = os.environ["CENSUS_API_KEY"]
 
     census_url = "https://api.census.gov/data/2024/acs/acs1"
 
     census_params = {
         "get": "NAME,B25064_001E",
-        "for": f"metropolitan statistical area/micropolitan statistical area:{city.city_ID}",
+        "for": f"place:{place.place_ID[2:]}",
+        "in": f"state:{place.place_ID[:2]}",
         "key": CENSUS_API_KEY,
     }
 
@@ -67,15 +49,68 @@ def cost_of_living(request):
     census_data = census_response.json()
     median_rent = int(census_data[1][1])
 
+
+
+    # BEA API - this gets us METRO AREAS
+    bea_data = None
+
+    if metro.metro_ID:
+
+        API_KEY = os.environ["BEA_API_KEY"]
+
+        bea_url = "https://apps.bea.gov/api/data/"
+
+        # if we wanted to only get metro cities
+        # cities = City.objects.filter(is_metro == 1)
+
+        bea_params = {
+            "UserID": API_KEY,
+            "method": "GetData",
+            "datasetname": "Regional",
+            "TableName": "MARPP",
+            "LineCode": "ALL",
+            "GeoFips": metro.metro_ID,
+            "Year": "2024",
+            "ResultFormat": "JSON",
+
+        }
+        '''
+        the most updated data is from 2024, we can get 2025 hopefully before presenting
+        2024 → available now
+        2025 → expected December 10, 2026
+        2026 → not available yet
+        '''
+
+        bea_response = requests.get(bea_url, params=bea_params)
+        bea_response.raise_for_status()
+
+        bea_data = bea_response.json()
+
     return JsonResponse({
+            "metro": {
+                "id": metro.id,
+                "name": metro.name,
+                "state": metro.state,
+                "metro_ID": metro.metro_ID,
+            },
+            "place": {
+                "place_ID": place.place_ID,
+            },
             "bea": bea_data,
-             "census": {
-                    "median_rent": median_rent,
-                },
+            "census": {
+                "median_rent": median_rent,
+            },
     })
 
 # cities endpoint
+# return the Census places
 def cities(request):
-    queries = City.objects.order_by("name").values("id", "name", "state", "city_ID")
+    # filter out records where place_ID is null
+    queries = City.objects.filter(place_ID__isnull=False).order_by("name").values(
+        "id",
+        "name",
+        "state",
+        "place_ID",
+    )
     return JsonResponse(list(queries), safe=False)
 
