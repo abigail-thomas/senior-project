@@ -15,6 +15,7 @@ def cost_of_living(request):
     # currency = request.GET.get("currency")
 
     API_KEY = os.environ["BEA_API_KEY"]
+
     # BEA API data
     url = "https://apps.bea.gov/api/data/"
 
@@ -42,8 +43,36 @@ def cost_of_living(request):
     response = requests.get(url, params=params)
     response.raise_for_status()
 
-    data = response.json()
-    return JsonResponse(data)
+    bea_data = response.json()
+
+    # CENSUS API
+    CENSUS_API_KEY = os.environ["CENSUS_API_KEY"]
+
+    census_url = "https://api.census.gov/data/2024/acs/acs1"
+
+    census_params = {
+        "get": "NAME,B25064_001E",
+        "for": f"metropolitan statistical area/micropolitan statistical area:{city.city_ID}",
+        "key": CENSUS_API_KEY,
+    }
+
+    census_response = requests.get(census_url, params=census_params)
+
+    print("CENSUS STATUS:", census_response.status_code)
+    print("CENSUS URL:", census_response.url)
+    print("CENSUS RESPONSE:", census_response.text)
+
+    census_response.raise_for_status()
+
+    census_data = census_response.json()
+    median_rent = int(census_data[1][1])
+
+    return JsonResponse({
+            "bea": bea_data,
+             "census": {
+                    "median_rent": median_rent,
+                },
+    })
 
 # cities endpoint
 def cities(request):

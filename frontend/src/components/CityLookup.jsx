@@ -128,27 +128,31 @@ function CityLookup() {
             {/* 100 is the national average baseline
              so if something is 109.0, it is 9% above the national average
              if it is 95.00, then its 5% below the national average*/}
-            {results.BEAAPI.Results.Data.map((item) => {
-                if (item.Code === "MARPP-2") {
-                    return <p>Goods: {item.DataValue}</p>
-                }
+            {results && (
+                <div>
+                    {results.bea.BEAAPI.Results.Data.map((item) => {
+                        if (item.Code === "MARPP-2") {
+                            return <p key={item.Code}>Goods: {item.DataValue}</p>
+                        }
 
-                if (item.Code === "MARPP-3") {
-                    return <p>Housing: {item.DataValue}</p>
-                }
+                        if (item.Code === "MARPP-3") {
+                            return <p key={item.Code}>Housing: {item.DataValue}</p>
+                        }
 
-                if (item.Code === "MARPP-4") {
-                    return <p>Utilities: {item.DataValue}</p>
-                }
+                        if (item.Code === "MARPP-4") {
+                            return <p key={item.Code}>Utilities: {item.DataValue}</p>
+                        }
 
-                if (item.Code === "MARPP-5") {
-                    return <p>Other Services: {item.DataValue}</p>
-                }
+                        if (item.Code === "MARPP-5") {
+                            return <p key={item.Code}>Other Services: {item.DataValue}</p>
+                        }
 
-                if (item.Code === "MARPP-1") {
-                    return <p>All Items: {item.DataValue}</p>
-                }
-            })}
+                        if (item.Code === "MARPP-1") {
+                            return <p key={item.Code}>All Items: {item.DataValue}</p>
+                        }
+                    })}
+                </div>
+            )}
 
         </div>
     )
