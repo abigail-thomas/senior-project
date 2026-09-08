@@ -7,13 +7,13 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup() # initialize django for this file
 
 import csv # built-in py tool kit for reading data files arranged in rows and columns
-from locations.models import City, CityCost
+from locations.models import City
 
 
-# city data
-city_data_file = open("locations/data/2023_Gaz_cbsa_national.txt", encoding="utf-8")
+# metro area data -- BEA
+metro_data_file = open("locations/data/census/2024_Gaz_cbsa_national.txt", encoding="utf-8")
 # reader is an object
-reader = csv.DictReader(city_data_file, delimiter="\t" )
+reader = csv.DictReader(metro_data_file, delimiter="\t" )
 
 for row in reader:
     # "Portland-South Portland, ME Metro Area" -> "Portland-South Portland" + "ME"
@@ -22,7 +22,7 @@ for row in reader:
 
     # call city model
     City.objects.update_or_create(
-        city_ID=row["GEOID"].strip(),
+        metro_ID=row["GEOID"].strip(),
         defaults={
             "name": f"{place}, {state}",
             "state": state,
@@ -32,5 +32,5 @@ for row in reader:
         },
     )
 
-city_data_file.close()
+metro_data_file.close()
 print(City.objects.count())
