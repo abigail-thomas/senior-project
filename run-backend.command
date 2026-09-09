@@ -6,8 +6,9 @@ if [ ! -x venv/bin/python ]; then
   echo "No venv found - creating one..."
   python3 -m venv venv
   venv/bin/pip install --upgrade pip
-  venv/bin/pip install -r requirements.txt
 fi
+
+venv/bin/pip install -q -r requirements.txt
 
 echo "Starting backend (manage.py runserver) in $(pwd)"
 venv/bin/python manage.py runserver

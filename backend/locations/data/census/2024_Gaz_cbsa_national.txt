@@ -1,4 +1,4 @@
-CSAFP	GEOID	NAME	CBSA_TYPE	ALAND	AWATER	ALAND_SQMI	AWATER_SQMI	INTPTLAT	INTPTLONG                                                                                                             
+CSAFP	GEOID	NAME	CBSA_TYPE	ALAND	AWATER	ALAND_SQMI	AWATER_SQMI	INTPTLAT	INTPTLONG
 101	10180	Abilene, TX Metro Area	1	7105669751	36754978	2743.515	14.191	32.452022	-99.718743                                                                                                             
 220	10300	Adrian, MI Micro Area	2	1941553493	30470229	749.638	11.765	41.896022	-84.074356                                                                                                               
 364	10380	Aguadilla, PR Metro Area	1	769383273	354396433	297.061	136.833	18.391555	-67.097202                                                                                                           
