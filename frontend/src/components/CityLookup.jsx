@@ -57,13 +57,13 @@ function CityLookup() {
     return (
         <div className="bg-bg font-gabarito">
             <h1 className="  text-center p-5 text-4xl">Cost of Living</h1>
+            <p className="text-center pb-4">some description text here</p>
 
             {/* form for cities */}
             <div className="mx-auto p-4">
-                <form className="grid grid-row grid-cols-4 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
+                <form className="grid grid-row grid-cols-3 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
 
-                    <div className="relative row-2 col-span-4">
-
+                    <div className="relative row-1 col-span-4 bg-card border rounded-xl">
                     {/* the city searching*/}
                     <input
                         type="text"
@@ -73,7 +73,7 @@ function CityLookup() {
                             setSelectedCity(null)}}
                         placeholder="Enter city"
                         required
-                        className="row-1 col-span-4 w-full p-4 rounded-xl bg-white"
+                        className="row-1 col-span-4 w-full p-4 m-2 rounded-xl bg-bg border"
                     />
 
                     {/* city dropdown */}
@@ -97,8 +97,16 @@ function CityLookup() {
                                     No cities matching that search
                                 </div>
                             )}
-                            </div>
+
+
+
+                        </div>
                     )}
+                        <button
+                            type="submit"
+                            className="row-1 col-span-1 btn"
+                        >Analyze Costs</button>
+
 
                         {/* dont need currency anymore }
                     <select className="row-2 text-text col-span-2 p-2 rounded-xl bg-white"
@@ -117,10 +125,6 @@ function CityLookup() {
 
                     </select>*/}
 
-                    <button
-                        type="submit"
-                        className="row-2 col-span-2 btn"
-                    >Analyze Costs</button>
 
                     </div>
                 </form>
