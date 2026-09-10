@@ -23,6 +23,3 @@ backend/.env
 # OS
 .DS_Store
 Thumbs.db
-
-# FONT AWESOME
-frontend/.npmrc

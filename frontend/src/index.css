@@ -8,7 +8,7 @@
     --color-primary: #2563EB;
     --color-secondary: #14B8A6;
 
-    --color-boarders: #E2E8F0;
+    --color-borders: #E2E8F0;
 
     --color-success: #22C55E;
     --color-warning: #F59E0B;
@@ -19,12 +19,21 @@
     --font-gabarito: "Gabarito", sans-serif;
 }
 
-input:focus, select:focus{
-    outline: none;
+* {
+    border-color: var(--color-borders);
+}
+html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+
 }
 
-* {
-    border-color: var(--color-boarders);
+body {
+    @apply bg-bg m-0 font-gabarito ;
+}
+
+#root {
+    width: 100%;
 }
 
 /* elements */
@@ -38,23 +47,37 @@ h3 {
     @apply text-text-secondary font-semibold text-2xl;
 }
 p {
-    @apply text-text-secondary ;
+    @apply text-text-secondary;
 }
 
-a {
-    @apply text-text-secondary hover:text-primary transition ease-in-out duration-300;
+input {
+    @apply bg-bg rounded-xl border text-text-primary placeholder:text-text-secondary ;
 }
+input:focus, select:focus{
+    outline: none;
+}
+
 
 /* classes */
-.btn {
-    @apply border-solid p-3 rounded-xl bg-primary text-white cursor-pointer hover:bg-secondary transition ease-in-out duration-300
+.link {
+    @apply text-text-secondary text-sm hover:text-primary transition ease-in-out duration-300;
 }
 
+.btn {
+    @apply border-solid py-2 px-4 rounded-xl bg-primary text-white cursor-pointer hover:bg-secondary transition ease-in-out duration-300
+}
+
+/* maybe add a shadow-sm to cards later? or forms or something like that */
 .card {
     @apply bg-card rounded-xl grid grid-flow-row p-4;
 }
 
 .card .material-symbols-outlined{
     @apply text-text-primary
+}
+
+
+.logo {
+    @apply text-text-primary font-bold text-xl;
 }
 

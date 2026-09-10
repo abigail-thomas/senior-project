@@ -55,15 +55,17 @@ function CityLookup() {
     }
 
     return (
-        <div className="bg-bg font-gabarito">
-            <h1 className="  text-center p-5 text-4xl">Cost of Living</h1>
-            <p className="text-center pb-4">some description text here</p>
+        <div className="bg-bg  py-20">
+            <div className="mx-auto max-w-3xl  text-center">
+
+                <h1 className="text-center p-4 ">A hero slogan here</h1>
+                <p className="text-center">some description text here</p>
 
             {/* form for cities */}
-            <div className="mx-auto p-4">
-                <form className="grid grid-row grid-cols-3 xl:w-[50%] mx-auto items-center gap-4" onSubmit={handleSubmit} action="">
+                <form className="flex xl:max-w-3xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
+                      onSubmit={handleSubmit} action="">
 
-                    <div className="relative row-1 col-span-4 bg-card border rounded-xl">
+                    <div className="relative flex-1">
                     {/* the city searching*/}
                     <input
                         type="text"
@@ -73,12 +75,12 @@ function CityLookup() {
                             setSelectedCity(null)}}
                         placeholder="Enter city"
                         required
-                        className="row-1 col-span-4 w-full p-4 m-2 rounded-xl bg-bg border"
+                        className="w-full px-4 py-3"
                     />
 
                     {/* city dropdown */}
                     {query && !selectedCity && (
-                        <div className="absolute z-10 w-full mt-2 bg-white rounded-xl shadow-lg overflow-hidden">
+                        <div className="absolute mt-3 top-full bg-white rounded-xl shadow-lg border">
                             {filteredCities.length > 0 ? (
                                 filteredCities.map((city) => (
                                     <button
@@ -88,12 +90,12 @@ function CityLookup() {
                                             setSelectedCity(city)
                                             setQuery(`${city.name}, ${city.state}`)
                                         }}
-                                        className="block w-full text-left px-4 py-3 hover:bg-gray-100" >
+                                        className="block text-left w-full cursor-pointer px-4 py-3 hover:bg-gray-100" >
                                         {city.name}, {city.state}
                                     </button>
                                 ))
                             ) : (
-                                <div className="text-gray">
+                                <div className="px-4 py-3 text-text-secondary">
                                     No cities matching that search
                                 </div>
                             )}
@@ -102,36 +104,24 @@ function CityLookup() {
 
                         </div>
                     )}
-                        <button
-                            type="submit"
-                            className="row-1 col-span-1 btn"
-                        >Analyze Costs</button>
-
-
-                        {/* dont need currency anymore }
-                    <select className="row-2 text-text col-span-2 p-2 rounded-xl bg-white"
-                            name="currency"
-                            id="currency"
-                            value={currency}
-                            onChange={(event) => setCurrency(event.target.value)}
-                    >
-                        <option value="USD">$USD - US Dollar</option>
-                        <option value="EUR">€EUR - Euro</option>
-                        <option value="GBP">£GBP - British Pound</option>
-                        <option value="JPY">¥JPY - Japanese Yen</option>
-                        <option value="CAD">$CAD - Canadian Dollar</option>
-                        <option value="THB">฿THB - Thai Baht</option>
-
-
-                    </select>*/}
-
 
                     </div>
+
+                    <button
+                        type="submit"
+                        className="btn px-4! py-3!"
+                    >Analyze Costs
+                    </button>
                 </form>
+                <p className="text-center p-4">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
 
-            </div>
 
-            {/* 100 is the national average baseline
+
+                <div className="rounded-xl bg-card border">
+
+
+
+                {/* 100 is the national average baseline
              so if something is 109.0, it is 9% above the national average
              if it is 95.00, then its 5% below the national average*/}
             {results && (
@@ -280,7 +270,8 @@ function CityLookup() {
                     })}
                 </div>
             )}
-
+            </div>
+            </div>
         </div>
     )
 }
