@@ -48,7 +48,6 @@ function AuthPage({ setIsAuthenticated }) {
     return (
         <>
         
-        
         <main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
             <section className="mx-auto max-w-md rounded-3xl bg-white p-8 shadow-sm">
                 <p className="mb-2 text-sm uppercase tracking-[0.2em] text-accent2">
@@ -91,6 +90,11 @@ function AuthPage({ setIsAuthenticated }) {
                         Sign in
                     </button>
                 </form>
+
+                <a
+                    href="/signup"
+                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors hover:text-accent2 focus:outline-none focus:ring-2 focus:ring-accent2/30"
+                >Don't have an account? Sign up here</a>
                 
             </section>
         </main>
