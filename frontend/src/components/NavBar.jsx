@@ -1,4 +1,18 @@
-function NavBar() {
+import { useNavigate, Link} from 'react-router-dom'
+
+function NavBar({ onSignIn, isAuthenticated, setIsAuthenticated } ) {
+    const navigate = useNavigate()
+
+    const handleRedirect = () => {
+        navigate('/auth')
+    }
+
+    const handleSignOut = () => {
+        localStorage.removeItem('authToken')
+        setIsAuthenticated(false)
+        navigate('/')
+    }
+
     return (
         <nav className="bg-white font-gabarito border-b ">
             <div className="mx-auto max-w-6xl flex justify-between items-center gap-6 px-6 py-3">
@@ -17,9 +31,15 @@ function NavBar() {
             </div>
 
             <div className="flex justify-end">
-                <button className="btn">
-                    Sign In
-                </button>
+                {isAuthenticated ? (
+                    <button onClick={handleSignOut} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                        Sign Out
+                    </button>
+                ) : (
+                    <button onClick={handleRedirect} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                        Sign In
+                    </button>
+                )}
             </div>
             </div>
         </nav>
