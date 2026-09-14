@@ -91,8 +91,9 @@ They read data files by relative path, so the working
 directory matters.
   ```bash                                                
 python -m imports.import_metros
-python -m imports/import_places                        
-python -m imports/map_places_to_metros           
+python -m imports.import_places                        
+python -m imports.map_places_to_metros           
+           
   ```
 
 ### 8. Run the project
