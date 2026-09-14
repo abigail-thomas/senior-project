@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react'
+import organizeCostData from "../utils/organizeCostData";
 
 function CityLookup() {
 
@@ -42,7 +43,11 @@ function CityLookup() {
         );
         const data = await res.json();
 
-        setResults(data);
+        const organizedData = organizeCostData(data);
+
+        setResults(organizedData);
+
+        console.log("Organized data:", organizedData);
 
         // setHasSearched(true);
 
@@ -129,7 +134,7 @@ function CityLookup() {
 
                     {/* City */}
                     <h2 className="text-3xl font-bold">
-                        {results.place.name}, {results.place.state}
+                        {results.location.city}, {results.location.state}
                     </h2>
 
                     {/* Census */}
@@ -141,45 +146,37 @@ function CityLookup() {
                         <div className="mt-4 grid grid-cols-2 gap-4">
 
                             <div>
-                                <p className="">Median Rent</p>
+                                <p>Median Rent</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.census.median_rent.toLocaleString()}
+                                    ${results.housing.medianRent.toLocaleString()}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="">
-                                    Median Household Income
-                                </p>
+                                <p>Median Household Income</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.census.median_income.toLocaleString()}
+                                    ${results.housing.medianIncome.toLocaleString()}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="">
-                                    Monthly Housing Costs
-                                </p>
+                                <p>Monthly Housing Costs</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.census.housing_costs.toLocaleString()}
+                                    ${results.housing.monthlyHousingCosts.toLocaleString()}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="">
-                                    Median Home Value
-                                </p>
+                                <p>Median Home Value</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.census.median_home_value.toLocaleString()}
+                                    ${results.housing.medianHomeValue.toLocaleString()}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="">
-                                    Rent as % of Income
-                                </p>
+                                <p>Rent as % of Income</p>
                                 <p className="text-xl font-semibold">
-                                    {results.census.rent_as_percent_income}%
+                                    {results.housing.rentPercentIncome}%
                                 </p>
                             </div>
 
@@ -187,87 +184,36 @@ function CityLookup() {
                     </div>
 
                     <h1>BEA RPP Scores:</h1>
-                    {results.bea.BEAAPI.Results.Data.map((item) => {
-                        if (item.Code === "MARPP-2") {
-                            if (item.DataValue <= 100) {
-                                return (
-                                    <p key={item.Code}>
-                                        Goods: {(100 - item.DataValue).toFixed(2)}% below the national average
-                                    </p>
-                                )
-                            } else {
-                                return (
-                                    <p key={item.Code}>
-                                        Goods: {(item.DataValue - 100).toFixed(2)}% above the national average
-                                    </p>
-                                )
-                            }
-                        }
 
-                        if (item.Code === "MARPP-3") {
-                            if (item.DataValue <= 100) {
-                                return (
-                                    <p key={item.Code}>
-                                        Housing: {(100 - item.DataValue).toFixed(2)}% below the national average
-                                    </p>
-                                )
-                            } else {
-                                return (
-                                    <p key={item.Code}>
-                                        Housing: {(item.DataValue - 100).toFixed(2)}% above the national average
-                                    </p>
-                                )
-                            }
-                        }
+                    <p>
+                        Goods: {Math.abs(results.priceParities.goods - 100).toFixed(2)}%
+                        {results.priceParities.goods <= 100 ? " below" : " above"}
+                        the national average
+                    </p>
 
-                        if (item.Code === "MARPP-4") {
-                            if (item.DataValue <= 100) {
-                                return (
-                                    <p key={item.Code}>
-                                        Utilities: {(100 - item.DataValue).toFixed(2)}% below the national average
-                                    </p>
-                                )
-                            } else {
-                                return (
-                                    <p key={item.Code}>
-                                        Utilities: {(item.DataValue - 100).toFixed(2)}% above the national average
-                                    </p>
-                                )
-                            }
-                        }
+                    <p>
+                        Housing: {Math.abs(results.priceParities.housing - 100).toFixed(2)}%
+                        {results.priceParities.housing <= 100 ? " below" : " above"}
+                        the national average
+                    </p>
 
-                        if (item.Code === "MARPP-5") {
-                            if (item.DataValue <= 100) {
-                                return (
-                                    <p key={item.Code}>
-                                        Other Services: {(100 - item.DataValue).toFixed(2)}% below the national average
-                                    </p>
-                                )
-                            } else {
-                                return (
-                                    <p key={item.Code}>
-                                        Other Services: {(item.DataValue - 100).toFixed(2)}% above the national average
-                                    </p>
-                                )
-                            }
-                        }
+                    <p>
+                        Utilities: {Math.abs(results.priceParities.utilities - 100).toFixed(2)}%
+                        {results.priceParities.utilities <= 100 ? " below" : " above"}
+                        the national average
+                    </p>
 
-                        if (item.Code === "MARPP-1") {
-                            if (item.DataValue <= 100) {
-                                return (
-                                    <p key={item.Code}>
-                                        All Items: {(100 - item.DataValue).toFixed(2)}% below the national average
-                                    </p>
-                                )
-                            } else {
-                                return (
-                                    <p key={item.Code}>
-                                        All Items: {(item.DataValue - 100).toFixed(2)}% above the national average
-                                    </p>
-                                )
-                            }
-                        }
-                    })}
+                    <p>
+                        Other Services: {Math.abs(results.priceParities.otherServices - 100).toFixed(2)}%
+                        {results.priceParities.otherServices <= 100 ? " below" : " above"}
+                        the national average
+                    </p>
+
+                    <p>
+                        All Items: {Math.abs(results.priceParities.allItems - 100).toFixed(2)}%
+                        {results.priceParities.allItems <= 100 ? " below" : " above"}
+                        the national average
+                    </p>
                 </div>
             )}
             </div>
