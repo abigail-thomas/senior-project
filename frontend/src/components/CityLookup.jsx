@@ -78,13 +78,13 @@ function CityLookup() {
 
     return (
         <div className="bg-bg  py-20">
-            <div className="mx-auto max-w-3xl  text-center">
+            <div className="mx-auto max-w-4xl  text-center">
 
                 <h1 className="text-center p-4 ">A hero slogan here</h1>
                 <p className="text-center">some description text here</p>
 
             {/* form for cities */}
-                <form className="flex xl:max-w-3xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
+                <form className="flex xl:max-w-4xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
                       onSubmit={handleSubmit} action="">
 
                     <div className="relative flex-1">
@@ -102,7 +102,7 @@ function CityLookup() {
 
                     {/* city dropdown */}
                     {query && !selectedCity && (
-                        <div className="absolute mt-3 top-full bg-white rounded-xl shadow-lg border">
+                        <div className="absolute mt-3 top-full w-full bg-white rounded-xl shadow-lg border">
                             {filteredCities.length > 0 ? (
                                 filteredCities.map((city) => (
                                     <button

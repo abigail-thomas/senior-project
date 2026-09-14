@@ -90,9 +90,9 @@ Run these from the `backend` directory, in this order.
 They read data files by relative path, so the working  
 directory matters.
   ```bash                                                
-  python imports/import_metros.py                        
-  python imports/import_places.py                        
-  python imports/map_places_to_metros.py                 
+python -m imports.import_metros
+python -m imports/import_places                        
+python -m imports/map_places_to_metros           
   ```
 
 ### 8. Run the project
