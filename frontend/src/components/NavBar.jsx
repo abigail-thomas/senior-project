@@ -32,11 +32,11 @@ function NavBar({ onSignIn, isAuthenticated, setIsAuthenticated } ) {
 
             <div className="flex justify-end">
                 {isAuthenticated ? (
-                    <button onClick={handleSignOut} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                    <button onClick={handleSignOut} className="btn">
                         Sign Out
                     </button>
                 ) : (
-                    <button onClick={handleRedirect} className="px-3 py-2 text-text border-solid border border-secondary rounded-3xl cursor-pointer hover:bg-secondary hover:text-bg transition ease-in-out duration-200">
+                    <button onClick={handleRedirect} className="btn ">
                         Sign In
                     </button>
                 )}

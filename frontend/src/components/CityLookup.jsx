@@ -1,5 +1,6 @@
 import {useEffect, useState} from 'react'
 import organizeCostData from "../utils/organizeCostData";
+import Loader from "./Loader.jsx"
 
 /*
     Some format functions that will really help to keep code looking clean by avoiding repeats.
@@ -34,6 +35,10 @@ function CityLookup() {
     let [results, setResults] = useState(null);
     // let [hasSearched, setHasSearched] = useState(false);
 
+    // for the loading animation -- add credit in the readme
+    let [loading, setLoading] = useState(false);
+    let [error, setError] = useState(null);
+
     useEffect(() => {
         async function loadCities() {
             const res = await fetch("http://127.0.0.1:8000/api/cities");
@@ -55,30 +60,41 @@ function CityLookup() {
         if (!selectedCity) {
             return
         }
+        setLoading(true);
+        setError(null);
+        setResults(null);
+
 
         {/* api fetch in here w {city} and {currency} */}
-        const res = await fetch(
-            `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
-        );
-        const data = await res.json();
+        try {
+            const res = await fetch(
+                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
+            );
+            const data = await res.json();
+            setResults(organizeCostData(data));
+            console.log(data);
 
-        const organizedData = organizeCostData(data);
 
-        setResults(organizedData);
+        } catch (e) {
+            setError("Couldn't load data for that city. Try again.");
+            console.log(e);
+        } finally {
+            setLoading(false);
+        }
+
+        // const organizedData = organizeCostData(data);
+
+        // setResults(organizedData);
 
         // setHasSearched(true);
 
         console.log("city: ", selectedCity);
         // console.log("currency: ", currency);
-
-        console.log(data);
-
-        console.log("here");
     }
 
     return (
-        <div className="bg-bg  py-20">
-            <div className="mx-auto max-w-4xl  text-center">
+
+        <div className={`bg-bg transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
 
                 <h1 className="text-center p-4 ">A hero slogan here</h1>
                 <p className="text-center">some description text here</p>
@@ -122,8 +138,6 @@ function CityLookup() {
                                 </div>
                             )}
 
-
-
                         </div>
                     )}
 
@@ -142,12 +156,16 @@ function CityLookup() {
                 <div className="rounded-xl bg-card border">
 
 
+                    {loading && <Loader city={selectedCity?.name} />}
 
+                    {error && (
+                        <p className="mx-auto max-w-5xl px-6 pb-20 text-danger">{error}</p>
+                    )}
                 {/* 100 is the national average baseline
              so if something is 109.0, it is 9% above the national average
              if it is 95.00, then its 5% below the national average*/}
             {results && (
-                <div className="m-4 p-4 rounded-xl bg-white">
+                <div className="m-4 p-4 rounded-xl bg-white animate-fade-up">
 
                     {/* City */}
                     <h2 className="text-3xl font-bold">
@@ -214,7 +232,7 @@ function CityLookup() {
                 </div>
             )}
             </div>
-            </div>
+
         </div>
     )
 }
