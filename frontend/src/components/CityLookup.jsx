@@ -1,6 +1,25 @@
 import {useEffect, useState} from 'react'
 import organizeCostData from "../utils/organizeCostData";
 
+/*
+    Some format functions that will really help to keep code looking clean by avoiding repeats.
+    These format the data if they pass the data null checks.
+*/
+function formatRPP(value) {
+    if (value == null) {
+        return "Data not available";
+    }
+    return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
+}
+
+function formatDollar(value) {
+    return value != null ? `$${value.toLocaleString()}` : "N/A";
+}
+
+function formatPercent(value) {
+    return value != null ? `${value}%` : "N/A";
+}
+
 function CityLookup() {
 
     /* notes:
@@ -46,8 +65,6 @@ function CityLookup() {
         const organizedData = organizeCostData(data);
 
         setResults(organizedData);
-
-        console.log("Organized data:", organizedData);
 
         // setHasSearched(true);
 
@@ -148,35 +165,35 @@ function CityLookup() {
                             <div>
                                 <p>Median Rent</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.housing.medianRent.toLocaleString()}
+                                    {formatDollar(results.housing.medianRent)}
                                 </p>
                             </div>
 
                             <div>
                                 <p>Median Household Income</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.housing.medianIncome.toLocaleString()}
+                                    {formatDollar(results.housing.medianIncome)}
                                 </p>
                             </div>
 
                             <div>
                                 <p>Monthly Housing Costs</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.housing.monthlyHousingCosts.toLocaleString()}
+                                    {formatDollar(results.housing.monthlyHousingCosts)}
                                 </p>
                             </div>
 
                             <div>
                                 <p>Median Home Value</p>
                                 <p className="text-xl font-semibold">
-                                    ${results.housing.medianHomeValue.toLocaleString()}
+                                    {formatDollar(results.housing.medianHomeValue)}
                                 </p>
                             </div>
 
                             <div>
                                 <p>Rent as % of Income</p>
                                 <p className="text-xl font-semibold">
-                                    {results.housing.rentPercentIncome}%
+                                    {formatPercent(results.housing.rentPercentIncome)}
                                 </p>
                             </div>
 
@@ -185,35 +202,15 @@ function CityLookup() {
 
                     <h1>BEA RPP Scores:</h1>
 
-                    <p>
-                        Goods: {Math.abs(results.priceParities.goods - 100).toFixed(2)}%
-                        {results.priceParities.goods <= 100 ? " below" : " above"}
-                        the national average
-                    </p>
+                    <p>Goods: {formatRPP(results.priceParities.goods)}</p>
 
-                    <p>
-                        Housing: {Math.abs(results.priceParities.housing - 100).toFixed(2)}%
-                        {results.priceParities.housing <= 100 ? " below" : " above"}
-                        the national average
-                    </p>
+                    <p>Housing: {formatRPP(results.priceParities.housing)}</p>
 
-                    <p>
-                        Utilities: {Math.abs(results.priceParities.utilities - 100).toFixed(2)}%
-                        {results.priceParities.utilities <= 100 ? " below" : " above"}
-                        the national average
-                    </p>
+                    <p>Utilities: {formatRPP(results.priceParities.utilities)}</p>
 
-                    <p>
-                        Other Services: {Math.abs(results.priceParities.otherServices - 100).toFixed(2)}%
-                        {results.priceParities.otherServices <= 100 ? " below" : " above"}
-                        the national average
-                    </p>
+                    <p>Other Services: {formatRPP(results.priceParities.otherServices)}</p>
 
-                    <p>
-                        All Items: {Math.abs(results.priceParities.allItems - 100).toFixed(2)}%
-                        {results.priceParities.allItems <= 100 ? " below" : " above"}
-                        the national average
-                    </p>
+                    <p>All Items: {formatRPP(results.priceParities.allItems)}</p>
                 </div>
             )}
             </div>

@@ -22,34 +22,42 @@ function organizeCostData(data) {
             allItems: null,
             otherServices: null,
             utilities: null,
-            housing: null
+            housing: null,
+
+            // Here is the year data if we need it in the future.
+            year: data.bea.BEAAPI.Results.Data[0]?.TimePeriod ?? null
         }
     };
 
-    data.bea.BEAAPI.Results.Data.forEach((item) => {
-        const value = Number(item.DataValue);
+    const beaCodeMap = {
+        "MARPP-1": "allItems",
+        "MARPP-2": "goods",
+        "MARPP-3": "housing",
+        "MARPP-4": "utilities",
+        "MARPP-5": "otherServices"
+    };
 
-        if (item.Description.includes("Goods")) {
-            organizedData.priceParities.goods = value;
+    data.bea.BEAAPI.Results.Data.forEach((item) => {
+        const key = beaCodeMap[item.Code];
+
+        if (!key) {
+            return;
         }
-        else if (item.Description.includes("All items")) {
-            organizedData.priceParities.allItems = value;
+
+        let value = Number(item.DataValue);
+
+        if (item.DataValue === "(NA)" || item.DataValue == null) {
+            value = null;
         }
-        else if (item.Description.includes("Other")) {
-            organizedData.priceParities.otherServices = value;
-        }
-        else if (item.Description.includes("Utilities")) {
-            organizedData.priceParities.utilities = value;
-        }
-        else if (item.Description.includes("Housing")) {
-            organizedData.priceParities.housing = value;
-        }
+
+        organizedData.priceParities[key] = value;
     });
 
     return organizedData;
 }
 
 export default organizeCostData;
+
 
 // function parseCost(value) {
 //     if (value === "" || value == null) {
