@@ -174,7 +174,7 @@ function CityLookup() {
                                 <h2 className="">Housing &amp; Income</h2>
                                 <p>Census ACS 5-year 2019-2024</p>
 
-                                <div className="m-2 p-2 grid grid-cols-3 gap-6">
+                                <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
                                     <div className="card border p-3">
                                         <p className="text-sm! ">Median Rent</p>
                                         <h3>{formatDollar(results.housing.medianRent)}</h3>
