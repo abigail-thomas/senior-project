@@ -23,26 +23,26 @@ def import_places():
             skipinitialspace=True
         )
 
-        # Clean up header names
+        # clean up header names trailing whitespaces
         reader.fieldnames = [
             field.strip()
             for field in reader.fieldnames
         ]
 
         for row in reader:
-            # Clean up values
+            # clean up values
             row = {
                 key: value.strip()
                 for key, value in row.items()
             }
 
-            # Only import Florida for now
+            # only import Florida for now
             if row["USPS"] != "FL":
                 continue
 
             place_id = row["GEOID"]
 
-            # Remove the Census suffix from the name
+            # remove the Census suffix from the name
             name = row["NAME"]
 
             if name.endswith(" city"):
