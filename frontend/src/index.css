@@ -33,6 +33,7 @@
 
 * {
     border-color: var(--color-borders);
+    outline: none;
 }
 html {
     scrollbar-gutter: stable;
@@ -63,7 +64,7 @@ p {
 }
 
 input {
-    @apply bg-bg rounded-xl border text-text-primary placeholder:text-text-secondary ;
+    @apply bg-bg rounded-xl border text-text-primary placeholder:text-text-secondary focus:outline-none;
 }
 input:focus, select:focus{
     outline: none;

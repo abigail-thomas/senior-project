@@ -70,7 +70,7 @@ function AuthPage({ setIsAuthenticated }) {
                             placeholder="Enter your username"
                             autoComplete="username"
                             required
-                            className="w-full rounded-xl border border-secondary/40 bg-bg p-3 text-text shadow-sm placeholder:text-secondary/70 focus:border-primary focus:ring-2 focus:ring-accent2/30"
+                            className="w-full rounded-xl border border-secondary/40 bg-bg p-3 text-text shadow-sm placeholder:text-secondary/70 "
                         />
                     </label>
 
@@ -82,7 +82,7 @@ function AuthPage({ setIsAuthenticated }) {
                             onChange={(e) => setPassword(e.target.value)}
                             autoComplete="current-password"
                             required
-                            className="w-full rounded-xl border border-secondary/40 bg-bg p-3 text-text shadow-sm focus:border-primary focus:ring-2 focus:ring-accent2/30"
+                            className="w-full rounded-xl border border-secondary/40 bg-bg p-3 text-text shadow-sm "
                         />
                     </label>
 
@@ -93,7 +93,7 @@ function AuthPage({ setIsAuthenticated }) {
 
                 <a
                     href="/signup"
-                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors hover:text-accent2 focus:outline-none focus:ring-2 focus:ring-accent2/30"
+                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors hover:text-accent2 focus:outline-none"
                 >Don't have an account? Sign up here</a>
                 
             </section>
