@@ -56,6 +56,7 @@ class City(models.Model):
     lat = models.FloatField()
     long = models.FloatField()
 
+# the BEA RPP scores
 class MetroCost(models.Model):
     metro_area = models.ForeignKey(
             City,
@@ -72,6 +73,7 @@ class MetroCost(models.Model):
     def __str__(self):
         return f"{self.metro.name} - {self.year}"
 
+# actual dollar amounts
 class CensusCost(models.Model):
     place = models.ForeignKey(
         City,
