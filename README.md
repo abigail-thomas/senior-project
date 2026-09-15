@@ -17,6 +17,7 @@ A personalized cost-of-living and planning platform that helps users determine w
 - React
 - Vite
 - Tailwind
+- Utilized 'react-loading-indicators' for loading component
 
 ### Backend
 - Django

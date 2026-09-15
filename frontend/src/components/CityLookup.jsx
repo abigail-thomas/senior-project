@@ -10,7 +10,10 @@ function formatRPP(value) {
     if (value == null) {
         return "Data not available";
     }
-    return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
+    const percent = Math.abs(value - 100).toFixed(2) + "%";
+    const direction = value < 100 ? "below the National average" : "above the National average";
+    return { percent, direction};
+    // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
 }
 
 function formatDollar(value) {
@@ -72,7 +75,6 @@ function CityLookup() {
             );
             const data = await res.json();
             setResults(organizeCostData(data));
-            console.log(data);
 
 
         } catch (e) {
@@ -118,7 +120,7 @@ function CityLookup() {
 
                     {/* city dropdown */}
                     {query && !selectedCity && (
-                        <div className="absolute mt-3 top-full w-full bg-white rounded-xl shadow-lg border">
+                        <div className="absolute mt-3 top-full z-100 w-full bg-white rounded-xl shadow-lg border">
                             {filteredCities.length > 0 ? (
                                 filteredCities.map((city) => (
                                     <button
@@ -151,87 +153,99 @@ function CityLookup() {
                 </form>
                 <p className="text-center p-4">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
 
+            {(loading || error || results) && (
+                <div className="rounded-xl bg-card border mx-auto max-w-6xl">
 
+                {loading && <Loader city={selectedCity?.name} />}
 
-                <div className="rounded-xl bg-card border">
+                {error && (
+                    <p className="mx-auto px-6 pb-20 text-danger">{error}</p>
+                )}
+                {results && (
+                    <>
+                        <h2 className="mt-8 text-center">
+                            {results.location.city}, {results.location.state}
+                        </h2>
 
+                        <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
 
-                    {loading && <Loader city={selectedCity?.name} />}
+                            {/* Census */}
+                            <div className="rounded bg-white p-6 mx-auto">
+                                <h2 className="">Housing &amp; Income</h2>
+                                <p>Census ACS 5-year 2019-2024</p>
 
-                    {error && (
-                        <p className="mx-auto max-w-5xl px-6 pb-20 text-danger">{error}</p>
-                    )}
-                {/* 100 is the national average baseline
-             so if something is 109.0, it is 9% above the national average
-             if it is 95.00, then its 5% below the national average*/}
-            {results && (
-                <div className="m-4 p-4 rounded-xl bg-white animate-fade-up">
-
-                    {/* City */}
-                    <h2 className="text-3xl font-bold">
-                        {results.location.city}, {results.location.state}
-                    </h2>
-
-                    {/* Census */}
-                    <div className="mt-6 rounded-2xl bg-white p-6">
-                        <h3 className="text-2xl font-semibold">
-                            Housing & Income
-                        </h3>
-
-                        <div className="mt-4 grid grid-cols-2 gap-4">
-
-                            <div>
-                                <p>Median Rent</p>
-                                <p className="text-xl font-semibold">
-                                    {formatDollar(results.housing.medianRent)}
-                                </p>
+                                <div className="m-2 p-2 grid grid-cols-3 gap-6">
+                                    <div className="card border p-3">
+                                        <p className="text-sm! ">Median Rent</p>
+                                        <h3>{formatDollar(results.housing.medianRent)}</h3>
+                                    </div>
+                                    <div className="card border p-3 ">
+                                        <p className="text-sm!">Median Household Income</p>
+                                        <h3>{formatDollar(results.housing.medianIncome)}</h3>
+                                    </div>
+                                    <div className="card border p-3 ">
+                                        <p className="text-sm! ">Monthly Housing Costs</p>
+                                        <h3>{formatDollar(results.housing.monthlyHousingCosts)}</h3>
+                                    </div>
+                                    <div className="card border p-3 ">
+                                        <p className="text-sm! ">Median Home Value</p>
+                                        <h3>{formatDollar(results.housing.medianHomeValue)}</h3>
+                                    </div>
+                                    <div className="card border p-3 ">
+                                        <p className="text-sm! ">Rent as % of Income</p>
+                                        <h3>{formatPercent(results.housing.rentPercentIncome)}</h3>
+                                    </div>
+                                    <div className="card border p-3 ">
+                                        <p className="text-sm! ">Average Housing</p>
+                                        <h3>{formatRPP(results.priceParities.housing).percent}</h3>
+                                        <p className="text-xs!">{formatRPP(results.priceParities.housing).direction}</p>
+                                    </div>
+                                </div>
                             </div>
 
-                            <div>
-                                <p>Median Household Income</p>
-                                <p className="text-xl font-semibold">
-                                    {formatDollar(results.housing.medianIncome)}
-                                </p>
-                            </div>
 
-                            <div>
-                                <p>Monthly Housing Costs</p>
-                                <p className="text-xl font-semibold">
-                                    {formatDollar(results.housing.monthlyHousingCosts)}
-                                </p>
-                            </div>
+                            {/* Metro National Avgs
+                                preline components Progress bar might be good
+                            */}
+                            <div className="rounded bg-white p-6 mx-auto">
+                                <h2>National Averages</h2>
+                                <h4>{results.location.metro} Metro Area</h4>
+                                <p>BEA 2024 National Averages</p>
 
-                            <div>
-                                <p>Median Home Value</p>
-                                <p className="text-xl font-semibold">
-                                    {formatDollar(results.housing.medianHomeValue)}
-                                </p>
-                            </div>
+                                <div className="mt-2 grid grid-cols-3 gap-4">
+                                    {/*
+                                    <div className="card">
+                                        <p>Goods</p>
+                                        <p>{formatRPP(results.priceParities.goods)}</p>
+                                    </div>
 
-                            <div>
-                                <p>Rent as % of Income</p>
-                                <p className="text-xl font-semibold">
-                                    {formatPercent(results.housing.rentPercentIncome)}
-                                </p>
+                                     <div className="card">
+                                        <p>Housing</p>
+                                        <p>{formatRPP(results.priceParities.housing)}</p>
+                                    </div>
+
+
+                                    <div className="card">
+                                        <p>Utilities</p>
+                                        <p>{formatRPP(results.priceParities.utilities)}</p>
+                                    </div>
+                                    <div className="card">
+                                        <p>Other Services</p>
+                                        <p>{formatRPP(results.priceParities.otherServices)}</p>
+                                    </div>
+                                    <div className="card">
+                                        <p>All Items</p>
+                                        <p>{formatRPP(results.priceParities.allItems)}</p>
+                                    </div>
+                                     */}
+                                </div>
                             </div>
 
                         </div>
-                    </div>
-
-                    <h1>BEA RPP Scores:</h1>
-
-                    <p>Goods: {formatRPP(results.priceParities.goods)}</p>
-
-                    <p>Housing: {formatRPP(results.priceParities.housing)}</p>
-
-                    <p>Utilities: {formatRPP(results.priceParities.utilities)}</p>
-
-                    <p>Other Services: {formatRPP(results.priceParities.otherServices)}</p>
-
-                    <p>All Items: {formatRPP(results.priceParities.allItems)}</p>
-                </div>
-            )}
+                    </>
+                )}
             </div>
+            )}
 
         </div>
     )

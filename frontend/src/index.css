@@ -82,7 +82,7 @@ input:focus, select:focus{
 
 /* maybe add a shadow-sm to cards later? or forms or something like that */
 .card {
-    @apply bg-card rounded-xl grid grid-flow-row p-4 transform ease-in-out hover:scale-102 duration-300;
+    @apply bg-card rounded-xl grid grid-flow-row ;
 }
 
 .card .material-symbols-outlined{
@@ -97,5 +97,10 @@ input:focus, select:focus{
 .icon {
     @apply text-secondary;
 }
+
+.scale {
+    @apply transform ease-in-out hover:scale-102 duration-300;
+}
+
 
 

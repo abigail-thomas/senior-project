@@ -24,7 +24,7 @@ for row in reader:
     City.objects.update_or_create(
         metro_ID=row["GEOID"].strip(),
         defaults={
-            "name": f"{place}, {state}",
+            "name": f"{place}",
             "state": state,
             "is_metro": row["CBSA_TYPE"].strip() == "1",
             "lat": float(row["INTPTLAT"]),
