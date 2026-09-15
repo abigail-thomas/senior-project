@@ -29,10 +29,13 @@ def cost_of_living(request):
     # CENSUS API - this gets us CITIES
     CENSUS_API_KEY = os.environ["CENSUS_API_KEY"]
 
-    census_url = "https://api.census.gov/data/2024/acs/acs1"
+    # grabbing the 5 year data, change the 'acs5' if you want a different year range
+    # 'acs1' = 1 year of data
+    # idk exactly what other ranges are available though so check before :)
+    census_url = "https://api.census.gov/data/2024/acs/acs5"
 
     census_params = {
-        "get": "NAME,B25064_001E,B19013_001E,B25105_001E,B25077_001E,B25071_001E",        "in": f"state:{place.place_ID[:2]}",
+        "get": "NAME,B25064_001E,B19013_001E,B25105_001E,B25077_001E,B25071_001E",
         "for": f"place:{place.place_ID[2:]}",
         "in": f"state:{place.place_ID[:2]}",
         "key": CENSUS_API_KEY,    }
@@ -50,9 +53,7 @@ def cost_of_living(request):
     print("CENSUS URL:", census_response.url)
     print("CENSUS RESPONSE:", census_response.text)
 
-    # if the city doesnt have 1 year data, return 404
-    # later we can make it so if it doesnt have 1 year data, check if it has 5 year data
-    # (smaller cities might not have the updated 2024 data yet)
+    # if the city doesnt have 5 year data, return 404
     if not census_response.text:
         return JsonResponse({
             "error": "Not enough data available for this location."
@@ -71,7 +72,7 @@ def cost_of_living(request):
     # BEA API - this gets us METRO AREAS
     bea_data = None
 
-    if metro.metro_ID:
+    if metro and metro.metro_ID:
 
         API_KEY = os.environ["BEA_API_KEY"]
 

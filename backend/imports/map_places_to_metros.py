@@ -19,6 +19,14 @@ by comparing the geographic shapes of the two datasets
 "Is the geographic shape of Sanford within
 the geographic boundary of Orlando metro area?"
 
+
+We aren't going to use this to map the places to metros for basic data RN,
+bc it has some gaps:
+1. if a city spans multiple metro boundaries, it returns null
+2. if a city is rural and is in no metro boundary
+3. If a city is expensive but low population, it is grouped with smaller, rural areas, skewing the data
+
+We can use these boundaries for a map thing later though I think !!!
 '''
 
 import os

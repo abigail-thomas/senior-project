@@ -79,7 +79,12 @@ class CensusCost(models.Model):
         related_name="census_costs"
     )
     year = models.IntegerField()
-    median_rent = models.FloatField()
+
+    median_rent = models.FloatField(null=True, blank=True)
+    median_income = models.FloatField(null=True, blank=True)
+    housing_costs = models.FloatField(null=True, blank=True)
+    median_home_value = models.FloatField(null=True, blank=True)
+    rent_as_percent_income = models.FloatField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.place.name} - {self.year}"
