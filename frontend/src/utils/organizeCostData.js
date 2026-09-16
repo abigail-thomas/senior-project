@@ -18,40 +18,41 @@ function organizeCostData(data) {
         },
 
         priceParities: {
-            goods: null,
-            allItems: null,
-            otherServices: null,
-            utilities: null,
-            housing: null,
-
+            goods: data.bea?.goods ?? null,
+            allItems: data.bea?.all_items ?? null,
+            otherServices: data.bea?.other_services ?? null,
+            utilities: data.bea?.utilities ?? null,
+            housing: data.bea?.housing ?? null,
+            year: 2024,
             // Here is the year data if we need it in the future.
-            year: data.bea.BEAAPI.Results.Data[0]?.TimePeriod ?? null
+            // year: data.bea.BEAAPI.Results.Data[0]?.TimePeriod ?? null
         }
     };
+    /*  all of this is now done  in the MetroCost import
+        const beaCodeMap = {
+            "MARPP-1": "allItems",
+            "MARPP-2": "goods",
+            "MARPP-3": "housing",
+            "MARPP-4": "utilities",
+            "MARPP-5": "otherServices"
+        };
 
-    const beaCodeMap = {
-        "MARPP-1": "allItems",
-        "MARPP-2": "goods",
-        "MARPP-3": "housing",
-        "MARPP-4": "utilities",
-        "MARPP-5": "otherServices"
-    };
+        data.bea.BEAAPI.Results.Data.forEach((item) => {
+            const key = beaCodeMap[item.Code];
 
-    data.bea.BEAAPI.Results.Data.forEach((item) => {
-        const key = beaCodeMap[item.Code];
+            if (!key) {
+                return;
+            }
 
-        if (!key) {
-            return;
-        }
+            let value = Number(item.DataValue);
 
-        let value = Number(item.DataValue);
+            if (item.DataValue === "(NA)" || item.DataValue == null) {
+                value = null;
+            }
+            organizedData.priceParities[key] = value;
 
-        if (item.DataValue === "(NA)" || item.DataValue == null) {
-            value = null;
-        }
 
-        organizedData.priceParities[key] = value;
-    });
+    }; */
 
     return organizedData;
 }

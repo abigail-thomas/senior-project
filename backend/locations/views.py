@@ -2,7 +2,7 @@ import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import City, CensusCost
+from .models import City, CensusCost, MetroCost
 # Create your views here.
 from dotenv import load_dotenv
 
@@ -37,40 +37,12 @@ def cost_of_living(request):
     rent_as_percent_income = census.rent_as_percent_income
 
 
-    # BEA API - this gets us METRO AREAS
-    bea_data = None
+    # bea data imported in our db
+    metro_cost = None
 
     if metro and metro.metro_ID:
+        metro_cost = MetroCost.objects.filter(metro_area=metro, year=2024).first()
 
-        API_KEY = os.environ["BEA_API_KEY"]
-
-        BEA_URL = "https://apps.bea.gov/api/data/"
-
-        # if we wanted to only get metro cities
-        # cities = City.objects.filter(is_metro == 1)
-
-        bea_params = {
-            "UserID": API_KEY,
-            "method": "GetData",
-            "datasetname": "Regional",
-            "TableName": "MARPP",
-            "LineCode": "ALL",
-            "GeoFips": metro.metro_ID,
-            "Year": "2024",
-            "ResultFormat": "JSON",
-
-        }
-        '''
-        the most updated data is from 2024, we can get 2025 hopefully before presenting
-        2024 → available now
-        2025 → expected December 10, 2026
-        2026 → not available yet
-        '''
-
-        bea_response = requests.get(BEA_URL, params=bea_params)
-        bea_response.raise_for_status()
-
-        bea_data = bea_response.json()
 
     return JsonResponse({
              "metro": {
@@ -84,7 +56,13 @@ def cost_of_living(request):
                 "name": place.name,
                 "state": place.state,
             },
-            "bea": bea_data,
+            "bea": {
+                "all_items": metro_cost.all_items,
+                "goods": metro_cost.goods,
+                "housing": metro_cost.housing,
+                "utilities": metro_cost.utilities,
+                "other_services": metro_cost.other_services,
+            } if metro_cost else None,
             "census": {
                 "median_rent": median_rent,
                 "median_income": median_income,

@@ -8,11 +8,11 @@ import Loader from "./Loader.jsx"
 */
 function formatRPP(value) {
     if (value == null) {
-        return "Data not available";
+        return { percent: "N/A", direction: "Data not available" };
     }
     const percent = Math.abs(value - 100).toFixed(2) + "%";
     const direction = value < 100 ? "below the National average" : "above the National average";
-    return { percent, direction};
+    return { percent, direction };
     // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
 }
 
@@ -57,6 +57,8 @@ function CityLookup() {
         city.name.toLowerCase().startsWith(query.toLowerCase())
     ).slice(0, 10)
 
+
+
     async function handleSubmit(e) {
         e.preventDefault();
 
@@ -66,7 +68,12 @@ function CityLookup() {
         setLoading(true);
         setError(null);
         setResults(null);
+        let organized = null;
 
+        // our data is now stored so lookup time is faster and we dont get to see the cool loader
+        // so im lowk gonna add time minimum so we can still see the loader
+        // set to 3 seconds delay rn
+        const start = Date.now();
 
         {/* api fetch in here w {city} and {currency} */}
         try {
@@ -74,14 +81,21 @@ function CityLookup() {
                 `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
             );
             const data = await res.json();
-            setResults(organizeCostData(data));
+            organized = organizeCostData(data);
 
 
         } catch (e) {
             setError("Couldn't load data for that city. Try again.");
             console.log(e);
         } finally {
+            const elapsed = Date.now() - start;
+            if (elapsed < 3000) {
+                await new Promise(show_results => setTimeout(show_results, 3000 - elapsed));
+            }
             setLoading(false);
+            setResults(organized);
+
+
         }
 
         // const organizedData = organizeCostData(data);
@@ -207,13 +221,14 @@ function CityLookup() {
                             {/* Metro National Avgs
                                 preline components Progress bar might be good
                             */}
+                            {/*
                             <div className="rounded bg-white p-6 mx-auto">
                                 <h2>National Averages</h2>
                                 <h4>{results.location.metro} Metro Area</h4>
                                 <p>BEA 2024 National Averages</p>
 
                                 <div className="mt-2 grid grid-cols-3 gap-4">
-                                    {/*
+
                                     <div className="card">
                                         <p>Goods</p>
                                         <p>{formatRPP(results.priceParities.goods)}</p>
@@ -237,9 +252,9 @@ function CityLookup() {
                                         <p>All Items</p>
                                         <p>{formatRPP(results.priceParities.allItems)}</p>
                                     </div>
-                                     */}
+
                                 </div>
-                            </div>
+                            </div>*/}
 
                         </div>
                     </>
