@@ -71,7 +71,7 @@ function CityLookup() {
 
     useEffect(() => {
         async function loadCities() {
-            const res = await fetch("http://127.0.0.1:8000/api/cities");
+            const res = await fetch("/api/cities");
             const data = await res.json();
 
             setCities(data);
@@ -109,7 +109,7 @@ function CityLookup() {
         {/* api fetch in here w {city} and {currency} */}
         try {
             const res = await fetch(
-                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
+                `/api/cost-of-living/?place_id=${selectedCity.place_ID}`
             );
             const data = await res.json();
             organized = organizeCostData(data);
