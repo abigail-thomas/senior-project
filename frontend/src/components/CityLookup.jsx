@@ -124,8 +124,8 @@ function CityLookup() {
 
         <div className={`bg-bg transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
 
-                <h1 className="text-center p-4 ">New city. New budget.</h1>
-                <p className="text-center">Compare prices between U.S. cities to find cost of your next move.</p>
+            <h1 className="mt-10 text-center p-4 ">New city. New budget.</h1>
+            <p className="text-center">Compare prices between U.S. cities to find cost of your next move.</p>
 
             {/* form for cities */}
                 <form className="flex xl:max-w-4xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
