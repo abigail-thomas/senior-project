@@ -289,10 +289,10 @@ function CityLookup() {
                                     </div>
 
                                 </div>
-                            </div>*/}
+                            </div>*
 
-                        </div>
-                    </>
+                        </div>/}
+                    </div>
 
                                     </div>
                                 </div>
