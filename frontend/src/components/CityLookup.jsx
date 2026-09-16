@@ -63,9 +63,7 @@ function CityLookup() {
     let [query, setQuery] = useState(""); // what the user types to filter the dropdown
     let [cities, setCities] = useState([]); // list of cities from django that user selects from
     let [selectedCity, setSelectedCity] = useState(null); // what the user actually selects
-    // let [currency, setCurrency] = useState("USD"); // if we are only doing US cities we may be able to remove this
     let [results, setResults] = useState(null);
-    // let [hasSearched, setHasSearched] = useState(false);
 
     // for the loading animation -- add credit in the readme
     let [loading, setLoading] = useState(false);
@@ -131,14 +129,7 @@ function CityLookup() {
 
         }
 
-        // const organizedData = organizeCostData(data);
-
-        // setResults(organizedData);
-
-        // setHasSearched(true);
-
         console.log("city: ", selectedCity);
-        // console.log("currency: ", currency);
     }
 
 
@@ -243,7 +234,8 @@ function CityLookup() {
                                         <p className="text-sm! ">Rent as % of Income</p>
                                         <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
                                             {formatPercent(results.housing.rentPercentIncome).percent}
-                                        </h3>                                    </div>
+                                        </h3>
+                                    </div>
                                     <div className="card border p-3 ">
                                         <p className="text-sm!">Metro Housing Price Level</p>
                                         <h3 className={formatRPP(results.priceParities.housing).color} >{formatRPP(results.priceParities.housing).percent}</h3>
@@ -252,78 +244,11 @@ function CityLookup() {
                                 </div>
                             </div>
 
-
-                            {/* Metro National Avgs
-                                preline components Progress bar might be good
-                            */}
-
-                            {/* maybe we dont put thi son home page? it can be in more details or somehting
-                            idk what do y'all think
-
-                            {results.location.metro ? (
-                                <div className="rounded bg-white p-6">
-                                    <h2>National Averages</h2>
-                                    <h4>{results.location.metro} Metro Area</h4>
-                                    <p>BEA 2024 National Averages</p>
-                            {/*
-                            <div className="rounded bg-white p-6 mx-auto">
-                                <h2>National Averages</h2>
-                                <h4>{results.location.metro} Metro Area</h4>
-                                <p>BEA 2024 National Averages</p>
-
-                                <div className="mt-2 grid grid-cols-3 gap-4">
-
-                                    <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
-                                    <div className="card">
-                                        <p>Goods</p>
-                                        <p>{formatRPP(results.priceParities.goods).percent} {formatRPP(results.priceParities.goods).direction}</p>
-                                    </div>
-
-                                     <div className="card">
-                                        <p>Housing</p>
-                                         <p>{formatRPP(results.priceParities.housing).percent} {formatRPP(results.priceParities.housing).direction}</p>
-                                    </div>
-
-
-                                    <div className="card">
-                                        <p>Utilities</p>
-                                        <p>{formatRPP(results.priceParities.utilities).percent} {formatRPP(results.priceParities.utilities).direction}</p>
-                                    </div>
-                                    <div className="card">
-                                        <p>Other Services</p>
-                                        <p>{formatRPP(results.priceParities.otherServices).percent} {formatRPP(results.priceParities.otherServices).direction}</p>
-                                    </div>
-                                    <div className="card">
-                                        <p>All Items</p>
-                                        <p>{formatRPP(results.priceParities.allItems).percent} {formatRPP(results.priceParities.allItems).direction}</p>
-                                    </div>
-
-                                </div>
-                            </div>*
-
-                        </div>/}
-                    </div>
-
-                                    </div>
-                                </div>
-
-                            ) : (
-                                <div className="rounded bg-white p-6 mx-auto">
-                                    <p>
-                                        Price level data isn't published for this area. The BEA only reports
-                                        metro areas, so smaller cities and rural places have no figures.
-                                    </p>
-                                </div>
-                            )}
-                            */}
-
-
                         </div>
 
                      <div className="flex justify-end p-4 pt-0">
                         <button
                             type="button"
-                            onClick=""
                             className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
                         View details
                             <MoveRight className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
