@@ -71,9 +71,9 @@ class MetroCost(models.Model):
     other_services = models.FloatField()
 
     def __str__(self):
-        return f"{self.metro.name} - {self.year}"
+        return f"{self.metro_area.name} - {self.year}"
 
-# actual dollar amounts
+# actual dollar amounts from census places
 class CensusCost(models.Model):
     place = models.ForeignKey(
         City,
@@ -87,6 +87,7 @@ class CensusCost(models.Model):
     housing_costs = models.FloatField(null=True, blank=True)
     median_home_value = models.FloatField(null=True, blank=True)
     rent_as_percent_income = models.FloatField(null=True, blank=True)
+    population = models.FloatField(null=True, blank=True)
 
     def __str__(self):
         return f"{self.place.name} - {self.year}"

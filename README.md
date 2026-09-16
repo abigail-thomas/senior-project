@@ -2,8 +2,13 @@
 **CSC 4899 Senior Project**
 
 **_Authors: Abigail Thomas, Peter Woodard, Trevor Davis_**
+
 ## MVP
-A personalized cost-of-living and planning platform that helps users determine where they can most affordably live based on their income, spending habits, lifestyle preferences, and financial goals.
+A personalized cost-of-living and 
+planning platform that helps users 
+determine where they can most affordably 
+live based on their income, spending habits, 
+lifestyle preferences, and financial goals.
 
 ## Key Features
 1. Personalized Affordability Analysis
@@ -22,17 +27,25 @@ A personalized cost-of-living and planning platform that helps users determine w
 ### Backend
 - Django
 - Authentication
-- GeoPandas
+- GeoPandas (retained for future map rendering; 
+no longer used to link places to metros)
 
 ### Database
 - SQLite
 
 ### Data Sources
-- **BEA Regional Price Parities** (`Regional` / `MARPP`) — price level index by metro area, where 100 = U.S. national average
-- **U.S. Census ACS 1-Year Estimates** — median gross rent, median household income, median monthly housing costs, median home value, and rent as a percent of income
-- **Census Gazetteer files** — place and CBSA identifiers
-- **Census TIGER/Line shapefiles** — geographic boundaries used to link places to metro areas
-- **MapLibre GL JS
+- **U.S. Census ACS 5-Year Estimates (2020–2024)** — median gross rent, median household income, median monthly housing costs, median home value, rent as a percent of income, and total population. The 5-year release is used instead of the 1-year release because 1-year estimates are only published for areas with 65,000+ population, which excludes the majority of U.S. places. The 5-year release covers every place.
+- **BEA Regional Price Parities** (`Regional` / `MARPP`, 2024) — price level index by metro area, where 100 = U.S. national average. Published for metropolitan statistical areas only.
+- **Census Gazetteer files (2024)** — place and CBSA identifiers, names, and coordinates.
+- **Geocorr (Missouri Census Data Center)** — place-to-CBSA crosswalk with population allocation factors, used to link each place to its metro area.
+- **Census TIGER/Line shapefiles (2024)** — geographic boundaries, retained for future map rendering.
+- **MapLibre GL JS**
+
+### Geographic scope
+U.S. states and the District of Columbia.
+ Puerto Rico and the Island Areas are excluded, 
+though the ACS does cover Puerto Rico 
+if the scope is extended later.
 
 
 ## Post-MVP Ideas
@@ -47,6 +60,7 @@ Future features may include:
 - Node.js 20 or newer (Vite 8)
 
 ## How to Run
+
 ### 1. Clone this repo
 
 ### 2. Add your API keys to backend/.env
@@ -67,6 +81,7 @@ here:
   cd frontend
   npm install
 ```
+
 ### 4. Create the virtual environment
 
   Navigate to the backend directory:
@@ -74,6 +89,7 @@ here:
 cd ../backend
 python -m venv venv
 ```
+
 ### 5. Activate virtual environment
 **macOS / Linus:**
   ```bash
@@ -83,6 +99,7 @@ python -m venv venv
   ```bash
     source venv/Scripts/activate
   ```
+
 ### 6. Install backend packages
 ```pip install -r requirements.txt```
 
@@ -90,12 +107,18 @@ python -m venv venv
 Run these from the `backend` directory, in this order.
 They read data files by relative path, so the working  
 directory matters.
+
   ```bash                                                
+python -m imports.import_places
 python -m imports.import_metros
-python -m imports.import_places                        
-python -m imports.map_places_to_metros           
-           
+python -m imports.import_census_costs
+python -m imports.map_places_to_metros
+python -m imports.import_metro_costs 
   ```
+
+`import_census_costs` makes one API call per state
+and writes roughly 32,000 rows, so it takes several minutes.
+All imports use `update_or_create` and are safe to re-run.
 
 ### 8. Run the project
 **Start the Backend:**
