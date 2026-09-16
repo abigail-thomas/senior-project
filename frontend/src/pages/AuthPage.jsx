@@ -48,15 +48,15 @@ function AuthPage({ setIsAuthenticated }) {
     return (
         <>
         
-        <main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
-            <section className="mx-auto max-w-md rounded-3xl bg-white p-8 shadow-sm">
-                <p className="mb-2 text-sm uppercase tracking-[0.2em] text-accent2">
+        <main className="min-h-screen bg-bg px-6 py-12">
+            <section className="mx-auto max-w-md rounded-xl bg-white p-8 shadow-sm">
+                <p className="mb-2 text-sm uppercase tracking-[0.2em] ">
                     Your account
                 </p>
 
-                <h1 className="mb-2 text-4xl">Sign In</h1>
+                <h1 className="mb-2 ">Sign In</h1>
 
-                <p className="mb-8 text-secondary">
+                <p className="mb-8 ">
                     Sign in to continue exploring affordable places to live.
                 </p>
 
