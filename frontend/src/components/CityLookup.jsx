@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react'
+import { MoveRight } from 'lucide-react';
 import organizeCostData from "../utils/organizeCostData";
 import Loader from "./Loader.jsx"
 
@@ -8,11 +9,23 @@ import Loader from "./Loader.jsx"
 */
 function formatRPP(value) {
     if (value == null) {
-        return { percent: "N/A", direction: "Data not available" };
+        return { percent: "N/A", direction: "Data not available" ,             color: "text-text-secondary",};
     }
     const percent = Math.abs(value - 100).toFixed(2) + "%";
     const direction = value < 100 ? "below the National average" : "above the National average";
-    return { percent, direction };
+
+    let color;
+    if (value < 97) {
+        color = "!text-success";
+    } else if (value <= 103) {
+        color = "!text-text-primary";
+    } else if (value <= 110) {
+        color = "!text-warning";
+    } else {
+        color = "!text-danger";
+    }
+
+    return { percent, direction, color};
     // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
 }
 
@@ -21,8 +34,20 @@ function formatDollar(value) {
 }
 
 function formatPercent(value) {
-    return value != null ? `${value}%` : "N/A";
-}
+    if (value == null) {
+        return { percent: "N/A", color: "!text-text-secondary" };
+    }
+
+    let color;
+    if (value < 30) {
+        color = "!text-success";
+    } else if (value <= 50) {
+        color = "!text-warning";
+    } else {
+        color = "!text-danger";
+    }
+
+    return { percent: `${value}%`, color };}
 
 function CityLookup() {
 
@@ -56,8 +81,6 @@ function CityLookup() {
     const filteredCities = cities.filter((city) =>
         city.name.toLowerCase().startsWith(query.toLowerCase())
     ).slice(0, 10)
-
-
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -108,12 +131,13 @@ function CityLookup() {
         // console.log("currency: ", currency);
     }
 
+
     return (
 
         <div className={`bg-bg transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
 
-                <h1 className="text-center p-4 ">A hero slogan here</h1>
-                <p className="text-center">some description text here</p>
+            <h1 className="mt-10 text-center p-4 ">New city. New budget.</h1>
+            <p className="text-center">Compare prices between U.S. cities to find cost of your next move.</p>
 
             {/* form for cities */}
                 <form className="flex xl:max-w-4xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
@@ -168,7 +192,7 @@ function CityLookup() {
                 <p className="text-center p-4">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
 
             {(loading || error || results) && (
-                <div className="rounded-xl bg-card border mx-auto max-w-6xl">
+                <div className="mt-6 rounded-xl bg-card border mx-auto max-w-6xl">
 
                 {loading && <Loader city={selectedCity?.name} />}
 
@@ -176,7 +200,7 @@ function CityLookup() {
                     <p className="mx-auto px-6 pb-20 text-danger">{error}</p>
                 )}
                 {results && (
-                    <>
+                    <div>
                         <h2 className="mt-8 text-center">
                             {results.location.city}, {results.location.state}
                         </h2>
@@ -184,9 +208,9 @@ function CityLookup() {
                         <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
 
                             {/* Census */}
-                            <div className="rounded bg-white p-6 mx-auto">
+                            <div className="rounded bg-white p-6 ">
                                 <h2 className="">Housing &amp; Income</h2>
-                                <p>Census ACS 5-year 2019-2024</p>
+                                <p>Census ACS 2020-2024 data</p>
 
                                 <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
                                     <div className="card border p-3">
@@ -207,11 +231,12 @@ function CityLookup() {
                                     </div>
                                     <div className="card border p-3 ">
                                         <p className="text-sm! ">Rent as % of Income</p>
-                                        <h3>{formatPercent(results.housing.rentPercentIncome)}</h3>
-                                    </div>
+                                        <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
+                                            {formatPercent(results.housing.rentPercentIncome).percent}
+                                        </h3>                                    </div>
                                     <div className="card border p-3 ">
-                                        <p className="text-sm! ">Average Housing</p>
-                                        <h3>{formatRPP(results.priceParities.housing).percent}</h3>
+                                        <p className="text-sm!">Metro Housing Price Level</p>
+                                        <h3 className={formatRPP(results.priceParities.housing).color} >{formatRPP(results.priceParities.housing).percent}</h3>
                                         <p className="text-xs!">{formatRPP(results.priceParities.housing).direction}</p>
                                     </div>
                                 </div>
@@ -221,6 +246,15 @@ function CityLookup() {
                             {/* Metro National Avgs
                                 preline components Progress bar might be good
                             */}
+
+                            {/* maybe we dont put thi son home page? it can be in more details or somehting
+                            idk what do y'all think
+
+                            {results.location.metro ? (
+                                <div className="rounded bg-white p-6">
+                                    <h2>National Averages</h2>
+                                    <h4>{results.location.metro} Metro Area</h4>
+                                    <p>BEA 2024 National Averages</p>
                             {/*
                             <div className="rounded bg-white p-6 mx-auto">
                                 <h2>National Averages</h2>
@@ -229,28 +263,29 @@ function CityLookup() {
 
                                 <div className="mt-2 grid grid-cols-3 gap-4">
 
+                                    <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
                                     <div className="card">
                                         <p>Goods</p>
-                                        <p>{formatRPP(results.priceParities.goods)}</p>
+                                        <p>{formatRPP(results.priceParities.goods).percent} {formatRPP(results.priceParities.goods).direction}</p>
                                     </div>
 
                                      <div className="card">
                                         <p>Housing</p>
-                                        <p>{formatRPP(results.priceParities.housing)}</p>
+                                         <p>{formatRPP(results.priceParities.housing).percent} {formatRPP(results.priceParities.housing).direction}</p>
                                     </div>
 
 
                                     <div className="card">
                                         <p>Utilities</p>
-                                        <p>{formatRPP(results.priceParities.utilities)}</p>
+                                        <p>{formatRPP(results.priceParities.utilities).percent} {formatRPP(results.priceParities.utilities).direction}</p>
                                     </div>
                                     <div className="card">
                                         <p>Other Services</p>
-                                        <p>{formatRPP(results.priceParities.otherServices)}</p>
+                                        <p>{formatRPP(results.priceParities.otherServices).percent} {formatRPP(results.priceParities.otherServices).direction}</p>
                                     </div>
                                     <div className="card">
                                         <p>All Items</p>
-                                        <p>{formatRPP(results.priceParities.allItems)}</p>
+                                        <p>{formatRPP(results.priceParities.allItems).percent} {formatRPP(results.priceParities.allItems).direction}</p>
                                     </div>
 
                                 </div>
@@ -258,6 +293,33 @@ function CityLookup() {
 
                         </div>
                     </>
+
+                                    </div>
+                                </div>
+
+                            ) : (
+                                <div className="rounded bg-white p-6 mx-auto">
+                                    <p>
+                                        Price level data isn't published for this area. The BEA only reports
+                                        metro areas, so smaller cities and rural places have no figures.
+                                    </p>
+                                </div>
+                            )}
+                            */}
+
+
+                        </div>
+
+                     <div className="flex justify-end p-4 pt-0">
+                        <button
+                            type="button"
+                            onClick=""
+                            className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
+                        View details
+                            <MoveRight className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+                        </button>
+                    </div>
+                    </div>
                 )}
             </div>
             )}
