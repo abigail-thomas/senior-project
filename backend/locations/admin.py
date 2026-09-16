@@ -1,3 +1,6 @@
 from django.contrib import admin
+from .models import City, CensusCost, MetroCost
 
-# Register your models here.
+admin.site.register(City)
+admin.site.register(CensusCost)
+admin.site.register(MetroCost)

@@ -74,9 +74,10 @@ def cost_of_living(request):
 
 # cities endpoint
 # return the Census places
+# in order of population alphabetically
 def cities(request):
     # filter out records where place_ID is null
-    queries = City.objects.filter(place_ID__isnull=False).order_by("name").values(
+    queries = City.objects.filter(place_ID__isnull=False).order_by("-census_costs__population", "name").values(
         "id",
         "name",
         "state",

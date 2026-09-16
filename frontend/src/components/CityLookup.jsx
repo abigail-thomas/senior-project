@@ -9,7 +9,11 @@ import Loader from "./Loader.jsx"
 */
 function formatRPP(value) {
     if (value == null) {
-        return { percent: "N/A", direction: "Data not available" ,             color: "text-text-secondary",};
+        return {
+            percent: "N/A",
+            direction: "Data not available" ,
+            color: "text-text-secondary",
+        };
     }
     const percent = Math.abs(value - 100).toFixed(2) + "%";
     const direction = value < 100 ? "below the National average" : "above the National average";
@@ -78,9 +82,15 @@ function CityLookup() {
     }, [])
 
     {/* filtering the drop down and limiting to top 10 results*/}
-    const filteredCities = cities.filter((city) =>
-        city.name.toLowerCase().startsWith(query.toLowerCase())
-    ).slice(0, 10)
+    const filteredCities = cities.filter((city) => {
+        // strip commas and extra spaces from what the user typed
+        const search = query.toLowerCase().replace(/,/g, "").trim();
+
+        // match against "columbia nj" so both parts can be typed
+        const full = `${city.name} ${city.state}`.toLowerCase();
+
+        return full.startsWith(search);
+    }).slice(0, 10)
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -194,7 +204,7 @@ function CityLookup() {
             {(loading || error || results) && (
                 <div className="mt-6 rounded-xl bg-card border mx-auto max-w-6xl">
 
-                {loading && <Loader city={selectedCity?.name} />}
+                {loading && <Loader city={selectedCity} />}
 
                 {error && (
                     <p className="mx-auto px-6 pb-20 text-danger">{error}</p>

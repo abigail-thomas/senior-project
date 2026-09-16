@@ -20,6 +20,10 @@ for row in reader:
     place, state_metro = row["NAME"].split(", ")
     state = state_metro.split(" ")[0] # remove the metro from state
 
+    # skip PR
+    if state == "PR":
+        continue
+
     # call city model
     City.objects.update_or_create(
         metro_ID=row["GEOID"].strip(),

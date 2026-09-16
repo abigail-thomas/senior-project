@@ -16,16 +16,22 @@ from locations.models import City
 
 MAP = "locations/mapping/geocorr_place_cbsa.csv"
 
-# geocorr uses 2020-vintage CBSA codes. The Villages MSA (45540) was
+# geocorr uses 2020-vintage CBSA codes. Ex: The Villages MSA (45540) was
 # renamed and recoded to Wildwood-The Villages (48680) in later delineations.
-CBSA_RECODES = {"45540": "48680"}
+CBSA_RECODES = {
+    "15680": "30500",   # California-Lexington Park -> Lexington Park, MD
+    "17460": "17410",   # Cleveland-Elyria -> Cleveland, OH
+    "39100": "28880",   # Poughkeepsie-Newburgh-Middletown -> Kiryas Joel-Poughkeepsie-Newburgh
+    "45540": "48680",   # The Villages -> Wildwood-The Villages
+}
 
 # best match the city based on population,
 # ex: the Villages spans multiple counties, match it to where it has the greatest population
 best_match = {}
 place_to_cbsa = {}
 
-with open(MAP, newline="", encoding="utf-8") as mapping_file:
+# use latin bc theres some accents on some cities
+with open(MAP, newline="", encoding="latin-1") as mapping_file:
     reader = csv.DictReader(mapping_file)
     next(reader) # theres an extra line in the file to skip (geocorr puts a human-readable header so skip it)
 
@@ -41,7 +47,7 @@ with open(MAP, newline="", encoding="utf-8") as mapping_file:
             continue
 
         place_id = row["state"] + row["place"] # building the place ID
-        cbsa = row["cbsa20"]
+        cbsa = row["cbsa20"].strip()
         cbsa = CBSA_RECODES.get(cbsa, cbsa)   # swap stale codes for current ones
         allocation = float(row["afact"]) # place size category-to-metro division code allocation factor
 
@@ -76,4 +82,4 @@ for place in City.objects.filter(place_ID__isnull=False):
     place.save() # saves changes to db
 
 print(f"{mapped_to_metro} places mapped to a metro")
-
+print(f"{missing_metro} places with a CBSA code we don't have")

@@ -8,7 +8,6 @@ import csv
 
 from locations.models import City
 
-
 place_data_file = "locations/data/census/2024_Gaz_place_national.txt"
 
 
@@ -37,7 +36,11 @@ def import_places():
             }
 
             # only import Florida for now
-            if row["USPS"] != "FL":
+            # if row["USPS"] != "FL":
+                # continue
+
+            # remove Puerto Rico
+            if row["USPS"] == "PR":
                 continue
 
             place_id = row["GEOID"]
