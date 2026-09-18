@@ -9,44 +9,8 @@ function getPasswordError(password, username) {
         return "Password must be at least 8 characters long.";
     }
 
-<<<<<<< HEAD
-    try{
-
-        const response = await fetch(
-            "/api/accounts/register/",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    username,
-                    email,
-                    password,
-                }),
-            }
-        )
-
-        const data = await response.json()
-
-        console.log(data)
-
-
-        if (!response.ok) {
-            setError(data.error || "Registration failed.")
-            return
-        }
-
-        localStorage.setItem("authToken", data.token)
-        setIsAuthenticated(true)
-        console.log("Login successful")
-        navigate("/")  
-    } catch {
-        setError("Could not connect to the backend server.");
-=======
     if (/^\d+$/.test(password)) {
         return "Password can't be entirely numeric.";
->>>>>>> develop
     }
 
     if (username && password.toLowerCase().includes(username.toLowerCase())) {
