@@ -7,6 +7,7 @@ from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
+from .models import UserProfile
 
 # Create your views here.
 User = get_user_model()
@@ -18,9 +19,22 @@ def register(request):
     email = request.data.get("email", "").strip()
     password = request.data.get("password", "")
 
+    city_id = request.data.get("city_id")
+    salary = request.data.get("salary")
+
+    eating_out = request.data.get("eating_out", "")
+    transportation = request.data.get("transportation", "")
+    entertainment = request.data.get("entertainment", "")
+
     if not username or not email or not password:
         return Response(
-            {"error": "One or more fields are missing."},
+            {"error": "One or more account fields are missing."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if not city_id or not salary:
+        return Response(
+            {"error": "City and salary are required."},
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -40,22 +54,44 @@ def register(request):
         validate_password(password)
     except ValidationError as error:
         return Response(
-            {"error": "Password does not meet the requirements.", "details": error.messages},
+            {
+                "error": "Password does not meet the requirements.",
+                "details": error.messages
+            },
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    user=User.objects.create_user(
-        username=username, 
-        email=email, 
-        password=password
-    )
+    try:
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
 
-    token = Token.objects.create(user=user)
+        UserProfile.objects.create(
+            user=user,
+            current_city_id=city_id,
+            salary=salary,
+            eating_out=eating_out,
+            transportation=transportation,
+            entertainment=entertainment,
+        )
 
-    return Response(
-        {"token": token.key, "message": "User registered successfully."},
-        status=status.HTTP_201_CREATED,
-    )
+        token = Token.objects.create(user=user)
+
+        return Response(
+            {
+                "token": token.key,
+                "message": "User registered successfully."
+            },
+            status=status.HTTP_201_CREATED,
+        )
+
+    except Exception:
+        return Response(
+            {"error": "Could not create user profile."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
 
 @api_view(["POST"])
 @permission_classes([AllowAny])

@@ -1,5 +1,25 @@
 from django.db import models
-from django.contrib.auth import authenticate
+from django.contrib.auth.models import User
+from locations.models import City
 
-# Create your models here.
+
+class UserProfile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+    current_city = models.ForeignKey(
+        City,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="user_profiles"
+    )
+
+    salary = models.DecimalField(max_digits=12, decimal_places=2)
+
+    eating_out = models.CharField(max_length=20, blank=True)
+    transportation = models.CharField(max_length=20, blank=True)
+    entertainment = models.CharField(max_length=20, blank=True)
+
+    def __str__(self):
+        return self.user.username
 

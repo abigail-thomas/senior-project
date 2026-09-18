@@ -25,8 +25,18 @@ SECRET_KEY = 'django-insecure-e2^h9ru7d4(@_*-_a2*jt4c#_=x7jmpn_zm1zx3ve1sa85d$#)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+ALLOWED_HOSTS = [
+	"127.0.0.1", 
+	"localhost", 
+	"10.42.0.20",
+	"app.costhunter.online",
+]
 
+CSRF_TRUSTED_ORIGINS = [
+	'http://10.42.0.20',
+	'http://127.0.0.1',
+	'https://app.costhunter.online',
+]
 # Application definition
 
 INSTALLED_APPS = [
