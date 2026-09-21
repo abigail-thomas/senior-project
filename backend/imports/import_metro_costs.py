@@ -1,6 +1,7 @@
 import os
 import django
 import requests
+from django.db import transaction
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
@@ -79,21 +80,22 @@ for bea_code in LINE_CODES:
 saved = 0
 skipped = 0
 
-for metro_id in metro_values:
+with transaction.atomic():
+    for metro_id in metro_values:
 
-    metro = City.objects.filter(metro_ID=metro_id).first()
+        metro = City.objects.filter(metro_ID=metro_id).first()
 
-    if metro == None:
-        skipped += 1
-        continue
+        if metro == None:
+            skipped += 1
+            continue
 
-    MetroCost.objects.update_or_create(
-        metro_area=metro,
-        year=YEAR,
-        defaults=metro_values[metro_id],
-    )
+        MetroCost.objects.update_or_create(
+            metro_area=metro,
+            year=YEAR,
+            defaults=metro_values[metro_id],
+        )
 
-    saved += 1
+        saved += 1
 
 print(f"{saved} saved")
 print(f"{skipped} metros from BEA with no row in our database")

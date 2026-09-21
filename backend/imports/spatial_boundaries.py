@@ -27,7 +27,7 @@ bc it has some gaps:
 3. If a city is expensive but low population, it is grouped with smaller, rural areas, skewing the data
 
 We can use these boundaries for a map thing later though I think !!!
-'''
+
 
 import os
 import django
@@ -63,6 +63,7 @@ place_metros = gpd.sjoin(
 )
 
 # update the DB, connect each place to its metro area
+
 for _, row in place_metros.iterrows():
     place = City.objects.get(
             place_ID=str(row["GEOID_left"])
@@ -75,3 +76,5 @@ for _, row in place_metros.iterrows():
     if metro:
         place.metro_area = metro
         place.save()
+
+'''

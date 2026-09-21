@@ -56,6 +56,9 @@ class City(models.Model):
     lat = models.FloatField()
     long = models.FloatField()
 
+    # the fips code used to identify each county in a state
+    county_fips = models.CharField(max_length=5, null=True, blank=True)
+
 # the BEA RPP scores
 class MetroCost(models.Model):
     metro_area = models.ForeignKey(
@@ -92,10 +95,39 @@ class CensusCost(models.Model):
     def __str__(self):
         return f"{self.place.name} - {self.year}"
 
+# we get the county-level prices from EPI's Family Budget Calculator
+# map this to cities for more data on prices within city
+class CountyCost(models.Model):
+    county_fips = models.CharField(max_length=5)
+    county_name = models.CharField(max_length=100)
+    state = models.CharField(max_length=2)
+    # 1p0c "1 person 0 children" through 2p4c "2 person 4 children"
+    # we can add this as a dropdown later if we want!
+    # or exclude it, but its here
+    family_type = models.CharField(max_length=5)
+    year = models.IntegerField()
+
+    # the data we are obtaining from the EPI export
+    housing = models.FloatField(null=True, blank=True)
+    food = models.FloatField(null=True, blank=True)
+    transportation = models.FloatField(null=True, blank=True)
+    healthcare = models.FloatField(null=True, blank=True)
+    other_necessities = models.FloatField(null=True, blank=True)
+    childcare = models.FloatField(null=True, blank=True)
+    taxes = models.FloatField(null=True, blank=True)
+    total = models.FloatField(null=True, blank=True)
+    median_family_income = models.FloatField(null=True, blank=True)
+
+    class Meta:
+        # no duplicates
+        unique_together = ("county_fips", "family_type", "year")
+
+    def __str__(self):
+        return f"{self.county_name}, {self.state} - {self.family_type}"
+
 '''
 After making any edits to a field run:
-python manage.py makemigrations
-python manage.py migrate
+c
 '''
 
 
