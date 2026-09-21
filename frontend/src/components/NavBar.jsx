@@ -19,9 +19,11 @@ function NavBar({ onSignIn, isAuthenticated, setIsAuthenticated } ) {
                 <div className="flex items-center gap-2">
                     {/* put an icon here and come up w a name for the app*/}
                     <Component className="text-primary"/>
-                    <span className="logo">
+                    <a
+                        href="/"
+                        className="logo">
                         Cost of Living
-                    </span>
+                    </a>
                 </div>
 
 

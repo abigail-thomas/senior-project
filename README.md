@@ -22,6 +22,7 @@ lifestyle preferences, and financial goals.
 - React
 - Vite
 - Tailwind
+- Preline UI open-source Components
 - Utilized 'react-loading-indicators' for loading component
 
 ### Backend

@@ -120,8 +120,8 @@ function CityLookup() {
             console.log(e);
         } finally {
             const elapsed = Date.now() - start;
-            if (elapsed < 3000) {
-                await new Promise(show_results => setTimeout(show_results, 3000 - elapsed));
+            if (elapsed < 2000) {
+                await new Promise(show_results => setTimeout(show_results, 2000 - elapsed));
             }
             setLoading(false);
             setResults(organized);
