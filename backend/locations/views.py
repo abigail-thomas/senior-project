@@ -2,7 +2,7 @@ import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import City, CensusCost, MetroCost
+from .models import City, CensusCost, MetroCost, CountyCost
 # Create your views here.
 from dotenv import load_dotenv
 
@@ -43,6 +43,34 @@ def cost_of_living(request):
     if metro and metro.metro_ID:
         metro_cost = MetroCost.objects.filter(metro_area=metro, year=2024).first()
 
+    # county budget data from EPI
+    county_costs = []
+    county_name = None
+
+    if place.county_fips:
+        # note there are year discrepancies, this was PUBLISHED 2026 but the data is 2025
+        # this data is one year off from the census data, BUT census data should be published early december
+        # we can easily import that updated data...i hope
+        rows = CountyCost.objects.filter(county_fips=place.county_fips, year=2026)
+
+        first = rows.first() # grab the first row since they all have the same county
+        county_name = first.county_name if first else None
+
+
+        for row in rows:
+            county_costs.append({
+                "family_type": row.family_type,
+                "housing": row.housing,
+                "food": row.food,
+                "transportation": row.transportation,
+                "healthcare": row.healthcare,
+                "other_necessities": row.other_necessities,
+                "childcare": row.childcare,
+                "taxes": row.taxes,
+                "total": row.total,
+                "median_family_income": row.median_family_income,
+            })
+
 
     return JsonResponse({
              "metro": {
@@ -69,6 +97,11 @@ def cost_of_living(request):
                 "housing_costs": housing_costs,
                 "median_home_value": median_home_value,
                 "rent_as_percent_income": rent_as_percent_income,
+            },
+            "county": {
+                "county_fips": place.county_fips,
+                "county_name": county_name,
+                "budgets": county_costs,
             },
     })
 
