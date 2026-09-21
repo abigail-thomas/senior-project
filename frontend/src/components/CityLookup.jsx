@@ -71,7 +71,7 @@ function CityLookup() {
 
     useEffect(() => {
         async function loadCities() {
-            const res = await fetch("/api/cities");
+            const res = await fetch("http://127.0.0.1:8000/api/cities");
             const data = await res.json();
 
             setCities(data);
