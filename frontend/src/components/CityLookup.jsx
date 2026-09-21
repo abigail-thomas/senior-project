@@ -109,7 +109,7 @@ function CityLookup() {
         {/* api fetch in here w {city} and {currency} */}
         try {
             const res = await fetch(
-                `/api/cost-of-living/?place_id=${selectedCity.place_ID}`
+                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
             );
             const data = await res.json();
             organized = organizeCostData(data);
