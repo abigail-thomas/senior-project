@@ -29,7 +29,11 @@ function NavBar({ onSignIn, isAuthenticated, setIsAuthenticated } ) {
 
             <div className="flex justify-center gap-6">
                 <a className="link" href="/">Home</a>
-                <a className="link" href="/">Dashboard</a>
+                {isAuthenticated &&
+                    <a className="link" href="/dashboard">Dashboard</a>
+                }
+
+
 
             </div>
 
