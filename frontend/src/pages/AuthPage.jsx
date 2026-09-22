@@ -14,7 +14,7 @@ function AuthPage({ setIsAuthenticated }) {
     event.preventDefault()
 
     const response = await fetch(
-        "/api/accounts/login/",
+        "http://127.0.0.1:8000/api/accounts/login/",
         {
             method: "POST",
             headers: {
