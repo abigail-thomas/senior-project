@@ -91,6 +91,8 @@ class CensusCost(models.Model):
     median_home_value = models.FloatField(null=True, blank=True)
     rent_as_percent_income = models.FloatField(null=True, blank=True)
     population = models.FloatField(null=True, blank=True)
+    affordability_score = models.FloatField(null=True, blank=True)
+
 
     def __str__(self):
         return f"{self.place.name} - {self.year}"
@@ -127,7 +129,9 @@ class CountyCost(models.Model):
 
 '''
 After making any edits to a field run:
-c
+python manage.py makemigrations
+python manage.py migrate
+
 '''
 
 
