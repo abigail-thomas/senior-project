@@ -22,7 +22,7 @@ function NavBar({ onSignIn, isAuthenticated, setIsAuthenticated } ) {
                     <a
                         href="/"
                         className="logo">
-                        Cost of Living
+                        Cost Hunter
                     </a>
                 </div>
 
