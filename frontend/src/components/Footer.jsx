@@ -6,13 +6,13 @@ function Footer() {
                 <div className="flex items-center gap-2">
                     {/* put an icon here */}
                     <p className="text-xs! ">
-                        Cost of Living
+                        Cost Hunter
                     </p>
                 </div>
 
 
                 <div className="flex justify-center gap-6">
-                    <p className="!text-xs">Sources: 2020-2024 U.S. Census Bureau (ACS) & Bureau of Economic Analysis.</p>
+                    <p className="!text-xs">Sources: U.S. Census Bureau, Bureau of Economic Analysis, and the Economic Policy Institute.</p>
                 </div>
 
 
