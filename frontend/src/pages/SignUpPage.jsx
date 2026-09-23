@@ -20,7 +20,7 @@ function getPasswordError(password, username) {
     return "";
 }
 
-function AuthPage({ setIsAuthenticated }) {
+function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     // Current step
     const [step, setStep] = useState(1);
 
@@ -36,6 +36,10 @@ function AuthPage({ setIsAuthenticated }) {
     const [selectedCity, setSelectedCity] = useState(null);
     const [salary, setSalary] = useState("");
 
+    // for the EPI data - users can change this later in profile
+    const [adults, setAdults] = useState("0");
+    const [children, setChildren] = useState("0");
+
     // Spending habits
     const [eatingOut, setEatingOut] = useState("");
     const [transportation, setTransportation] = useState("");
@@ -50,7 +54,7 @@ function AuthPage({ setIsAuthenticated }) {
         async function loadCities() {
             try {
                 const res = await fetch(
-                    "http://127.0.0.1:8000/api/cities"
+                    "http://127.0.0.1:8000/api/cities/"
                 );
 
                 const data = await res.json();
@@ -103,6 +107,10 @@ function AuthPage({ setIsAuthenticated }) {
                 setError("Please enter your annual salary.");
                 return;
             }
+            if (!adults || !children) {
+                setError("Please select your household size.");
+                return;
+            }
         }
 
         setStep(step + 1);
@@ -115,7 +123,7 @@ function AuthPage({ setIsAuthenticated }) {
     }
 
     // Register the user
-    async function handleSubmit(event) {
+    async function handleSubmit(event, skipSpending = false) {
         event.preventDefault();
         setError("");
 
@@ -138,9 +146,11 @@ function AuthPage({ setIsAuthenticated }) {
                         password,
                         city_id: selectedCity.id,
                         salary,
-                        eating_out: eatingOut,
-                        transportation,
-                        entertainment,
+                        adults,
+                        children,
+                        eating_out: skipSpending ? "" : eatingOut,
+                        transportation: skipSpending ? "" : transportation,
+                        entertainment: skipSpending ? "" : entertainment,
                     }),
                 }
             );
@@ -157,6 +167,8 @@ function AuthPage({ setIsAuthenticated }) {
             }
 
             localStorage.setItem("authToken", data.token);
+            localStorage.setItem("username", data.username);
+            setDisplayName(data.username);
             setIsAuthenticated(true);
 
             navigate("/");
@@ -320,7 +332,7 @@ function AuthPage({ setIsAuthenticated }) {
                                     placeholder="Enter your username"
                                     autoComplete="username"
                                     required
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] "
                                 />
                             </label>
 
@@ -334,7 +346,7 @@ function AuthPage({ setIsAuthenticated }) {
                                     placeholder="Enter your email"
                                     autoComplete="email"
                                     required
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B]"
                                 />
                             </label>
 
@@ -349,7 +361,7 @@ function AuthPage({ setIsAuthenticated }) {
                                         placeholder="Create a password"
                                         autoComplete="new-password"
                                         required
-                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pr-11 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pr-11 text-base font-normal text-[#1E293B] shadow-sm "
                                     />
 
                                     <button
@@ -388,7 +400,7 @@ function AuthPage({ setIsAuthenticated }) {
                                         }}
                                         placeholder="Enter your city"
                                         required
-                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] "
                                     />
 
                                     {/* City search results */}
@@ -435,16 +447,61 @@ function AuthPage({ setIsAuthenticated }) {
                                         placeholder="60000"
                                         min="0"
                                         required
-                                        className="w-full appearance-none rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pl-8 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        className="w-full appearance-none rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pl-8 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                     />
                                 </div>
                             </label>
+
+                            <div className="grid gap-4">
+                                <div className="grid gap-2">
+                                    <span className="text-sm font-medium text-[#1E293B]">Adults in household</span>
+
+                                    <div className="flex gap-2">
+                                        {["1", "2"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setAdults(n)}
+                                                className={`h-11 flex-1  btn cursor-pointer ${
+                                                    adults === n
+                                                        ? " bg-secondary! "
+                                                        : " bg-primary!"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="grid gap-2">
+                                    <span className="text-sm font-medium text-[#1E293B]">Children</span>
+
+                                    <div className="flex gap-2">
+                                        {["0", "1", "2", "3", "4"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setChildren(n)}
+                                                className={`h-11 flex-1 btn cursor-pointer ${
+                                                    children === n
+                                                        ? " bg-secondary! "
+                                                        : " bg-primary!"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
 
                             <div className="mt-2 flex gap-3">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="btn flex-1"
+                                    className="btn w-full"
                                 >
                                     Back
                                 </button>
@@ -470,19 +527,14 @@ function AuthPage({ setIsAuthenticated }) {
                                     onChange={(e) =>
                                         setEatingOut(e.target.value)
                                     }
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm 0"
                                 >
                                     <option value="">
                                         Select an option
                                     </option>
-                                    <option value="rarely">Rarely</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="very_often">
-                                        Very Often
-                                    </option>
+                                    <option value="never">Never</option>
+                                    <option value="sometimes">Sometimes</option>
+                                    <option value="daily">Daily</option>
                                 </select>
                             </label>
 
@@ -500,10 +552,7 @@ function AuthPage({ setIsAuthenticated }) {
                                         Select an option
                                     </option>
                                     <option value="never">Never</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
+                                    <option value="sometimes">Sometimes</option>
                                     <option value="daily">Daily</option>
                                 </select>
                             </label>
@@ -521,14 +570,9 @@ function AuthPage({ setIsAuthenticated }) {
                                     <option value="">
                                         Select an option
                                     </option>
-                                    <option value="rarely">Rarely</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="very_often">
-                                        Very Often
-                                    </option>
+                                    <option value="never">Never</option>
+                                    <option value="sometimes">Sometimes</option>
+                                    <option value="daily">Daily</option>
                                 </select>
                             </label>
 
@@ -536,26 +580,26 @@ function AuthPage({ setIsAuthenticated }) {
                                 You can update your spending habits later.
                             </p>
 
-                            <div className="mt-2 flex gap-3">
+                            <div className="mt-2 grid grid-cols-2 gap-3">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="btn flex-1"
+                                    className="btn w-full"
                                 >
                                     Back
                                 </button>
 
                                 <button
                                     type="button"
-                                    onClick={handleSubmit}
-                                    className="flex-1 cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-3 text-base font-medium text-[#64748B] transition hover:bg-[#E2E8F0]"
+                                    onClick={(event) => handleSubmit(event, true)}
+                                    className="w-full cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-2 text-base font-medium text-[#64748B] transition hover:bg-[#E2E8F0]"
                                 >
                                     Skip for now
                                 </button>
 
                                 <button
                                     type="submit"
-                                    className="btn flex-1"
+                                    className="btn col-span-2 w-full"
                                 >
                                     Create Account
                                 </button>
@@ -568,4 +612,4 @@ function AuthPage({ setIsAuthenticated }) {
     );
 }
 
-export default AuthPage;
+export default SignUpPage;

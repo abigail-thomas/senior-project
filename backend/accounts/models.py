@@ -16,6 +16,10 @@ class UserProfile(models.Model):
 
     salary = models.DecimalField(max_digits=12, decimal_places=2)
 
+    # for the EPI data
+    adults = models.IntegerField(default=1)
+    children = models.IntegerField(default=0)
+
     eating_out = models.CharField(max_length=20, blank=True)
     transportation = models.CharField(max_length=20, blank=True)
     entertainment = models.CharField(max_length=20, blank=True)
