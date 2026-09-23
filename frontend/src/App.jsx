@@ -5,6 +5,7 @@ import NavBar from './components/NavBar.jsx'
 import Home from './pages/Home.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
+import ProfilePage from './pages/ProfilePage.jsx'
 import Footer from './components/Footer.jsx'
 
 function App() {
@@ -12,19 +13,42 @@ function App() {
     Boolean(localStorage.getItem('authToken'))
   )
 
+  const [displayName, setDisplayName] = useState(localStorage.getItem('username') || '')
+
   return (
     <BrowserRouter>
     <NavBar 
         isAuthenticated={isAuthenticated}
         setIsAuthenticated={setIsAuthenticated}
+        username={displayName}
+        setUsername={setDisplayName}
     />
 
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/auth" 
-        element={<AuthPage setIsAuthenticated={setIsAuthenticated} />} />
-        <Route path="/signup" 
-        element={<SignUpPage setIsAuthenticated={setIsAuthenticated} />} />
+
+        <Route
+            path="/auth"
+            element={
+                <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
+            }
+        />
+
+        <Route
+            path="/signup"
+            element={
+                <SignUpPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
+            }
+        />
+
+        <Route
+            path="/profile"
+            element={
+                isAuthenticated
+                    ? <ProfilePage setDisplayName={setDisplayName} />
+                    : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
+            }
+        />
       </Routes>
 
       <Footer/>

@@ -20,7 +20,7 @@ function getPasswordError(password, username) {
     return "";
 }
 
-function AuthPage({ setIsAuthenticated }) {
+function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     // Current step
     const [step, setStep] = useState(1);
 
@@ -50,7 +50,7 @@ function AuthPage({ setIsAuthenticated }) {
         async function loadCities() {
             try {
                 const res = await fetch(
-                    "http://127.0.0.1:8000/api/cities"
+                    "http://127.0.0.1:8000/api/cities/"
                 );
 
                 const data = await res.json();
@@ -115,7 +115,7 @@ function AuthPage({ setIsAuthenticated }) {
     }
 
     // Register the user
-    async function handleSubmit(event) {
+    async function handleSubmit(event, skipSpending = false) {
         event.preventDefault();
         setError("");
 
@@ -138,9 +138,9 @@ function AuthPage({ setIsAuthenticated }) {
                         password,
                         city_id: selectedCity.id,
                         salary,
-                        eating_out: eatingOut,
-                        transportation,
-                        entertainment,
+                        eating_out: skipSpending ? "" : eatingOut,
+                        transportation: skipSpending ? "" : transportation,
+                        entertainment: skipSpending ? "" : entertainment,
                     }),
                 }
             );
@@ -157,6 +157,8 @@ function AuthPage({ setIsAuthenticated }) {
             }
 
             localStorage.setItem("authToken", data.token);
+            localStorage.setItem("username", data.username);
+            setDisplayName(data.username);
             setIsAuthenticated(true);
 
             navigate("/");
@@ -444,7 +446,7 @@ function AuthPage({ setIsAuthenticated }) {
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="btn flex-1"
+                                    className="btn w-full"
                                 >
                                     Back
                                 </button>
@@ -475,14 +477,9 @@ function AuthPage({ setIsAuthenticated }) {
                                     <option value="">
                                         Select an option
                                     </option>
-                                    <option value="rarely">Rarely</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="very_often">
-                                        Very Often
-                                    </option>
+                                    <option value="never">Never</option>
+                                    <option value="sometimes">Sometimes</option>
+                                    <option value="daily">Daily</option>
                                 </select>
                             </label>
 
@@ -500,10 +497,7 @@ function AuthPage({ setIsAuthenticated }) {
                                         Select an option
                                     </option>
                                     <option value="never">Never</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
+                                    <option value="sometimes">Sometimes</option>
                                     <option value="daily">Daily</option>
                                 </select>
                             </label>
@@ -521,14 +515,9 @@ function AuthPage({ setIsAuthenticated }) {
                                     <option value="">
                                         Select an option
                                     </option>
-                                    <option value="rarely">Rarely</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="very_often">
-                                        Very Often
-                                    </option>
+                                    <option value="never">Never</option>
+                                    <option value="sometimes">Sometimes</option>
+                                    <option value="daily">Daily</option>
                                 </select>
                             </label>
 
@@ -536,26 +525,26 @@ function AuthPage({ setIsAuthenticated }) {
                                 You can update your spending habits later.
                             </p>
 
-                            <div className="mt-2 flex gap-3">
+                            <div className="mt-2 grid grid-cols-2 gap-3">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="btn flex-1"
+                                    className="btn w-full"
                                 >
                                     Back
                                 </button>
 
                                 <button
                                     type="button"
-                                    onClick={handleSubmit}
-                                    className="flex-1 cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-3 text-base font-medium text-[#64748B] transition hover:bg-[#E2E8F0]"
+                                    onClick={(event) => handleSubmit(event, true)}
+                                    className="w-full cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-2 text-base font-medium text-[#64748B] transition hover:bg-[#E2E8F0]"
                                 >
                                     Skip for now
                                 </button>
 
                                 <button
                                     type="submit"
-                                    className="btn flex-1"
+                                    className="btn col-span-2 w-full"
                                 >
                                     Create Account
                                 </button>
@@ -568,4 +557,4 @@ function AuthPage({ setIsAuthenticated }) {
     );
 }
 
-export default AuthPage;
+export default SignUpPage;
