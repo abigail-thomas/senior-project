@@ -25,6 +25,10 @@ def register(request):
     city_id = request.data.get("city_id")
     salary = request.data.get("salary")
 
+    # EPI data
+    adults = request.data.get("adults", 1)
+    children = request.data.get("children", 0)
+
     eating_out = request.data.get("eating_out", "")
     transportation = request.data.get("transportation", "")
     entertainment = request.data.get("entertainment", "")
@@ -82,6 +86,7 @@ def register(request):
             )
             UserProfile.objects.create(
                 user=user, current_city=city, salary=salary,
+                adults=adults, children=children,
                 eating_out=eating_out, transportation=transportation,
                 entertainment=entertainment,
             )

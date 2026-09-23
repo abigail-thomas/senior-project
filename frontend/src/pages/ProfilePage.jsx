@@ -9,6 +9,12 @@ function ProfilePage({ setDisplayName }) {
     const [selectedCity, setSelectedCity] = useState(null);
 
     const [salary, setSalary] = useState("");
+
+    // EPI needs dis
+    const [adults, setAdults] = useState("1");
+    const [children, setChildren] = useState("0");
+
+
     const [eatingOut, setEatingOut] = useState("");
     const [transportation, setTransportation] = useState("");
     const [entertainment, setEntertainment] = useState("");
@@ -68,6 +74,11 @@ function ProfilePage({ setDisplayName }) {
                 setUsername(data.username);
                 setEmail(data.email);
                 setSalary(data.salary);
+
+                // epi
+                setAdults(String(data.adults));
+                setChildren(String(data.children));
+
                 setEatingOut(data.eating_out);
                 setTransportation(data.transportation);
                 setEntertainment(data.entertainment);
@@ -123,6 +134,8 @@ function ProfilePage({ setDisplayName }) {
                         email,
                         city_id: selectedCity.id,
                         salary,
+                        adults,
+                        children,
                         eating_out: eatingOut,
                         transportation,
                         entertainment,
@@ -162,237 +175,240 @@ function ProfilePage({ setDisplayName }) {
 
     return (
         <main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
-            <section className="mx-auto max-w-3xl">
+            <section className="mx-auto max-w-5xl">
                 <div className="mb-8">
-                    <p className="mb-2 text-sm uppercase tracking-[0.2em] text-secondary">
-                        Your account
-                    </p>
-
-                    <h1 className="mb-2">
-                        Your Profile
-                    </h1>
-
-                    <p className="text-text-secondary">
-                        Manage your account and cost-of-living information.
-                    </p>
+                    <p className="mb-2 text-sm uppercase tracking-[0.2em] text-secondary">Your account</p>
+                    <p className="text-text-secondary">Manage your account and cost-of-living information.</p>
                 </div>
 
-                {error && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-4 text-sm text-danger">
-                        {error}
-                    </p>
-                )}
+                {error && <p className="mb-6 rounded-xl bg-red-50 p-4 text-sm text-danger">{error}</p>}
+                {success && <p className="mb-6 rounded-xl bg-green-50 p-4 text-sm text-success">{success}</p>}
 
-                {success && (
-                    <p className="mb-6 rounded-xl bg-green-50 p-4 text-sm text-success">
-                        {success}
-                    </p>
-                )}
+                <form onSubmit={handleSubmit} className="grid gap-6 md:grid-cols-[240px_minmax(0,1fr)]">
 
-                <form
-                    onSubmit={handleSubmit}
-                    className="grid gap-8"
-                >
-                    {/* Account Information */}
-                    <section className="rounded-xl border border-border bg-white p-6">
-                        <h2 className="mb-2">
-                            Account Information
-                        </h2>
+                    {/* Summary card */}
+                    <aside className="h-fit rounded-xl border border-border bg-white p-5">
+                        {/* TODO: show initials here once we collect first and last names */}
+                        <div className="mb-4 h-12 w-12 rounded-full bg-secondary/15" />
 
-                        <p className="mb-6 text-sm text-text-secondary">
-                            Update the information associated with your account.
-                        </p>
+                        <p className="text-medium">Full Name Here</p>
 
-                        <div className="grid gap-6">
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                Username
+                        <p className="text-sm">{username}</p>
+                        <p className="mb-4 text-sm text-text-secondary">{email}</p>
 
-                                <input
-                                    type="text"
-                                    value={username}
-                                    onChange={(e) =>
-                                        setUsername(e.target.value)
-                                    }
-                                    required
-                                    className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary shadow-sm focus:border-primary focus:ring-2 focus:ring-secondary/30"
-                                />
-                            </label>
-
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                Email
-
-                                <input
-                                    type="email"
-                                    value={email}
-                                    onChange={(e) =>
-                                        setEmail(e.target.value)
-                                    }
-                                    required
-                                    className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary shadow-sm focus:border-primary focus:ring-2 focus:ring-secondary/30"
-                                />
-                            </label>
+                        <div className="grid gap-3 border-t border-border pt-4">
+                            <div>
+                                <p className="text-xs text-text-secondary">Current city</p>
+                                <p className="text-sm">
+                                    {selectedCity ? `${selectedCity.name}, ${selectedCity.state}` : "Not set"}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs text-text-secondary">Salary</p>
+                                <p className="text-sm">
+                                    {salary ? `$${Number(salary).toLocaleString()}` : "Not set"}
+                                </p>
+                            </div>
+                            <div>
+                                <p className="text-xs text-text-secondary">Household</p>
+                                <p className="text-sm">
+                                    {adults} {adults === "1" ? "adult" : "adults"}, {children}{" "}
+                                    {children === "1" ? "child" : "children"}
+                                </p>
+                            </div>
                         </div>
-                    </section>
+                    </aside>
 
-                    {/* Cost of Living Information */}
-                    <section className="rounded-xl border border-border bg-white p-6">
-                        <h2 className="mb-2">
-                            Cost of Living Information
-                        </h2>
+                    {/* Form column */}
+                    <div className="grid gap-6">
 
-                        <p className="mb-6 text-sm text-text-secondary">
-                            This information is used to personalize your
-                            cost-of-living comparisons.
-                        </p>
+                        {/* Account */}
+                        <section className="rounded-xl border border-border bg-white p-6">
+                            <h2 className="mb-4">Account</h2>
 
-                        <div className="grid gap-6">
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                Current City
-
-                                <div className="relative">
+                            <div className="grid gap-4 sm:grid-cols-2">
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Username
                                     <input
                                         type="text"
-                                        value={query}
-                                        onChange={(e) => {
-                                            setQuery(e.target.value);
-                                            setSelectedCity(null);
-                                        }}
-                                        placeholder="Enter your city"
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary shadow-sm placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-secondary/30"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
                                     />
+                                </label>
 
-                                    {query && !selectedCity && (
-                                        <div className="absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-border bg-white shadow-lg">
-                                            {filteredCities.length > 0 ? (
-                                                filteredCities.map((city) => (
-                                                    <button
-                                                        type="button"
-                                                        key={city.id}
-                                                        onClick={() => {
-                                                            setSelectedCity(city);
-                                                            setQuery(
-                                                                `${city.name}, ${city.state}`
-                                                            );
-                                                        }}
-                                                        className="block w-full cursor-pointer px-4 py-3 text-left text-base text-text-primary hover:bg-bg"
-                                                    >
-                                                        {city.name}, {city.state}
-                                                    </button>
-                                                ))
-                                            ) : (
-                                                <div className="px-4 py-3 text-sm text-text-secondary">
-                                                    No cities matching that
-                                                    search
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
-                            </label>
-
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                Annual Salary
-
-                                <div className="relative">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">
-                                        $
-                                    </span>
-
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Email
                                     <input
-                                        type="number"
-                                        value={salary}
-                                        onChange={(e) =>
-                                            setSalary(e.target.value)
-                                        }
-                                        min="0"
+                                        type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                         required
-                                        className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary shadow-sm focus:border-primary focus:ring-2 focus:ring-secondary/30 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
                                     />
+                                </label>
+                            </div>
+                        </section>
+
+                        {/* Cost of living */}
+                        <section className="rounded-xl border border-border bg-white p-6">
+                            <h2 className="mb-1">Cost of Living</h2>
+                            <p className="mb-4 text-sm text-text-secondary">
+                                Used to personalize your comparisons.
+                            </p>
+
+                            <div className="mb-4 grid gap-4 sm:grid-cols-2">
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Current City
+                                    <div className="relative">
+                                        <input
+                                            type="text"
+                                            value={query}
+                                            onChange={(e) => {
+                                                setQuery(e.target.value);
+                                                setSelectedCity(null);
+                                            }}
+                                            placeholder="Enter your city"
+                                            required
+                                            className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                        />
+
+                                        {query && !selectedCity && (
+                                            <div className="absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-border bg-white shadow-lg">
+                                                {filteredCities.length > 0 ? (
+                                                    filteredCities.map((city) => (
+                                                        <button
+                                                            type="button"
+                                                            key={city.id}
+                                                            onClick={() => {
+                                                                setSelectedCity(city);
+                                                                setQuery(`${city.name}, ${city.state}`);
+                                                            }}
+                                                            className="block w-full cursor-pointer px-4 py-3 text-left text-base text-text-primary hover:bg-bg"
+                                                        >
+                                                            {city.name}, {city.state}
+                                                        </button>
+                                                    ))
+                                                ) : (
+                                                    <div className="px-4 py-3 text-sm text-text-secondary">
+                                                        No cities matching that search
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </label>
+
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Annual Salary
+                                    <div className="relative">
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">$</span>
+                                        <input
+                                            type="number"
+                                            value={salary}
+                                            onChange={(e) => setSalary(e.target.value)}
+                                            min="0"
+                                            required
+                                            className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        />
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div className="grid gap-3">
+                                <div className="flex items-center gap-4">
+                                    <span className="w-20 shrink-0 text-sm font-medium text-text-primary">Adults</span>
+                                    <div className="flex gap-2">
+                                        {["1", "2"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setAdults(n)}
+                                                className={`h-10 w-12 btn cursor-pointer  ${
+                                                    adults === n ? "bg-secondary!" : "bg-primary!"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
-                            </label>
+
+                                <div className="flex items-center gap-4">
+                                    <span className="w-20 shrink-0 text-sm font-medium text-text-primary">Children</span>
+                                    <div className="flex gap-2">
+                                        {["0", "1", "2", "3", "4"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setChildren(n)}
+                                                className={`h-10 w-12 btn cursor-pointer ${
+                                                    children === n ? "bg-secondary!" : "bg-primary!"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Spending habits */}
+                        <section className="rounded-xl border border-border bg-white p-6">
+                            <h2 className="mb-4">Spending Habits</h2>
+
+                            <div className="grid gap-4 sm:grid-cols-3">
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Eating out
+                                    <select
+                                        value={eatingOut}
+                                        onChange={(e) => setEatingOut(e.target.value)}
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
+                                    >
+                                        <option value="">Select</option>
+                                        <option value="never">Never</option>
+                                        <option value="sometimes">Sometimes</option>
+                                        <option value="daily">Daily</option>
+                                    </select>
+                                </label>
+
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Public transit
+                                    <select
+                                        value={transportation}
+                                        onChange={(e) => setTransportation(e.target.value)}
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
+                                    >
+                                        <option value="">Select</option>
+                                        <option value="never">Never</option>
+                                        <option value="sometimes">Sometimes</option>
+                                        <option value="daily">Daily</option>
+                                    </select>
+                                </label>
+
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Entertainment
+                                    <select
+                                        value={entertainment}
+                                        onChange={(e) => setEntertainment(e.target.value)}
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
+                                    >
+                                        <option value="">Select</option>
+                                        <option value="never">Never</option>
+                                        <option value="sometimes">Sometimes</option>
+                                        <option value="daily">Daily</option>
+                                    </select>
+                                </label>
+                            </div>
+                        </section>
+
+                        <div className="flex justify-end">
+                            <button type="submit" disabled={saving} className="btn px-6">
+                                {saving ? "Saving..." : "Save Changes"}
+                            </button>
                         </div>
-                    </section>
-
-                    {/* Spending Habits */}
-                    <section className="rounded-xl border border-border bg-white p-6">
-                        <h2 className="mb-2">
-                            Spending Habits
-                        </h2>
-
-                        <p className="mb-6 text-sm text-text-secondary">
-                            Update your spending habits to help personalize
-                            future comparisons.
-                        </p>
-
-                        <div className="grid gap-6">
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                How often do you eat out?
-
-                                <select
-                                    value={eatingOut}
-                                    onChange={(e) =>
-                                        setEatingOut(e.target.value)
-                                    }
-                                    className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary shadow-sm focus:border-primary focus:ring-2 focus:ring-secondary/30"
-                                >
-                                    <option value="">
-                                        Select an option
-                                    </option>
-                                    <option value="never">Never</option>
-                                    <option value="sometimes">Sometimes</option>
-                                    <option value="daily">Daily</option>
-                                </select>
-                            </label>
-
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                How often do you use public transportation?
-
-                                <select
-                                    value={transportation}
-                                    onChange={(e) =>
-                                        setTransportation(e.target.value)
-                                    }
-                                    className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary shadow-sm focus:border-primary focus:ring-2 focus:ring-secondary/30"
-                                >
-                                    <option value="">
-                                        Select an option
-                                    </option>
-                                    <option value="never">Never</option>
-                                    <option value="sometimes">Sometimes</option>
-                                    <option value="daily">Daily</option>
-                                </select>
-                            </label>
-
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                How often do you spend money on entertainment?
-
-                                <select
-                                    value={entertainment}
-                                    onChange={(e) =>
-                                        setEntertainment(e.target.value)
-                                    }
-                                    className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary shadow-sm focus:border-primary focus:ring-2 focus:ring-secondary/30"
-                                >
-                                    <option value="">
-                                        Select an option
-                                    </option>
-                                    <option value="never">Never</option>
-                                    <option value="sometimes">Sometimes</option>
-                                    <option value="daily">Daily</option>
-                                </select>
-                            </label>
-                        </div>
-                    </section>
-
-                    <div className="flex justify-end">
-                        <button
-                            type="submit"
-                            disabled={saving}
-                            className="btn px-6"
-                        >
-                            {saving ? "Saving..." : "Save Changes"}
-                        </button>
                     </div>
                 </form>
             </section>

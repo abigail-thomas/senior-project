@@ -36,6 +36,10 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     const [selectedCity, setSelectedCity] = useState(null);
     const [salary, setSalary] = useState("");
 
+    // for the EPI data - users can change this later in profile
+    const [adults, setAdults] = useState("0");
+    const [children, setChildren] = useState("0");
+
     // Spending habits
     const [eatingOut, setEatingOut] = useState("");
     const [transportation, setTransportation] = useState("");
@@ -103,6 +107,10 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                 setError("Please enter your annual salary.");
                 return;
             }
+            if (!adults || !children) {
+                setError("Please select your household size.");
+                return;
+            }
         }
 
         setStep(step + 1);
@@ -138,6 +146,8 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                         password,
                         city_id: selectedCity.id,
                         salary,
+                        adults,
+                        children,
                         eating_out: skipSpending ? "" : eatingOut,
                         transportation: skipSpending ? "" : transportation,
                         entertainment: skipSpending ? "" : entertainment,
@@ -322,7 +332,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     placeholder="Enter your username"
                                     autoComplete="username"
                                     required
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] "
                                 />
                             </label>
 
@@ -336,7 +346,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     placeholder="Enter your email"
                                     autoComplete="email"
                                     required
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B]"
                                 />
                             </label>
 
@@ -351,7 +361,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Create a password"
                                         autoComplete="new-password"
                                         required
-                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pr-11 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pr-11 text-base font-normal text-[#1E293B] shadow-sm "
                                     />
 
                                     <button
@@ -390,7 +400,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         }}
                                         placeholder="Enter your city"
                                         required
-                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] "
                                     />
 
                                     {/* City search results */}
@@ -437,10 +447,55 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="60000"
                                         min="0"
                                         required
-                                        className="w-full appearance-none rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pl-8 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        className="w-full appearance-none rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pl-8 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                     />
                                 </div>
                             </label>
+
+                            <div className="grid gap-4">
+                                <div className="grid gap-2">
+                                    <span className="text-sm font-medium text-[#1E293B]">Adults in household</span>
+
+                                    <div className="flex gap-2">
+                                        {["1", "2"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setAdults(n)}
+                                                className={`h-11 flex-1  btn cursor-pointer ${
+                                                    adults === n
+                                                        ? " bg-secondary! "
+                                                        : " bg-primary!"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="grid gap-2">
+                                    <span className="text-sm font-medium text-[#1E293B]">Children</span>
+
+                                    <div className="flex gap-2">
+                                        {["0", "1", "2", "3", "4"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setChildren(n)}
+                                                className={`h-11 flex-1 btn cursor-pointer ${
+                                                    children === n
+                                                        ? " bg-secondary! "
+                                                        : " bg-primary!"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
 
                             <div className="mt-2 flex gap-3">
                                 <button
@@ -472,7 +527,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     onChange={(e) =>
                                         setEatingOut(e.target.value)
                                     }
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm 0"
                                 >
                                     <option value="">
                                         Select an option
