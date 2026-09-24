@@ -299,7 +299,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         type="text"
                                         value={firstName}
                                         onChange={(e) => setFirstName(e.target.value)}
-                                        placeholder="Abigail"
+                                        placeholder="First Name"
                                         autoComplete="given-name"
                                         required
                                         className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
@@ -312,7 +312,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         type="text"
                                         value={lastName}
                                         onChange={(e) => setLastName(e.target.value)}
-                                        placeholder="Thomas"
+                                        placeholder="Last Name"
                                         autoComplete="family-name"
                                         required
                                         className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"

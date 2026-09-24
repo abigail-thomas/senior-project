@@ -135,7 +135,7 @@ function CityLookup() {
 
     return (
 
-        <div className={`bg-bg transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
+        <div className={`bg-bg m-2 transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
 
             <h1 className="mt-10 text-center p-4 ">New city. New budget.</h1>
             <p className="text-center">Compare prices between U.S. cities to find cost of your next move.</p>
