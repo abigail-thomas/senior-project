@@ -6,10 +6,26 @@ from .models import City, CensusCost, MetroCost, CountyCost
 # Create your views here.
 from dotenv import load_dotenv
 
+# use this so it can register when someone is signed-in
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.response import Response
+
+
 load_dotenv()
 
-# cost of living endpoint
+from accounts.models import UserProfile
+from locations import affordability_score as scoring
+
+# use this so it can register when someone is signed-in
+
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([AllowAny])
 def cost_of_living(request):
+    # cost of living endpoint
+
     # BEA metro area
     # metro_id = request.GET.get("metro_id")
     # metro = City.objects.get(metro_ID=metro_id)
@@ -26,7 +42,7 @@ def cost_of_living(request):
     census = CensusCost.objects.filter(place=place, year=2024).first()
 
     if census == None:
-        return JsonResponse({
+        return Response({
             "error": "Not enough data available for this location."
         }, status=404)
 
@@ -71,8 +87,18 @@ def cost_of_living(request):
                 "median_family_income": row.median_family_income,
             })
 
+    # the 0-100 badge, same for everyone
+    place_score = scoring.score(place)
 
-    return JsonResponse({
+    # the personal ratio, only if someone is signed in
+    personal = None
+
+    if request.user.is_authenticated:
+        user_profile = UserProfile.objects.filter(user=request.user).first()
+        personal = scoring.personal_coverage(user_profile, place)
+
+
+    return Response({
              "metro": {
                 "id": metro.id if metro else None,
                 "name": metro.name if metro else None,
@@ -103,6 +129,8 @@ def cost_of_living(request):
                 "county_name": county_name,
                 "budgets": county_costs,
             },
+            "score": place_score,
+            "personal_coverage": personal,
     })
 
 # cities endpoint

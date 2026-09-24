@@ -33,6 +33,8 @@ function formatRPP(value) {
     // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
 }
 
+
+
 function formatDollar(value) {
     return value != null ? `$${value.toLocaleString()}` : "N/A";
 }
@@ -53,6 +55,27 @@ function formatPercent(value) {
 
     return { percent: `${value}%`, color };}
 
+function ScoreBadge({ score }) {
+    if (score == null) {
+        return null;
+    }
+
+    let style;
+    if (score <= 40) {
+        style = "bg-danger/15 text-danger";
+    } else if (score <= 75) {
+        style = "bg-warning/15 text-warning";
+    } else {
+        style = "bg-success/15 text-success ";
+    }
+
+    return (
+        <span className={`inline-flex h-10 w-14 items-center justify-center rounded-xl text-lg font-semibold ${style}`}>
+            {Math.round(score)}
+        </span>
+    );
+}
+
 function CityLookup() {
 
     /* notes:
@@ -68,6 +91,8 @@ function CityLookup() {
     // for the loading animation -- add credit in the readme
     let [loading, setLoading] = useState(false);
     let [error, setError] = useState(null);
+
+
 
     useEffect(() => {
         async function loadCities() {
@@ -106,14 +131,16 @@ function CityLookup() {
         // set to 3 seconds delay rn
         const start = Date.now();
 
+        const token = localStorage.getItem("authToken");
+
         {/* api fetch in here w {city} and {currency} */}
         try {
             const res = await fetch(
-                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
+                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`,
+                { headers: token ? { Authorization: `Token ${token}` } : {} }
             );
             const data = await res.json();
             organized = organizeCostData(data);
-
 
         } catch (e) {
             setError("Couldn't load data for that city. Try again.");
@@ -202,9 +229,12 @@ function CityLookup() {
                 )}
                 {results && (
                     <div>
-                        <h2 className="mt-8 text-center">
-                            {results.location.city}, {results.location.state}
-                        </h2>
+                        <div className="mt-8 flex items-center justify-center gap-4">
+                            <h2>
+                                {results.location.city}, {results.location.state}
+                            </h2>
+                            <ScoreBadge score={results.score} />
+                        </div>
 
                         <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
 
