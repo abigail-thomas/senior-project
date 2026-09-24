@@ -19,10 +19,10 @@ class UserProfile(models.Model):
     # for the EPI data
     adults = models.IntegerField(default=1)
     children = models.IntegerField(default=0)
-
-    eating_out = models.CharField(max_length=20, blank=True)
-    transportation = models.CharField(max_length=20, blank=True)
-    entertainment = models.CharField(max_length=20, blank=True)
+    housing_spend = models.FloatField(null=True, blank=True)
+    food_spend = models.FloatField(null=True, blank=True)
+    transportation_spend = models.FloatField(null=True, blank=True)
+    other_spend = models.FloatField(null=True, blank=True)
 
     def __str__(self):
         return self.user.username

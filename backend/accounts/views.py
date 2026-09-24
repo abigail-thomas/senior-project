@@ -15,9 +15,17 @@ from locations.models import City
 # Create your views here.
 User = get_user_model()
 
+def money(value):
+    # empty fields come through as "" which FloatField rejects
+    if value in (None, ""):
+        return None
+    return float(value)
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def register(request):
+    first_name = request.data.get("first_name", "").strip()
+    last_name = request.data.get("last_name", "").strip()
     username = request.data.get("username", "").strip()
     email = request.data.get("email", "").strip()
     password = request.data.get("password", "")
@@ -28,10 +36,10 @@ def register(request):
     # EPI data
     adults = request.data.get("adults", 1)
     children = request.data.get("children", 0)
-
-    eating_out = request.data.get("eating_out", "")
-    transportation = request.data.get("transportation", "")
-    entertainment = request.data.get("entertainment", "")
+    housing_spend = money(request.data.get("housing_spend"))
+    food_spend = money(request.data.get("food_spend"))
+    transportation_spend = money(request.data.get("transportation_spend"))
+    other_spend = money(request.data.get("other_spend"))
 
     if not username or not email or not password:
         return Response(
@@ -82,13 +90,16 @@ def register(request):
     try:
         with transaction.atomic():
             user = User.objects.create_user(
+                first_name=first_name, last_name=last_name,
                 username=username, email=email, password=password
             )
             UserProfile.objects.create(
                 user=user, current_city=city, salary=salary,
                 adults=adults, children=children,
-                eating_out=eating_out, transportation=transportation,
-                entertainment=entertainment,
+                housing_spend=housing_spend,
+                food_spend=food_spend,
+                transportation_spend=transportation_spend,
+                other_spend=other_spend,
             )
             token = Token.objects.create(user=user)
 
@@ -144,6 +155,8 @@ def profile(request):
 
     if request.method == "GET":
         return Response({
+            "first_name": user.first_name,
+            "last_name": user.last_name,
             "username": user.username,
             "email": user.email,
             "city": {
@@ -152,15 +165,20 @@ def profile(request):
                 "state": user_profile.current_city.state,
             } if user_profile.current_city else None,
             "salary": user_profile.salary,
-            "eating_out": user_profile.eating_out,
-            "transportation": user_profile.transportation,
-            "entertainment": user_profile.entertainment,
+            "adults": user_profile.adults,
+            "children": user_profile.children,
+            "housing_spend": user_profile.housing_spend,
+            "food_spend": user_profile.food_spend,
+            "transportation_spend": user_profile.transportation_spend,
+            "other_spend": user_profile.other_spend,
         })
 
     username = request.data.get("username", "").strip()
     email = request.data.get("email", "").strip()
     city_id = request.data.get("city_id")
     salary = request.data.get("salary")
+    adults = request.data.get("adults")
+    children = request.data.get("children")
 
     if not username or not email or not city_id or salary is None or salary == "":
         return Response(
@@ -192,15 +210,20 @@ def profile(request):
         return Response({"error": "Please enter a valid salary."}, status=status.HTTP_400_BAD_REQUEST)
 
     with transaction.atomic():
+        user.first_name = request.data.get("first_name", "").strip()
+        user.last_name = request.data.get("last_name", "").strip()
         user.username = username
         user.email = email
         user.save()
 
         user_profile.current_city = city
         user_profile.salary = salary
-        user_profile.eating_out = request.data.get("eating_out", "")
-        user_profile.transportation = request.data.get("transportation", "")
-        user_profile.entertainment = request.data.get("entertainment", "")
+        user_profile.adults = int(adults) if adults else 1
+        user_profile.children = int(children) if children else 0
+        user_profile.housing_spend = money(request.data.get("housing_spend"))
+        user_profile.food_spend = money(request.data.get("food_spend"))
+        user_profile.transportation_spend = money(request.data.get("transportation_spend"))
+        user_profile.other_spend = money(request.data.get("other_spend"))
         user_profile.save()
 
     return Response({
