@@ -31,7 +31,8 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 }
 
                 const data = await response.json();
-                setUsername(data.username);
+                // show user first name at the top, username fall back for accounts made before name was requried
+                setUsername(data.first_name || data.username);
             } catch (error) {
                 console.error(error);
             }
