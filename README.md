@@ -59,6 +59,17 @@ Future features may include:
 - Python 3.12 or newer (Django 6.1)
 - Node.js 20 or newer (Vite 8)
 
+## Public Deployment Changes
+This project was updated from a local-only development setup to a public-facing deployment configuration. The main production changes include:
+
+- Allowed hosts were expanded to include the public deployment domain and local development addresses in the Django settings.
+- CSRF trusted origins were added so requests from the live app domain are accepted by Django.
+- CORS settings were updated to allow the frontend to communicate with the backend when hosted on a public domain.
+- Static files were configured to be collected into the backend static directory for deployment hosting.
+- The app is now expected to run with a production web server setup (such as Nginx + Gunicorn) rather than only the default local Django and Vite development servers.
+
+These changes are intended to support hosting the project publicly while keeping local development access working as well.
+
 ## How to Run
 
 ### 1. Clone this repo
