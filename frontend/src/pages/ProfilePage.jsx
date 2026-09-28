@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import MoneyInput from "../components/MoneyInput.jsx";
 
-function ProfilePage({ setDisplayName }) {
+function ProfilePage({ setDisplayName, setIsAuthenticated }) {
+    const navigate = useNavigate();
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
     const [username, setUsername] = useState("");
@@ -28,6 +30,14 @@ function ProfilePage({ setDisplayName }) {
     const [success, setSuccess] = useState("");
 
     const token = localStorage.getItem("authToken");
+
+    function handleSignOut() {
+        localStorage.removeItem("authToken");
+        localStorage.removeItem("username");
+        setDisplayName("");
+        setIsAuthenticated(false);
+        navigate("/");
+    }
 
     // Load cities for the city search
     useEffect(() => {
@@ -432,7 +442,14 @@ function ProfilePage({ setDisplayName }) {
                             </div>
                         </section>
 
-                        <div className="flex justify-end border-t border-border pt-6">
+                        <div className="flex justify-between border-t border-border pt-6">
+                            <button
+                                type="button"
+                                onClick={handleSignOut}
+                                className="cursor-pointer rounded-xl bg-danger px-4 py-2 text-white transition hover:bg-red-600"
+                            >
+                                Sign out
+                            </button>
                             <button type="submit" disabled={saving} className="btn px-6">
                                 {saving ? "Saving..." : "Save Changes"}
                             </button>

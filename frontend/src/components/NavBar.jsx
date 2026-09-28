@@ -1,20 +1,25 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Component } from "lucide-react";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
+    const [initials, setInitials] = useState("");
 
     useEffect(() => {
         async function loadUsername() {
             if (!isAuthenticated) {
+                setInitials("");
                 setUsername("");
                 return;
             }
 
             const token = localStorage.getItem("authToken");
 
-            if (!token) return;
+            if (!token) {
+                setInitials("");
+                return;
+            }
 
             try {
                 const response = await fetch(
@@ -33,6 +38,11 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 const data = await response.json();
                 // show user first name at the top, username fall back for accounts made before name was requried
                 setUsername(data.first_name || data.username);
+                const firstInitial = data.first_name?.trim().charAt(0) ?? "";
+                const lastInitial = data.last_name?.trim().charAt(0) ?? "";
+                setInitials(
+                    `${firstInitial}${lastInitial}`.toUpperCase()
+                );
             } catch (error) {
                 console.error(error);
             }
@@ -97,18 +107,15 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     {isAuthenticated ? (
                         <>
                             <button
+                                type="button"
                                 onClick={handleProfile}
-                                className="cursor-pointer text-sm text-text-secondary hover:text-text-primary"
+                                aria-label="Open profile"
+                                title="Profile"
+                                className="flex size-10 cursor-pointer items-center justify-center rounded-full bg-gray-300 text-sm font-medium text-text-primary transition hover:bg-gray-400"
                             >
-                                Welcome, {username || "there"}
+                                {initials}
                             </button>
 
-                            <button
-                                onClick={handleSignOut}
-                                className="btn"
-                            >
-                                Sign Out
-                            </button>
                         </>
                     ) : (
                         <button

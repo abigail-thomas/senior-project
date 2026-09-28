@@ -146,6 +146,8 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
+                        first_name: firstName,
+                        last_name: lastName,
                         username,
                         email,
                         password,
@@ -160,12 +162,6 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                     }),
                 }
             );
-
-            const contentType = response.headers.get("content-type") || "";
-            if (!contentType.includes("application/json")) {
-                setError(`The server returned an unexpected response (${response.status}). Please try again.`);
-                return;
-            }
 
             const data = await response.json();
 

@@ -46,7 +46,7 @@ function App() {
             path="/profile"
             element={
                 isAuthenticated
-                    ? <ProfilePage setDisplayName={setDisplayName} />
+                  ? <ProfilePage setDisplayName={setDisplayName} setIsAuthenticated={setIsAuthenticated} />
                     : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
             }
         />
