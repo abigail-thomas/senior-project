@@ -1,14 +1,18 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Component } from "lucide-react";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
 
     useEffect(() => {
         async function loadUsername() {
             if (!isAuthenticated) {
                 setUsername("");
+                setFirstName("");
+                setLastName("");
                 return;
             }
 
@@ -31,6 +35,8 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 }
 
                 const data = await response.json();
+                setFirstName(data.first_name || "");
+                setLastName(data.last_name || "");
                 // show user first name at the top, username fall back for accounts made before name was requried
                 setUsername(data.first_name || data.username);
             } catch (error) {
@@ -53,6 +59,8 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
         localStorage.removeItem("authToken")
         localStorage.removeItem("username")
         setUsername("")
+        setFirstName("");
+        setLastName("");
         setIsAuthenticated(false)
         navigate("/")
     }
@@ -61,17 +69,19 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
         <nav className="bg-white font-gabarito border-b">
             <div className="mx-auto max-w-6xl flex justify-between items-center gap-6 px-6 py-3">
 
-                {/* Logo */}
+                {/* logo */}
+                <a
+                    href="/"
+                    className="logo"
+                >
                 <div className="flex items-center gap-2">
                     <Component className="text-primary" />
 
-                    <a
-                        href="/"
-                        className="logo"
-                    >
+
                         Cost Hunter
-                    </a>
+
                 </div>
+                </a>
 
                 {/* Main navigation */}
                 <div className="flex justify-center gap-6">
@@ -93,22 +103,26 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 </div>
 
                 {/* Account area */}
-                <div className="flex items-center gap-4">
+                <div className="">
                     {isAuthenticated ? (
                         <>
                             <button
                                 onClick={handleProfile}
-                                className="cursor-pointer text-sm text-text-secondary hover:text-text-primary"
+                                className="
+                                flex items-center justify-center gap-2
+                                cursor-pointer text-sm text-text-secondary hover:text-text-primary transition duration-300 ease-in-out"
                             >
                                 Welcome, {username || "there"}
+                                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/15 text-md font-light text-secondary
+                                 transition duration-300 ease-in-out
+                                hover:bg-primary/15 hover:text-primary">
+                                    {(firstName[0] || "") + (lastName[0] || "")}
+                                </div>
                             </button>
 
-                            <button
-                                onClick={handleSignOut}
-                                className="btn"
-                            >
-                                Sign Out
-                            </button>
+
+
+
                         </>
                     ) : (
                         <button
