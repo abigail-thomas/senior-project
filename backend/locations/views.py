@@ -87,16 +87,14 @@ def cost_of_living(request):
                 "median_family_income": row.median_family_income,
             })
 
-    # the 0-100 badge, same for everyone
-    place_score = scoring.score(place)
-
     # the personal ratio, only if someone is signed in
-    personal = None
+    personal_ratio = None
+    personal_score = None
 
     if request.user.is_authenticated:
         user_profile = UserProfile.objects.filter(user=request.user).first()
-        personal = scoring.personal_coverage(user_profile, place)
-
+        personal_ratio = scoring.personal_coverage(user_profile, place)
+        personal_score = scoring.personal_score(user_profile, place) # this is just the ratio x 50
 
     return Response({
              "metro": {
@@ -129,8 +127,8 @@ def cost_of_living(request):
                 "county_name": county_name,
                 "budgets": county_costs,
             },
-            "score": place_score,
-            "personal_coverage": personal,
+            "score": personal_score,
+            "personal_coverage": personal_ratio,
     })
 
 # cities endpoint

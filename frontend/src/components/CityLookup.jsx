@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react'
+import { useNavigate } from "react-router-dom";
 import { MoveRight } from 'lucide-react';
 import organizeCostData from "../utils/organizeCostData";
 import Loader from "./Loader.jsx"
@@ -55,26 +56,7 @@ function formatPercent(value) {
 
     return { percent: `${value}%`, color };}
 
-function ScoreBadge({ score }) {
-    if (score == null) {
-        return null;
-    }
 
-    let style;
-    if (score <= 40) {
-        style = "bg-danger/15 text-danger";
-    } else if (score <= 75) {
-        style = "bg-warning/15 text-warning";
-    } else {
-        style = "bg-success/15 text-success ";
-    }
-
-    return (
-        <span className={`inline-flex h-10 w-14 items-center justify-center rounded-xl text-lg font-semibold ${style}`}>
-            {Math.round(score)}
-        </span>
-    );
-}
 
 function CityLookup() {
 
@@ -92,7 +74,7 @@ function CityLookup() {
     let [loading, setLoading] = useState(false);
     let [error, setError] = useState(null);
 
-
+    const navigate = useNavigate();
 
     useEffect(() => {
         async function loadCities() {
@@ -233,7 +215,6 @@ function CityLookup() {
                             <h2>
                                 {results.location.city}, {results.location.state}
                             </h2>
-                            <ScoreBadge score={results.score} />
                         </div>
 
                         <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
@@ -278,6 +259,7 @@ function CityLookup() {
 
                      <div className="flex justify-end p-4 pt-0">
                         <button
+                            onClick={() => navigate(`/city/${selectedCity.place_ID}`)}
                             type="button"
                             className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
                         View details

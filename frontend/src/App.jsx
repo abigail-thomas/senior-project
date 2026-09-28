@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
+import ViewDetails from "./pages/ViewDetails.jsx";
 import Footer from './components/Footer.jsx'
 
 function App() {
@@ -49,6 +50,15 @@ function App() {
                     : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
             }
         />
+
+          <Route
+              path="/city/:placeId"
+              element={
+                 isAuthenticated
+                     ? <ViewDetails setDisplayName={setDisplayName} />
+                     : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
+             }
+          />
       </Routes>
 
       <Footer/>

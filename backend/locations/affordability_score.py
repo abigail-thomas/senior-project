@@ -134,28 +134,6 @@ def coverage(income, place, household=default_household):
     return float(income) / float(budget)
 
 
-# the 0-100 score
-def score(place):
-    census = CensusCost.objects.filter(
-        place=place,
-        year=CENSUS_YEAR
-    ).first()
-
-    if census is None or census.median_income is None:
-        return None
-
-    ratio = coverage(census.median_income, place, default_household)
-
-    if ratio is None:
-        return None
-
-    result = ratio * 50
-
-    # nothing above 100
-    if result > 100:
-        result = 100
-
-    return round(result, 1)
 
 # personalized w user preferences household type
 def personal_coverage(user_profile, place):
@@ -167,6 +145,21 @@ def personal_coverage(user_profile, place):
 
     return coverage(user_profile.salary, place, household)
 
+
+# the 0-100 score, based on user's personal salary
+def personal_score(user_profile, place):
+
+    ratio = personal_coverage(user_profile, place)
+    if ratio is None:
+        return None
+
+    result = ratio * 50
+
+    # nothing above 100
+    if result > 100:
+        result = 100
+
+    return round(result, 1)
 
 def breakdown(place, household=default_household):
 
