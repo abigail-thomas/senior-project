@@ -85,9 +85,9 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     {isAuthenticated && (
                         <a
                             className="link"
-                            href="/dashboard"
+                            href="/budget"
                         >
-                            Dashboard
+                            Budget
                         </a>
                     )}
                 </div>

@@ -161,6 +161,12 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                 }
             );
 
+            const contentType = response.headers.get("content-type") || "";
+            if (!contentType.includes("application/json")) {
+                setError(`The server returned an unexpected response (${response.status}). Please try again.`);
+                return;
+            }
+
             const data = await response.json();
 
             if (!response.ok) {

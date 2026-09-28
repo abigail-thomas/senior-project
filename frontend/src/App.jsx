@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
+import BudgetPage from './pages/BudgetPage.jsx'
 import Footer from './components/Footer.jsx'
 
 function App() {
@@ -48,6 +49,15 @@ function App() {
                     ? <ProfilePage setDisplayName={setDisplayName} />
                     : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
             }
+        />
+
+        <Route
+          path="/budget"
+          element={
+            isAuthenticated
+              ? <BudgetPage />
+              : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
+          }
         />
       </Routes>
 
