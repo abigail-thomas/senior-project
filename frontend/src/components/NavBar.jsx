@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Component } from "lucide-react";
+import { useNavigate, Link } from "react-router-dom";
+import { Component, User, Settings, LogOut, ChevronDown } from "lucide-react";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
+
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
     useEffect(() => {
         async function loadUsername() {
@@ -62,6 +64,8 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
         setFirstName("");
         setLastName("");
         setIsAuthenticated(false)
+        setIsDropdownOpen(false);
+
         navigate("/")
     }
 
@@ -76,10 +80,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 >
                 <div className="flex items-center gap-2">
                     <Component className="text-primary" />
-
-
                         Cost Hunter
-
                 </div>
                 </a>
 
@@ -107,18 +108,49 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     {isAuthenticated ? (
                         <>
                             <button
-                                onClick={handleProfile}
+                                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                                 className="
-                                flex items-center justify-center gap-2
-                                cursor-pointer text-sm text-text-secondary hover:text-text-primary transition duration-300 ease-in-out"
+                                relative flex items-center justify-center gap-2
+                                cursor-pointer text-sm text-text-secondary
+                                "
                             >
-                                Welcome, {username || "there"}
+                                <span>
+                                   Welcome, {username || "there"}
+                                </span>
+
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-secondary/15 text-md font-light text-secondary
-                                 transition duration-300 ease-in-out
-                                hover:bg-primary/15 hover:text-primary">
+                                 ">
                                     {(firstName[0] || "") + (lastName[0] || "")}
                                 </div>
+
+                                <ChevronDown size={16} className={`transition-transform duration-200 ${ isDropdownOpen ? "rotate-180" : "" }`} />
                             </button>
+
+                            {/* Dropdown menu */}
+                            {isDropdownOpen && (
+                                <div className=" absolute mt-3 w-48 rounded-lg border border-gray-100 bg-white shadow-lg py-2 z-50
+                                 " >
+                            {/* Profile */}
+                                <Link
+                                    to="/profile"
+                                    onClick={() => setIsDropdownOpen(false)}
+                                    className=" flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
+                                    hover:bg-gray-50 hover:text-text-primary transition " >
+                                    <User size={17} /> Profile </Link>
+                            {/* Settings */}
+                                <Link
+                                    to="/settings"
+                                    onClick={() => setIsDropdownOpen(false)}
+                                    className=" flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
+                                    hover:bg-gray-50 hover:text-text-primary transition " >
+                                    <Settings size={17} /> Settings </Link>
+                            {/* Divider */} <div className="my-1 border-t border-gray-100" />
+                            {/* Sign out */}
+                                    <button onClick={handleSignOut}
+                                    className=" flex w-full items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
+                                    hover:bg-gray-50 hover:text-red-500 transition " >
+                                    <LogOut size={17} /> Sign Out
+                                    </button> </div> )}
 
 
 
