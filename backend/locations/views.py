@@ -91,10 +91,22 @@ def cost_of_living(request):
     personal_ratio = None
     personal_score = None
 
+    # from affordability score:
+    # gives details of what went into making the score
+    breakdown = None
+
+
     if request.user.is_authenticated:
         user_profile = UserProfile.objects.filter(user=request.user).first()
         personal_ratio = scoring.personal_coverage(user_profile, place)
         personal_score = scoring.personal_score(user_profile, place) # this is just the ratio x 50
+
+        if user_profile:
+            # household for the epi data
+            household = scoring.household_code(user_profile.adults, user_profile.children)
+            breakdown = scoring.breakdown(place, household)
+
+
 
     return Response({
              "metro": {
@@ -127,8 +139,9 @@ def cost_of_living(request):
                 "county_name": county_name,
                 "budgets": county_costs,
             },
-            "score": personal_score,
+            "personal_score": personal_score,
             "personal_coverage": personal_ratio,
+            "breakdown": breakdown,
     })
 
 # cities endpoint
