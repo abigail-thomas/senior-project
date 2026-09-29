@@ -26,7 +26,9 @@ function organizeCostData(data) {
             year: 2024,
             // Here is the year data if we need it in the future.
             // year: data.bea.BEAAPI.Results.Data[0]?.TimePeriod ?? null
-        }
+        },
+        score: data.score,
+        personalCoverage: data.personal_coverage,
     };
     /*  all of this is now done  in the MetroCost import
         const beaCodeMap = {

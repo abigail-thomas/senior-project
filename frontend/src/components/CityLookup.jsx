@@ -1,57 +1,10 @@
 import {useEffect, useState} from 'react'
+import { useNavigate } from "react-router-dom";
 import { MoveRight } from 'lucide-react';
-import organizeCostData from "../utils/organizeCostData";
 import Loader from "./Loader.jsx"
+import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
+import { getCities, getCityCosts } from "../utils/api";
 
-/*
-    Some format functions that will really help to keep code looking clean by avoiding repeats.
-    These format the data if they pass the data null checks.
-*/
-function formatRPP(value) {
-    if (value == null) {
-        return {
-            percent: "N/A",
-            direction: "Data not available" ,
-            color: "text-text-secondary",
-        };
-    }
-    const percent = Math.abs(value - 100).toFixed(2) + "%";
-    const direction = value < 100 ? "below the National average" : "above the National average";
-
-    let color;
-    if (value < 97) {
-        color = "!text-success";
-    } else if (value <= 103) {
-        color = "!text-text-primary";
-    } else if (value <= 110) {
-        color = "!text-warning";
-    } else {
-        color = "!text-danger";
-    }
-
-    return { percent, direction, color};
-    // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
-}
-
-function formatDollar(value) {
-    return value != null ? `$${value.toLocaleString()}` : "N/A";
-}
-
-function formatPercent(value) {
-    if (value == null) {
-        return { percent: "N/A", color: "!text-text-secondary" };
-    }
-
-    let color;
-    if (value < 30) {
-        color = "!text-success";
-    } else if (value <= 50) {
-        color = "!text-warning";
-    } else {
-        color = "!text-danger";
-    }
-
-    return { percent: `${value}%`, color };}
 
 function CityLookup() {
 
@@ -69,12 +22,11 @@ function CityLookup() {
     let [loading, setLoading] = useState(false);
     let [error, setError] = useState(null);
 
+    const navigate = useNavigate();
+
     useEffect(() => {
         async function loadCities() {
-            const res = await fetch("http://127.0.0.1:8000/api/cities");
-            const data = await res.json();
-
-            setCities(data);
+            setCities(await getCities());
         }
         loadCities();
     }, [])
@@ -106,15 +58,10 @@ function CityLookup() {
         // set to 3 seconds delay rn
         const start = Date.now();
 
+
         {/* api fetch in here w {city} and {currency} */}
         try {
-            const res = await fetch(
-                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
-            );
-            const data = await res.json();
-            organized = organizeCostData(data);
-
-
+            organized = await getCityCosts(selectedCity.place_ID);
         } catch (e) {
             setError("Couldn't load data for that city. Try again.");
             console.log(e);
@@ -135,13 +82,10 @@ function CityLookup() {
 
     return (
 
-        <div className={`bg-bg m-2 transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
-
-            <h1 className="mt-10 text-center p-4 ">New city. New budget.</h1>
-            <p className="text-center">Compare prices between U.S. cities to find cost of your next move.</p>
+        <div className={`bg-bg transition-all duration-300 ${results || loading ? "py-8" : "py-8"}`}>
 
             {/* form for cities */}
-                <form className="flex xl:max-w-4xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
+                <form className="flex xl:max-w-4xl max-w-xl mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
                       onSubmit={handleSubmit} action="">
 
                     <div className="relative flex-1">
@@ -202,9 +146,11 @@ function CityLookup() {
                 )}
                 {results && (
                     <div>
-                        <h2 className="mt-8 text-center">
-                            {results.location.city}, {results.location.state}
-                        </h2>
+                        <div className="mt-8 flex items-center justify-center gap-4">
+                            <h2>
+                                {results.location.city}, {results.location.state}
+                            </h2>
+                        </div>
 
                         <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
 
@@ -248,6 +194,7 @@ function CityLookup() {
 
                      <div className="flex justify-end p-4 pt-0">
                         <button
+                            onClick={() => navigate(`/city/${selectedCity.place_ID}`)}
                             type="button"
                             className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
                         View details

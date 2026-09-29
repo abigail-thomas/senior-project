@@ -1,0 +1,52 @@
+
+/*
+    Some format functions that will really help to keep code looking clean by avoiding repeats.
+    These format the data if they pass the data null checks.
+*/
+export function formatRPP(value) {
+    if (value == null) {
+        return {
+            percent: "N/A",
+            direction: "Data not available" ,
+            color: "text-text-secondary",
+        };
+    }
+    const percent = Math.abs(value - 100).toFixed(2) + "%";
+    const direction = value < 100 ? "below the National average" : "above the National average";
+
+    let color;
+    if (value < 97) {
+        color = "!text-success";
+    } else if (value <= 103) {
+        color = "!text-text-primary";
+    } else if (value <= 110) {
+        color = "!text-warning";
+    } else {
+        color = "!text-danger";
+    }
+
+    return { percent, direction, color};
+    // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
+}
+
+
+export function formatDollar(value) {
+    return value != null ? `$${value.toLocaleString()}` : "N/A";
+}
+
+export function formatPercent(value) {
+    if (value == null) {
+        return { percent: "N/A", color: "!text-text-secondary" };
+    }
+
+    let color;
+    if (value < 30) {
+        color = "!text-success";
+    } else if (value <= 50) {
+        color = "!text-warning";
+    } else {
+        color = "!text-danger";
+    }
+
+    return { percent: `${value}%`, color };}
+
