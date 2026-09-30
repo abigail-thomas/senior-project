@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getCityCosts } from "../utils/api";
+
 import Loader from "../components/Loader.jsx";
 import CoverageBar from "../components/CoverageBar.jsx";
 import ScoreLegend from "../components/ScoreLegend.jsx";

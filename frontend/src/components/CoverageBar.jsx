@@ -26,7 +26,7 @@ function CoverageBar( {score}) {
                     className="absolute -translate-x-1/2 font-medium"
                     style={{ left: `${percent}%` }}
                 >
-                    {score.toFixed(1)}&times;
+                    {score}
                 </span>
             </div>
 
