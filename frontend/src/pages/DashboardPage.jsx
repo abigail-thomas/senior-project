@@ -1,6 +1,8 @@
+import FavoriteCities from '../components/FavoriteCities.jsx';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { ArrowRight, Star, MapPin, TrendingUp, UserRound } from 'lucide-react';
+import { ArrowRight, MapPin, TrendingUp, UserRound } from 'lucide-react';
+
 const overview = [
   { label: 'Your annual salary', detail: 'From your profile' },
   { label: 'Median household income', detail: 'For your current city' },
@@ -80,12 +82,7 @@ function DashboardPage({ username }) {
             </div>
             <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities <ArrowRight size={17} aria-hidden="true" /></Link>
           </div>
-          <div className="rounded-2xl border border-dashed bg-white px-6 py-12 text-center sm:py-16">
-            <span className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary"><Star size={25} aria-hidden="true" /></span>
-            <h3 className="text-xl">No favorite cities yet</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm">When you save a city from a search, its card will show up here.</p>
-            <Link to="/" className="btn mt-6 inline-flex items-center gap-2">Search for a city <ArrowRight size={17} aria-hidden="true" /></Link>
-          </div>
+          <FavoriteCities />
         </section>
       </div>
     </main>

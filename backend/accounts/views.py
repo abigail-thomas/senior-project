@@ -8,7 +8,7 @@ from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from .models import UserProfile
+from .models import UserProfile, FavoriteCity
 from rest_framework.authentication import TokenAuthentication
 from locations.models import City
 
@@ -229,3 +229,33 @@ def profile(request):
     return Response({
         "message": "Profile updated successfully."
     })
+
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def favorites(request):
+    # Only load favorites belonging to the signed-in user.
+    saved = FavoriteCity.objects.filter(user=request.user).select_related("city")
+    cities = []
+    for favorite in saved:
+        cities.append({
+            "place_ID": favorite.city.place_ID,
+            "name": favorite.city.name,
+            "state": favorite.city.state,
+        })
+    return Response(cities)
+
+
+@api_view(["PUT", "DELETE"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def favorite_city(request, place_id):
+    city = City.objects.filter(place_ID=place_id).first()
+    if city is None:
+        return Response({"error": "City not found."}, status=status.HTTP_404_NOT_FOUND)
+    if request.method == "PUT":
+        # Saving again should not create a duplicate.
+        FavoriteCity.objects.get_or_create(user=request.user, city=city)
+        return Response({"place_ID": city.place_ID, "name": city.name, "state": city.state})
+    FavoriteCity.objects.filter(user=request.user, city=city).delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)

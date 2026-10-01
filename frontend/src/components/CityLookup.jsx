@@ -1,8 +1,7 @@
 import {useEffect, useState} from 'react'
-import { useNavigate } from "react-router-dom";
-import { MoveRight } from 'lucide-react';
+import CityCard from "./CityCard.jsx";
+import useFavorites from "../hooks/useFavorites";
 import Loader from "./Loader.jsx"
-import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 import { getCities, getCityCosts } from "../utils/api";
 
 
@@ -22,7 +21,7 @@ function CityLookup() {
     let [loading, setLoading] = useState(false);
     let [error, setError] = useState(null);
 
-    const navigate = useNavigate();
+    const { favorites, loading: favoritesLoading, pending, error: favoritesError, mutationError, toggleFavorite, token } = useFavorites();
 
     useEffect(() => {
         async function loadCities() {
@@ -77,6 +76,17 @@ function CityLookup() {
         }
 
         console.log("city: ", selectedCity);
+    }
+
+
+    const isFavorite = results && favorites.some(city => city.place_ID === results.location.placeId);
+
+    function handleFavorite() {
+        toggleFavorite({
+            place_ID: results.location.placeId,
+            name: results.location.city,
+            state: results.location.state,
+        });
     }
 
 
@@ -136,6 +146,8 @@ function CityLookup() {
                 </form>
                 <p className="text-center p-4">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
 
+            {(favoritesError || mutationError) && <p role="alert" className="text-center text-danger">{favoritesError || mutationError}</p>}
+            {results && !token && <p className="text-center text-sm">Sign in to save favorite cities.</p>}
             {(loading || error || results) && (
                 <div className="mt-6 rounded-xl bg-card border mx-auto max-w-6xl">
 
@@ -145,63 +157,12 @@ function CityLookup() {
                     <p className="mx-auto px-6 pb-20 text-danger">{error}</p>
                 )}
                 {results && (
-                    <div>
-                        <div className="mt-8 flex items-center justify-center gap-4">
-                            <h2>
-                                {results.location.city}, {results.location.state}
-                            </h2>
-                        </div>
-
-                        <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
-
-                            {/* Census */}
-                            <div className="rounded bg-white p-6 ">
-                                <h2 className="">Housing &amp; Income</h2>
-                                <p>Census ACS 2020-2024 data</p>
-
-                                <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
-                                    <div className="card border p-3">
-                                        <p className="text-sm! ">Median Rent</p>
-                                        <h3>{formatDollar(results.housing.medianRent)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm!">Median Household Income</p>
-                                        <h3>{formatDollar(results.housing.medianIncome)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm! ">Monthly Housing Costs</p>
-                                        <h3>{formatDollar(results.housing.monthlyHousingCosts)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm! ">Median Home Value</p>
-                                        <h3>{formatDollar(results.housing.medianHomeValue)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm! ">Rent as % of Income</p>
-                                        <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
-                                            {formatPercent(results.housing.rentPercentIncome).percent}
-                                        </h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm!">Metro Housing Price Level</p>
-                                        <h3 className={formatRPP(results.priceParities.housing).color} >{formatRPP(results.priceParities.housing).percent}</h3>
-                                        <p className="text-xs!">{formatRPP(results.priceParities.housing).direction}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                     <div className="flex justify-end p-4 pt-0">
-                        <button
-                            onClick={() => navigate(`/city/${selectedCity.place_ID}`)}
-                            type="button"
-                            className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
-                        View details
-                            <MoveRight className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
-                        </button>
-                    </div>
-                    </div>
+                    <CityCard results={results}
+                        isFavorite={isFavorite}
+                        onToggleFavorite={handleFavorite}
+                        favoriteDisabled={!token || favoritesLoading || pending || Boolean(favoritesError)}
+                        favoriteTitle={token ? 'Toggle favorite city' : 'Sign in to save favorite cities'}
+                    />
                 )}
             </div>
             )}

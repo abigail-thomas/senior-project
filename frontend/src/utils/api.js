@@ -17,5 +17,24 @@ export async function getCityCosts(placeId) {
         { headers: token ? { Authorization: `Token ${token}` } : {} }
     );
 
+    if (!res.ok) throw new Error("Couldn't load data for that city.");
     return organizeCostData(await res.json());
+}
+
+export async function getFavorites(token) {
+    const res = await fetch(`${BASE_URL}/api/accounts/favorites/`, {
+        headers: { Authorization: `Token ${token}` },
+    });
+    if (!res.ok) throw new Error("Couldn't load favorite cities. Refresh to try again.");
+    return res.json();
+}
+
+export async function setFavorite(placeId, favorite, token) {
+    // PUT saves the city; DELETE removes it.
+    const method = favorite ? 'PUT' : 'DELETE';
+    const res = await fetch(`${BASE_URL}/api/accounts/favorites/${encodeURIComponent(placeId)}/`, {
+        method,
+        headers: { Authorization: `Token ${token}` },
+    });
+    if (!res.ok) throw new Error("Couldn't update your favorites. Try again.");
 }

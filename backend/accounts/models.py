@@ -27,3 +27,14 @@ class UserProfile(models.Model):
     def __str__(self):
         return self.user.username
 
+
+
+class FavoriteCity(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="favorite_cities")
+    city = models.ForeignKey(City, on_delete=models.CASCADE)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["user", "city"], name="unique_user_favorite_city")
+        ]
+        ordering = ["id"]
