@@ -5,8 +5,10 @@ import { getCityCosts } from "../utils/api";
 import Loader from "../components/Loader.jsx";
 import CoverageBar from "../components/CoverageBar.jsx";
 import ScoreLegend from "../components/ScoreLegend.jsx";
+import CityBreakdown from "../components/CityBreakdown.jsx";
+import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 
-import { TrendingUp, TrendingUpDown, TrendingDown } from "lucide-react";
+import { TrendingUp, TrendingUpDown, TrendingDown, MapPin } from "lucide-react";
 
 function scoreColor(score) {
     if (score) {
@@ -87,21 +89,104 @@ function ViewDetails() {
     }
 
     return (
-        <div className="min-h-screen  bg-bg px-6 py-12">
-            <div className="flex items-center justify-center gap-4
-            mt-8 mx-auto  py-4 max-w-xl border-b border-border">
-                <h2 className="text-center p-4">
-                    {results.location.city}, {results.location.state}
-                </h2>
+        <div className="min-h-screen  px-6 py-12">
+            <div className="mx-auto max-w-6xl">
+                <div className="flex flex-wrap  items-baseline gap-2">
+                    <h1 className="flex flex-wrap items-baseline gap-2">
+                        <MapPin/>
+                        {results.location.city}, {results.location.state}
+                    </h1>
 
-                <span className={`inline-flex items-center gap-2 rounded-xl text-lg font-semibold px-4 py-2 ${scoreColor(results.personalScore)}`}>
-                    {scoreIcon(results.personalScore)}
-                    {results.personalScore ?? "sign in to see your score"}
-                </span>
+                    <p className="text-sm lg:pl-4 pl-8 ">
+                        {results.breakdown?.county.name} {results.location.metro && ` · ${results.location.metro} metro`}
+                    </p>
+                </div>
+
+                {results.personalScore && (
+                    <p className="mt-2 ml-8">
+                        Your income covers {(results.personalScore / 50).toFixed(1)}&times; a modest budget here.
+                    </p>
+                )}
             </div>
 
-            <CoverageBar score={results.personalScore} />
-            <ScoreLegend />
+            <div className="my-8 mx-auto grid gap-6 xl:grid-cols-5 max-w-6xl">
+                <div className="grid xl:col-span-3 gap-6">
+                    <CityBreakdown breakdown={results.breakdown} />
+
+
+                    <div className="rounded-xl border border-border bg-white p-6 ">
+                        <h3 className="">Housing &amp; Income</h3>
+                        <p className="text-xs">Census ACS 2020-2024 data</p>
+
+                        <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
+                            <div className="card border p-4">
+                                <p className="text-sm! ">Median Rent</p>
+                                <h3>{formatDollar(results.housing.medianRent)}</h3>
+                            </div>
+                            <div className="card border p-3 ">
+                                <p className="text-sm!">Median Income</p>
+                                <h3>{formatDollar(results.housing.medianIncome)}</h3>
+                            </div>
+
+                            <div className="card border p-3 ">
+                                <p className="text-sm! ">Median Home Value</p>
+                                <h3>{formatDollar(results.housing.medianHomeValue)}</h3>
+                            </div>
+                            <div className="card border p-3 ">
+                                <p className="text-sm! ">Rent as % of Income</p>
+                                <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
+                                    {formatPercent(results.housing.rentPercentIncome).percent}
+                                </h3>
+                            </div>
+
+
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <div className="grid content-start xl:col-span-2 gap-6">
+                    <div className="rounded-xl border border-border bg-white p-6 text-center">
+                        <p className="text-xs ">Your score</p>
+
+                        <span className={`my-2 flex items-center justify-center gap-2 text-4xl font-medium bg-white! ${scoreColor(results.personalScore)}`}>
+                        {scoreIcon(results.personalScore)}
+                            {results.personalScore ?? "sign in to see your score"}
+                    </span>
+
+                        <CoverageBar score={results.personalScore} />
+                    </div>
+                    <div className="bg-white border rounded-xl border-border p-6">
+                        <ScoreLegend />
+
+                    </div>
+
+                    <div className="rounded-xl border border-border bg-white p-6">
+                        <h3>{results.location.metro}</h3>
+                        <p className="mb-4 text-xs text-text-secondary">
+                            Metro price level &middot; BEA 2024
+                        </p>
+
+                        <div className="flex items-baseline gap-2">
+                            <h3 className={formatRPP(results.priceParities.allItems).color}>
+                                {formatRPP(results.priceParities.allItems).percent}
+                            </h3>
+                            <p className="text-sm text-text-secondary">
+                                {formatRPP(results.priceParities.allItems).direction}
+                            </p>
+                        </div>
+
+                        <p className="mt-3 text-xs text-text-secondary">
+                            Covers goods, housing, utilities, and services across the whole metro area.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
         </div>
     );
 }

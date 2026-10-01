@@ -3,19 +3,19 @@ import { TrendingUp, TrendingUpDown, TrendingDown } from "lucide-react";
 
 function ScoreLegend() {
     return (
-        <div className="mx-auto max-w-3xl pt-2">
-            <p className="mb-3 text-sm text-text-secondary">
+        <div className="mx-auto max-w-3xl pt-2 ">
+            <h3 className="mb-3 ">
                 What your score means
-            </p>
+            </h3>
 
             <div className="grid gap-3">
 
                     <div  className="flex items-center gap-3">
                         <span
-                            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-1 text-sm font-medium bg-danger/15 text-danger`}
+                            className={`inline-flex items-center gap-2 rounded-xl px-3 py-1 text-sm font-medium bg-danger/15 text-danger`}
                         >
                             <TrendingDown className="h-4 w-4" />
-                            0 – 50
+                            <span className="w-12  whitespace-nowrap">0 - 50</span>
                         </span>
 
                         <span className="text-sm text-text-secondary">
@@ -25,10 +25,10 @@ function ScoreLegend() {
 
                 <div  className="flex items-center gap-3">
                         <span
-                            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-1 text-sm font-medium bg-warning/15 text-warning`}
+                            className={`inline-flex  items-center gap-2 rounded-xl px-3 py-1 text-sm font-medium bg-warning/15 text-warning`}
                         >
                             <TrendingUpDown className="h-4 w-4" />
-                            51 – 75
+                            <span className=" w-12 whitespace-nowrap">51 - 75</span>
                         </span>
 
                     <span className="text-sm text-text-secondary">
@@ -38,10 +38,10 @@ function ScoreLegend() {
 
                 <div  className="flex items-center gap-3">
                         <span
-                            className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-1 text-sm font-medium bg-success/15 text-success`}
+                            className={`inline-flex  items-center gap-2 rounded-xl px-3 py-1 text-sm font-medium bg-success/15 text-success`}
                         >
                             <TrendingUp className="h-4 w-4" />
-                            76-100
+                            <span className="w-12  whitespace-nowrap">76 - 100</span>
                         </span>
 
                     <span className="text-sm text-text-secondary">

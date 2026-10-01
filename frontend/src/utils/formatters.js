@@ -15,10 +15,8 @@ export function formatRPP(value) {
     const direction = value < 100 ? "below the National average" : "above the National average";
 
     let color;
-    if (value < 97) {
+    if (value < 100) {
         color = "!text-success";
-    } else if (value <= 103) {
-        color = "!text-text-primary";
     } else if (value <= 110) {
         color = "!text-warning";
     } else {
