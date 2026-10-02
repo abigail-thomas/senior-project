@@ -23,7 +23,7 @@ function CoverageBar( {score}) {
             {/* their ratio, floating above wherever the fill ends */}
             <div className="relative mb-2 h-4 text-xs">
                 <span
-                    className="absolute -translate-x-1/2 font-medium"
+                    className="absolute -translate-x-1/2 font-medium text-text-primary "
                     style={{ left: `${percent}%` }}
                 >
                     {score}

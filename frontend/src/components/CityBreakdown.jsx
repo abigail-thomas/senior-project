@@ -1,4 +1,5 @@
 import { formatHousehold } from "../utils/formatters";
+import {BadgeDollarSign, BuildingComplex, Landmark} from 'lucide-react';
 
 const categories = [
     { key: "housing", label: "Rent", color: "bg-housing" },
@@ -45,7 +46,10 @@ function CityBreakdown({ breakdown }) {
 
     return (
         <div className="rounded-xl border border-border bg-white p-6">
+            <span className="flex gap-2 items-baseline">
+                <Landmark className="text-text-primary translate-y-1"/>
             <h3 className="mb-1">What it costs to live here</h3>
+            </span>
             <p className="mb-4 text-xs text-text-secondary">
                 Monthly, for {formatHousehold(breakdown.household)} &middot;{" "}
                 {breakdown.county.name}
@@ -84,6 +88,7 @@ function CityBreakdown({ breakdown }) {
                     ${total.toLocaleString()} / mo
                 </span>
             </div>
+            
 
             <p className="mt-3 text-xs ">
                 Rent number is {breakdown.city.name}&apos;s median rent Census data. Remaining values are the {breakdown.county.name} budget from the Economic

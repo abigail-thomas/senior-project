@@ -90,6 +90,7 @@ def cost_of_living(request):
     # the personal ratio, only if someone is signed in
     personal_ratio = None
     personal_score = None
+    personal_salary = None
 
     # from affordability score:
     # gives details of what went into making the score
@@ -105,6 +106,8 @@ def cost_of_living(request):
             # household for the epi data
             household = scoring.household_code(user_profile.adults, user_profile.children)
             breakdown = scoring.breakdown(place, household)
+            personal_salary = user_profile.salary
+
 
 
 
@@ -142,6 +145,7 @@ def cost_of_living(request):
             "personal_score": personal_score,
             "personal_coverage": personal_ratio,
             "breakdown": breakdown,
+            "personal_salary": personal_salary,
     })
 
 # cities endpoint

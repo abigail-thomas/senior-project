@@ -30,6 +30,7 @@ function organizeCostData(data) {
         personalScore: data.personal_score,
         personalCoverage: data.personal_coverage,
         breakdown: data.breakdown,
+        personalSalary: data.personal_salary,
     };
 }
 
