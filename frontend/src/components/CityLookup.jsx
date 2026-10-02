@@ -58,7 +58,7 @@ function CityLookup() {
         const start = Date.now();
 
 
-        {/* api fetch in here w {city} and {currency} */}
+        /* api fetch in here w {city} and {currency} */
         try {
             organized = await getCityCosts(selectedCity.place_ID);
         } catch (e) {
