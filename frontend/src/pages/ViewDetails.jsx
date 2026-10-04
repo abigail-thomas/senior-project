@@ -9,24 +9,31 @@ import CityBreakdown from "../components/CityBreakdown.jsx";
 import BarChart from "../components/BarChart";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 
-import {TrendingUp, TrendingUpDown, TrendingDown, MapPin, BuildingComplex, Houses} from "lucide-react";
+import {
+    TrendingUp,
+    TrendingUpDown,
+    TrendingDown,
+    MapPin,
+    BuildingComplex,
+    Houses,
+    Info
+} from "lucide-react";
 
 function scoreColor(score) {
     if (score) {
         if (score <= 50) {
-            return "bg-danger/15 text-danger"
+            return "bg-danger/15 text-danger";
         }
         if (score <= 75) {
-            return "bg-warning/15 text-warning"
+            return "bg-warning/15 text-warning";
+        } else {
+            return "bg-success/15 text-success";
         }
-        else {
-            return "bg-success/15 text-success"
-        }
-    }
-    else {
+    } else {
         return "bg-bg text-text-secondary";
     }
 }
+
 function scoreIcon(score) {
     if (score == null) {
         return null;
@@ -50,8 +57,7 @@ function ViewDetails() {
     const [results, setResults] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-
-
+    const [showScoreLegend, setShowScoreLegend] = useState(false);
 
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
@@ -75,139 +81,190 @@ function ViewDetails() {
 
     if (loading) {
         return (
-            <main className="min-h-screen bg-bg px-6 py-12">
+            <div className="bg-bg px-6 py-12">
                 <Loader />
-            </main>
+            </div>
         );
     }
 
     if (error) {
         return (
-            <main className="min-h-screen bg-bg px-6 py-12">
+            <div className="bg-bg px-6 py-12">
                 <p className="mx-auto max-w-3xl text-danger">{error}</p>
-            </main>
+            </div>
         );
     }
 
     return (
-        <div className="min-h-screen px-6 py-12">
-            <div className="pb-4 mx-auto max-w-6xl">
-                <div className="flex flex-wrap  items-baseline gap-2">
+        <div className="bg-bg px-6 py-12">
+
+            {/* header */}
+            <div className="mx-auto max-w-7xl pb-6">
+                <div className="flex flex-wrap items-baseline gap-2">
                     <h1 className="flex flex-wrap items-baseline gap-2">
-                        <MapPin/>
+                        <MapPin />
                         {results.location.city}, {results.location.state}
                     </h1>
 
-                    <p className="text-sm lg:pl-4 pl-8 ">
-                        {results.breakdown?.county.name} {results.location.metro && ` - ${results.location.metro} metro`}
+                    <p className="pl-8 text-sm text-text-secondary lg:pl-4">
+                        {results.breakdown?.county.name}
+                        {results.location.metro &&
+                            ` - ${results.location.metro} metro`}
                     </p>
                 </div>
 
                 {results.personalScore && (
-                    <p className="mt-2 ml-8">
-                        Your income covers {(results.personalScore / 50).toFixed(1)}&times; a modest budget here.
+                    <p className="ml-8 mt-2 text-text-secondary">
+                        Your income covers{" "}
+                        {(results.personalScore / 50).toFixed(1)}&times; a
+                        modest budget here.
                     </p>
                 )}
             </div>
 
-            <div className="my-8 mx-auto grid gap-2 xl:grid-cols-5 max-w-7xl">
-                <div className="grid content-start xl:col-span-3 gap-2">
+            <div className="mx-auto grid max-w-7xl gap-6 xl:grid-cols-3">
+
+                {/* main column */}
+                <div className="grid content-start gap-6 xl:col-span-2">
+
                     <CityBreakdown breakdown={results.breakdown} />
 
+                    {/* census figures, measured for this city */}
+                    <div className="grid grid-cols-1 rounded-xl border border-border bg-white p-6">
 
+                        <span className="flex items-baseline gap-2">
+                            <Houses className="translate-y-1 text-text-primary" />
+                            <h3 className="mb-1">Housing &amp; Income</h3>
+                        </span>
 
-                    <div className="grid lg:grid-cols-2 gap-2">
+                        <p className="mb-5 text-xs text-text-secondary">
+                            Census ACS 2020-2024 data
+                        </p>
 
-                        { /* census results*/}
-                        <div className=" rounded-xl border border-border bg-white p-6">
-                            <span className="flex gap-2 items-baseline">
-                                <Houses className="text-text-primary translate-y-1"/>
-                            <h3 className="mb-1">Housing & Income</h3>
-                            </span>
-                                <p className="mb-4 text-xs text-text-secondary">Census ACS 2020-2024 data</p>
+                        <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                                <span className="text-sm text-text-secondary">
+                                    Median rent
+                                </span>
+                                <span className="font-medium text-text-primary">
+                                    {formatDollar(results.housing.medianRent)}
+                                </span>
+                            </div>
 
-                                <div className="grid gap-x-6 gap-y-3 sm:grid-cols-1">
-                                    <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                        <span className="text-sm text-text-secondary">Median rent</span>
-                                        <span className="font-medium text-text-primary ">{formatDollar(results.housing.medianRent)}</span>
-                                    </div>
+                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                                <span className="text-sm text-text-secondary">
+                                    Median income
+                                </span>
+                                <span className="font-medium text-text-primary">
+                                    {formatDollar(results.housing.medianIncome)}
+                                </span>
+                            </div>
 
-                                    <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                        <span className="text-sm text-text-secondary">Median income</span>
-                                        <span className="font-medium text-text-primary ">{formatDollar(results.housing.medianIncome)}</span>
-                                    </div>
+                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                                <span className="text-sm text-text-secondary">
+                                    Median home value
+                                </span>
+                                <span className="font-medium text-text-primary">
+                                    {formatDollar(
+                                        results.housing.medianHomeValue
+                                    )}
+                                </span>
+                            </div>
 
-                                    <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                        <span className="text-sm text-text-secondary">Median home value</span>
-                                        <span className="font-medium text-text-primary ">{formatDollar(results.housing.medianHomeValue)}</span>
-                                    </div>
-
-                                    <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                        <span className="text-sm text-text-secondary">Rent as % of income</span>
-                                        <span className={`font-medium ${formatPercent(results.housing.rentPercentIncome).color}`}>
-                                        {formatPercent(results.housing.rentPercentIncome).percent}
-                                    </span>
-                                    </div>
-                                </div>
+                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                                <span className="text-sm text-text-secondary">
+                                    Rent as % of income
+                                </span>
+                                <span
+                                    className={`font-medium ${
+                                        formatPercent(
+                                            results.housing.rentPercentIncome
+                                        ).color
+                                    }`}
+                                >
+                                    {
+                                        formatPercent(
+                                            results.housing.rentPercentIncome
+                                        ).percent
+                                    }
+                                </span>
+                            </div>
                         </div>
-                        <BarChart results={results} />
-
-
-
-
                     </div>
 
-
-
+                    <BarChart results={results} />
                 </div>
 
-                <div className="grid content-start xl:col-span-2 gap-2">
-                    <div className=" rounded-xl border border-border bg-white p-5 text-center">
-                        <p className="text-xs ">Your score</p>
+                {/* sidebar */}
+                <div className="grid content-start gap-6">
 
-                        <span className={`my-2 flex items-center justify-center gap-2 text-4xl font-medium bg-white! ${scoreColor(results.personalScore)}`}>
-                        {scoreIcon(results.personalScore)}
-                            {results.personalScore ?? "sign in to see your score"}
-                    </span>
+                    <div className="rounded-xl border border-border bg-white p-6 ">
+                        <span className="flex items-baseline gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setShowScoreLegend(true)}
+                                aria-label="What does this score mean?"
+                                className="cursor-pointer text-text-secondary hover:text-text-primary">
+
+                                <Info className="translate-y-1 text-text-primary" />
+
+                            </button>
+                            <h3 className="mb-1">Your Score</h3>
+                        </span>
+
+                        <span
+                            className={`mt-4 mb-2 flex items-center justify-center gap-2 bg-white! text-4xl font-medium ${scoreColor(
+                                results.personalScore
+                            )}`}
+                        >
+                            {scoreIcon(results.personalScore)}
+                            {results.personalScore ??
+                                "sign in to see your score"}
+                        </span>
 
                         <CoverageBar score={results.personalScore} />
-                    </div>
-                    <div className=" bg-white border rounded-xl border-border p-5">
-                        <ScoreLegend />
 
+                        <ScoreLegend open={showScoreLegend} onClose={() => setShowScoreLegend(false)}/>
                     </div>
 
-                    { /* bea all items rpp*/}
-                    <div className="  rounded-xl border border-border bg-white p-5">
-                        <span className="flex gap-2 items-baseline">
-                            <BuildingComplex className="text-text-primary translate-y-1"/>
+                    {/* bea price level for the whole metro */}
+                    <div className="rounded-xl border border-border bg-white p-6">
+                        <span className="flex items-baseline gap-2">
+                            <BuildingComplex className="translate-y-1 text-text-primary" />
                             <h3>{results.location.metro}</h3>
                         </span>
-                        <p className="mb-4 text-xs ">
+
+                        <p className="mb-4 text-xs text-text-secondary">
                             Metro price level - BEA 2024
                         </p>
 
                         <div className="flex items-baseline gap-2">
-                            <h3 className={formatRPP(results.priceParities.allItems).color}>
-                                {formatRPP(results.priceParities.allItems).percent}
+                            <h3
+                                className={
+                                    formatRPP(results.priceParities.allItems)
+                                        .color
+                                }
+                            >
+                                {
+                                    formatRPP(results.priceParities.allItems)
+                                        .percent
+                                }
                             </h3>
-                            <p className="text-sm ">
-                                {formatRPP(results.priceParities.allItems).direction}
+                            <p className="text-sm text-text-secondary">
+                                {
+                                    formatRPP(results.priceParities.allItems)
+                                        .direction
+                                }
                             </p>
                         </div>
 
-                        <p className="mt-3 text-xs ">
-                            Covers goods, housing, utilities, and services across the whole metro area.
+                        <p className="mt-3 text-xs text-text-secondary">
+                            Covers goods, housing, utilities, and services
+                            across the whole metro area.
                         </p>
                     </div>
-
-
-
                 </div>
-
             </div>
-
-
         </div>
     );
 }

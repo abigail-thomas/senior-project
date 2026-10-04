@@ -1,5 +1,5 @@
 import { formatDollar } from "../utils/formatters";
-
+import {ChartColumnBig, Landmark} from "lucide-react";
 /*
     Two bars comparing the user's salary to the typical household income
     in the city they're looking at.
@@ -24,8 +24,12 @@ function BarChart({ results }) {
     const difference = Math.abs(salary - median);
 
     return (
-        <div className="rounded-xl border border-border bg-white p-6">
-            <h3>Income Comparison</h3>
+        <div className="bg-white rounded-xl p-6 border border-border">
+            <span className="flex gap-2 items-baseline">
+                <ChartColumnBig className="text-text-primary translate-y-1"/>
+            <h3 className="mb-1">Income Comparison</h3>
+            </span>
+
             <p className="mb-6 text-xs text-text-secondary">
                 Compared to the typical household in {results.location.city}
             </p>

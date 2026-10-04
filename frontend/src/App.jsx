@@ -18,6 +18,9 @@ function App() {
   const [displayName, setDisplayName] = useState(localStorage.getItem('username') || '')
 
   return (
+      <div >
+
+
     <BrowserRouter>
     <NavBar 
         isAuthenticated={isAuthenticated}
@@ -65,6 +68,7 @@ function App() {
       <Footer/>
 
     </BrowserRouter>
+      </div>
 
 )
 }

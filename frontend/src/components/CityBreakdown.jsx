@@ -1,10 +1,10 @@
 import { formatHousehold } from "../utils/formatters";
-import {BadgeDollarSign, BuildingComplex, Landmark} from 'lucide-react';
+import { Landmark} from 'lucide-react';
 
 const categories = [
     { key: "housing", label: "Rent", color: "bg-housing" },
     { key: "food", label: "Food", color: "bg-food" },
-    { key: "transportation", label: "Transport", color: "bg-transport" },
+    { key: "transportation", label: "Gas & Auto", color: "bg-transport" },
     { key: "healthcare", label: "Healthcare", color: "bg-health" },
     { key: "childcare", label: "Childcare", color: "bg-childcare" },
     { key: "taxes", label: "Taxes", color: "bg-taxes" },
@@ -88,7 +88,7 @@ function CityBreakdown({ breakdown }) {
                     ${total.toLocaleString()} / mo
                 </span>
             </div>
-            
+
 
             <p className="mt-3 text-xs ">
                 Rent number is {breakdown.city.name}&apos;s median rent Census data. Remaining values are the {breakdown.county.name} budget from the Economic
