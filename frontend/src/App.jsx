@@ -6,6 +6,7 @@ import Home from './pages/Home.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
 import Footer from './components/Footer.jsx'
+import BudgetPage from './pages/BudgetPage.jsx'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -25,6 +26,7 @@ function App() {
         element={<AuthPage setIsAuthenticated={setIsAuthenticated} />} />
         <Route path="/signup" 
         element={<SignUpPage setIsAuthenticated={setIsAuthenticated} />} />
+        <Route path="/budget" element={<BudgetPage />} />
       </Routes>
 
       <Footer/>
