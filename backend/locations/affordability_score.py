@@ -159,7 +159,7 @@ def personal_score(user_profile, place):
     if result > 100:
         result = 100
 
-    return round(result, 1)
+    return round(result, 0)
 
 def breakdown(place, household=default_household):
 

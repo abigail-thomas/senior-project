@@ -2,6 +2,7 @@ import { useState } from 'react'
 import {BrowserRouter, Routes, Route} from 'react-router-dom'
 import './App.css'
 import NavBar from './components/NavBar.jsx'
+import ScrollUp from './components/ScrollUp.jsx'
 import Home from './pages/Home.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
@@ -17,6 +18,9 @@ function App() {
   const [displayName, setDisplayName] = useState(localStorage.getItem('username') || '')
 
   return (
+      <div >
+
+
     <BrowserRouter>
     <NavBar 
         isAuthenticated={isAuthenticated}
@@ -24,7 +28,7 @@ function App() {
         username={displayName}
         setUsername={setDisplayName}
     />
-
+    <ScrollUp/>
       <Routes>
         <Route path="/" element={<Home />} />
 
@@ -64,6 +68,7 @@ function App() {
       <Footer/>
 
     </BrowserRouter>
+      </div>
 
 )
 }

@@ -15,10 +15,8 @@ export function formatRPP(value) {
     const direction = value < 100 ? "below the National average" : "above the National average";
 
     let color;
-    if (value < 97) {
+    if (value < 100) {
         color = "!text-success";
-    } else if (value <= 103) {
-        color = "!text-text-primary";
     } else if (value <= 110) {
         color = "!text-warning";
     } else {
@@ -50,3 +48,20 @@ export function formatPercent(value) {
 
     return { percent: `${value}%`, color };}
 
+// "2p1c" becomes "2 adults, 1 child"
+export function formatHousehold(code) {
+    if (!code) {
+        return "1 adult";
+    }
+
+    const adults = Number(code[0]);
+    const children = Number(code[2]);
+
+    const adultText = `${adults} ${adults === 1 ? "adult" : "adults"}`;
+
+    if (children === 0) {
+        return adultText;
+    }
+
+    return `${adultText}, ${children} ${children === 1 ? "child" : "children"}`;
+}
