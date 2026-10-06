@@ -95,6 +95,7 @@ def cost_of_living(request):
     # from affordability score:
     # gives details of what went into making the score
     breakdown = None
+    hometown = None
 
 
     if request.user.is_authenticated:
@@ -107,6 +108,9 @@ def cost_of_living(request):
             household = scoring.household_code(user_profile.adults, user_profile.children)
             breakdown = scoring.breakdown(place, household)
             personal_salary = user_profile.salary
+
+            if user_profile.current_city:
+                hometown = user_profile.current_city.place_ID
 
 
 
@@ -146,6 +150,7 @@ def cost_of_living(request):
             "personal_coverage": personal_ratio,
             "breakdown": breakdown,
             "personal_salary": personal_salary,
+            "hometown": hometown,
     })
 
 # cities endpoint

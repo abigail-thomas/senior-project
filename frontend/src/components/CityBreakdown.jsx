@@ -3,7 +3,7 @@ import { Landmark} from 'lucide-react';
 
 const categories = [
     { key: "housing", label: "Rent", color: "bg-housing" },
-    { key: "food", label: "Food", color: "bg-food" },
+    { key: "food", label: "Food & Groceries", color: "bg-food" },
     { key: "transportation", label: "Gas & Auto", color: "bg-transport" },
     { key: "healthcare", label: "Healthcare", color: "bg-health" },
     { key: "childcare", label: "Childcare", color: "bg-childcare" },
@@ -51,8 +51,7 @@ function CityBreakdown({ breakdown }) {
             <h3 className="mb-1">What it costs to live here</h3>
             </span>
             <p className="mb-4 text-xs text-text-secondary">
-                Monthly, for {formatHousehold(breakdown.household)} &middot;{" "}
-                {breakdown.county.name}
+                Monthly, for {formatHousehold(breakdown.household)} - {breakdown.county.name}
             </p>
 
             {/* one bar showing how the total splits up */}
@@ -91,7 +90,7 @@ function CityBreakdown({ breakdown }) {
 
 
             <p className="mt-3 text-xs ">
-                Rent number is {breakdown.city.name}&apos;s median rent Census data. Remaining values are the {breakdown.county.name} budget from the Economic
+                Rent number is {breakdown.city.name}'s median rent Census data. Remaining values are the {breakdown.county.name} budget from the Economic
                 Policy Institute.
             </p>
         </div>

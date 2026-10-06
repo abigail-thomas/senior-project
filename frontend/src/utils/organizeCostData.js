@@ -31,6 +31,7 @@ function organizeCostData(data) {
         personalCoverage: data.personal_coverage,
         breakdown: data.breakdown,
         personalSalary: data.personal_salary,
+        hometown: data.hometown,
     };
 }
 

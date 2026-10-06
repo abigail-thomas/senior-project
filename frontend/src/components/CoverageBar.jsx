@@ -18,10 +18,10 @@ function CoverageBar( {score}) {
     }
 
     return (
-        <div className="mx-auto max-w-3xl py-8">
+        <div className="mx-auto max-w-3xl py-6">
 
             {/* their ratio, floating above wherever the fill ends */}
-            <div className="relative mb-2 h-4 text-xs">
+            <div className="relative h-4 text-xs">
                 <span
                     className="absolute -translate-x-1/2 font-medium text-text-primary "
                     style={{ left: `${percent}%` }}
@@ -30,7 +30,7 @@ function CoverageBar( {score}) {
                 </span>
             </div>
 
-            <div className="relative h-2.5 overflow-hidden rounded-full border border-border bg-white">
+            <div className="relative h-3 overflow-hidden rounded-full border border-border bg-white">
                 {/* how far their income actually goes */}
                 <div
                     className={`absolute left-0 top-0 h-full ${fill}`}
