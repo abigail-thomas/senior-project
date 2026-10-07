@@ -172,7 +172,6 @@ function OverviewTab() {
                         </div>
                     </div>
 
-                    <BarChart results={results} />
                 </div>
 
                 {/* sidebar */}
@@ -189,25 +188,31 @@ function OverviewTab() {
                                 <Info className="translate-y-1 text-text-primary" />
 
                             </button>
-                            <h3 className="">Your Score</h3>
+                            <h3 className="">Affordability Score</h3>
                         </span>
 
                         <span
-                            className={`mt-4  flex items-center justify-center gap-2 bg-white! text-5xl font-medium ${scoreColor(
+                            className={` mt-4 flex items-center justify-center gap-2 bg-white! text-5xl font-medium ${scoreColor(
                                 results.personalScore
                             )}`}
                         >
+
                             {scoreIcon(results.personalScore)}
-                            {results.personalScore ??
-                                "sign in to see your score"}
+                            <span className="mr-8">
+                                {results.personalScore ??
+                                    "sign in to see your score"}
+                            </span>
+
                         </span>
 
-                        <CoverageBar score={results.personalScore} />
+                        <CoverageBar score={results.personalScore}/>
 
                         <ScoreLegend open={showScoreLegend} onClose={() => setShowScoreLegend(false)}/>
                     </div>
 
                     {/* bea price level for the whole metro */}
+                    { results.priceParities.allItems && (
+
                     <div className="rounded-xl border border-border bg-white p-6">
                         <span className="flex items-baseline gap-2">
                             <BuildingComplex className="translate-y-1 text-text-primary" />
@@ -243,6 +248,7 @@ function OverviewTab() {
                             across the whole metro area.
                         </p>
                     </div>
+                    )}
                 </div>
             </div>
         </div>
