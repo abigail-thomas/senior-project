@@ -161,6 +161,7 @@ def profile(request):
             "email": user.email,
             "city": {
                 "id": user_profile.current_city.id,
+                "place_ID": user_profile.current_city.place_ID,
                 "name": user_profile.current_city.name,
                 "state": user_profile.current_city.state,
             } if user_profile.current_city else None,

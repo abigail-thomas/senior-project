@@ -38,3 +38,14 @@ export async function setFavorite(placeId, favorite, token) {
     });
     if (!res.ok) throw new Error("Couldn't update your favorites. Try again.");
 }
+
+
+export async function getProfile() {
+    const token = localStorage.getItem('authToken');
+    const res = await fetch(`${BASE_URL}/api/accounts/profile/`, {
+        headers: { Authorization: `Token ${token}` },
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load your profile.");
+    return data;
+}
