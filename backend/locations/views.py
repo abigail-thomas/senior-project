@@ -2,14 +2,30 @@ import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import City, CensusCost, MetroCost
+from .models import City, CensusCost, MetroCost, CountyCost
 # Create your views here.
 from dotenv import load_dotenv
 
+# use this so it can register when someone is signed-in
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.response import Response
+
+
 load_dotenv()
 
-# cost of living endpoint
+from accounts.models import UserProfile
+from locations import affordability_score as scoring
+
+# use this so it can register when someone is signed-in
+
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([AllowAny])
 def cost_of_living(request):
+    # cost of living endpoint
+
     # BEA metro area
     # metro_id = request.GET.get("metro_id")
     # metro = City.objects.get(metro_ID=metro_id)
@@ -26,7 +42,7 @@ def cost_of_living(request):
     census = CensusCost.objects.filter(place=place, year=2024).first()
 
     if census == None:
-        return JsonResponse({
+        return Response({
             "error": "Not enough data available for this location."
         }, status=404)
 
@@ -43,8 +59,63 @@ def cost_of_living(request):
     if metro and metro.metro_ID:
         metro_cost = MetroCost.objects.filter(metro_area=metro, year=2024).first()
 
+    # county budget data from EPI
+    county_costs = []
+    county_name = None
 
-    return JsonResponse({
+    if place.county_fips:
+        # note there are year discrepancies, this was PUBLISHED 2026 but the data is 2025
+        # this data is one year off from the census data, BUT census data should be published early december
+        # we can easily import that updated data...i hope
+        rows = CountyCost.objects.filter(county_fips=place.county_fips, year=2026)
+
+        first = rows.first() # grab the first row since they all have the same county
+        county_name = first.county_name if first else None
+
+
+        for row in rows:
+            county_costs.append({
+                "family_type": row.family_type,
+                "housing": row.housing,
+                "food": row.food,
+                "transportation": row.transportation,
+                "healthcare": row.healthcare,
+                "other_necessities": row.other_necessities,
+                "childcare": row.childcare,
+                "taxes": row.taxes,
+                "total": row.total,
+                "median_family_income": row.median_family_income,
+            })
+
+    # the personal ratio, only if someone is signed in
+    personal_ratio = None
+    personal_score = None
+    personal_salary = None
+
+    # from affordability score:
+    # gives details of what went into making the score
+    breakdown = None
+    hometown = None
+
+
+    if request.user.is_authenticated:
+        user_profile = UserProfile.objects.filter(user=request.user).first()
+        personal_ratio = scoring.personal_coverage(user_profile, place)
+        personal_score = scoring.personal_score(user_profile, place) # this is just the ratio x 50
+
+        if user_profile:
+            # household for the epi data
+            household = scoring.household_code(user_profile.adults, user_profile.children)
+            breakdown = scoring.breakdown(place, household)
+            personal_salary = user_profile.salary
+
+            if user_profile.current_city:
+                hometown = user_profile.current_city.place_ID
+
+
+
+
+    return Response({
              "metro": {
                 "id": metro.id if metro else None,
                 "name": metro.name if metro else None,
@@ -70,6 +141,16 @@ def cost_of_living(request):
                 "median_home_value": median_home_value,
                 "rent_as_percent_income": rent_as_percent_income,
             },
+            "county": {
+                "county_fips": place.county_fips,
+                "county_name": county_name,
+                "budgets": county_costs,
+            },
+            "personal_score": personal_score,
+            "personal_coverage": personal_ratio,
+            "breakdown": breakdown,
+            "personal_salary": personal_salary,
+            "hometown": hometown,
     })
 
 # cities endpoint

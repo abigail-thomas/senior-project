@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
+import MoneyInput from "../components/MoneyInput.jsx";
 
 // Basic client-side password checks that mirror Django's default
 // AUTH_PASSWORD_VALIDATORS as closely as is practical in the browser.
@@ -20,7 +21,7 @@ function getPasswordError(password, username) {
     return "";
 }
 
-function AuthPage({ setIsAuthenticated }) {
+function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     // Current step
     const [step, setStep] = useState(1);
 
@@ -29,6 +30,9 @@ function AuthPage({ setIsAuthenticated }) {
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
+    const [firstName, setFirstName] = useState("");
+    const [lastName, setLastName] = useState("");
+
 
     // User information
     const [query, setQuery] = useState("");
@@ -36,10 +40,13 @@ function AuthPage({ setIsAuthenticated }) {
     const [selectedCity, setSelectedCity] = useState(null);
     const [salary, setSalary] = useState("");
 
-    // Spending habits
-    const [eatingOut, setEatingOut] = useState("");
-    const [transportation, setTransportation] = useState("");
-    const [entertainment, setEntertainment] = useState("");
+    // for the EPI data - users can change this later in profile
+    const [adults, setAdults] = useState("");
+    const [children, setChildren] = useState("");
+    const [housingSpend, setHousingSpend] = useState("");
+    const [foodSpend, setFoodSpend] = useState("");
+    const [transportSpend, setTransportSpend] = useState("");
+    const [otherSpend, setOtherSpend] = useState("");
 
     const [error, setError] = useState("");
     const [citiesError, setCitiesError] = useState("");
@@ -49,9 +56,7 @@ function AuthPage({ setIsAuthenticated }) {
     useEffect(() => {
         async function loadCities() {
             try {
-                const res = await fetch(
-                    "http://127.0.0.1:8000/api/cities"
-                );
+                const res = await fetch("http://127.0.0.1:8000/api/cities/");
 
                 const data = await res.json();
 
@@ -72,9 +77,12 @@ function AuthPage({ setIsAuthenticated }) {
 
     // Filter cities based on what the user types
     const filteredCities = cities
-        .filter((city) =>
-            city.name.toLowerCase().startsWith(query.toLowerCase())
-        )
+        .filter((city) => {
+            const search = query.toLowerCase().replace(/,/g, "").trim();
+            const full = `${city.name} ${city.state}`.toLowerCase();
+
+            return full.startsWith(search);
+        })
         .slice(0, 10);
 
     // Move to the next step
@@ -103,6 +111,11 @@ function AuthPage({ setIsAuthenticated }) {
                 setError("Please enter your annual salary.");
                 return;
             }
+
+            if (!adults || !children) {
+                setError("Please select your household size.");
+                return;
+            }
         }
 
         setStep(step + 1);
@@ -115,7 +128,7 @@ function AuthPage({ setIsAuthenticated }) {
     }
 
     // Register the user
-    async function handleSubmit(event) {
+    async function handleSubmit(event, skipSpending = false) {
         event.preventDefault();
         setError("");
 
@@ -138,9 +151,12 @@ function AuthPage({ setIsAuthenticated }) {
                         password,
                         city_id: selectedCity.id,
                         salary,
-                        eating_out: eatingOut,
-                        transportation,
-                        entertainment,
+                        adults,
+                        children,
+                        housing_spend: skipSpending ? "" : housingSpend,
+                        food_spend: skipSpending ? "" : foodSpend,
+                        transportation_spend: skipSpending ? "" : transportSpend,
+                        other_spend: skipSpending ? "" : otherSpend,
                     }),
                 }
             );
@@ -157,6 +173,8 @@ function AuthPage({ setIsAuthenticated }) {
             }
 
             localStorage.setItem("authToken", data.token);
+            localStorage.setItem("username", data.username);
+            setDisplayName(data.username);
             setIsAuthenticated(true);
 
             navigate("/");
@@ -166,87 +184,55 @@ function AuthPage({ setIsAuthenticated }) {
         }
     }
 
+    // the three steps, used to build the stepper
+    const steps = [
+        { number: 1, label: "Account" },
+        { number: 2, label: "About You" },
+        { number: 3, label: "Spending" },
+    ];
+
     return (
-        <main className="min-h-screen bg-[#F8FAFC] px-6 py-12 font-gabarito">
-            <section className="mx-auto max-w-md rounded-3xl bg-[#FFFFFF] p-8 shadow-sm">
+        <main className="min-h-screen bg-bg px-6 py-16 font-gabarito">
+            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-10 shadow-sm">
 
                 {/* Stepper */}
-                <ul className="relative mb-8 flex flex-row gap-x-2">
+                <ul className="mb-10 flex flex-row gap-x-2">
+                    {steps.map((s) => (
+                        <li
+                            key={s.number}
+                            className="group flex shrink basis-0 flex-1 items-center gap-2"
+                        >
+                            <div className="inline-flex shrink-0 min-h-7 items-center justify-center align-middle text-xs">
+                                <span
+                                    className={`flex size-7 shrink-0 items-center justify-center rounded-full font-medium ${
+                                        step >= s.number
+                                            ? "bg-primary text-white"
+                                            : "bg-bg text-text-secondary"
+                                    }`}
+                                >
+                                    {s.number}
+                                </span>
 
-                    {/* Step 1 */}
-                    <li className="flex items-center gap-2 shrink basis-0 flex-1 group">
-                        <div className="inline-flex min-h-7 min-w-7 items-center justify-center text-xs align-middle">
-                            <span
-                                className={`flex size-7 shrink-0 items-center justify-center rounded-full font-medium ${
-                                    step >= 1
-                                        ? "bg-[#2563EB] text-white"
-                                        : "bg-[#F8FAFC] text-[#64748B]"
-                                }`}
-                            >
-                                1
-                            </span>
+                                    <span className="ms-2 block text-sm font-medium text-text-primary">
+                                    {s.label}
+                                </span>
+                            </div>
 
-                            <span className="ms-2 block text-sm font-medium text-[#1E293B]">
-                                Account
-                            </span>
-                        </div>
-
-                        <div className="h-px w-full flex-1 bg-[#E2E8F0] group-last:hidden"></div>
-                    </li>
-
-                    {/* Step 2 */}
-                    <li className="flex items-center gap-2 shrink basis-0 flex-1 group">
-                        <div className="inline-flex min-h-7 min-w-7 items-center justify-center text-xs align-middle">
-                            <span
-                                className={`flex size-7 shrink-0 items-center justify-center rounded-full font-medium ${
-                                    step >= 2
-                                        ? "bg-[#2563EB] text-white"
-                                        : "bg-[#F8FAFC] text-[#64748B]"
-                                }`}
-                            >
-                                2
-                            </span>
-
-                            <span className="ms-2 block text-sm font-medium text-[#1E293B]">
-                                About You
-                            </span>
-                        </div>
-
-                        <div className="h-px w-full flex-1 bg-[#E2E8F0] group-last:hidden"></div>
-                    </li>
-
-                    {/* Step 3 */}
-                    <li className="flex items-center gap-2 shrink basis-0 flex-1 group">
-                        <div className="inline-flex min-h-7 min-w-7 items-center justify-center text-xs align-middle">
-                            <span
-                                className={`flex size-7 shrink-0 items-center justify-center rounded-full font-medium ${
-                                    step >= 3
-                                        ? "bg-[#2563EB] text-white"
-                                        : "bg-[#F8FAFC] text-[#64748B]"
-                                }`}
-                            >
-                                3
-                            </span>
-
-                            <span className="ms-2 block text-sm font-medium text-[#1E293B]">
-                                Spending
-                            </span>
-                        </div>
-                    </li>
+                            <div className="h-px flex-1 bg-border group-last:hidden" />
+                        </li>
+                    ))}
                 </ul>
 
                 {/* Step 1 Heading */}
                 {step === 1 && (
                     <>
-                        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-[#14B8A6]">
+                        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-secondary">
                             Your account
                         </p>
 
-                        <h1 className="mb-2 text-4xl font-bold text-[#1E293B]">
-                            Create your account
-                        </h1>
+                        <h1 className="mb-2">Create your account</h1>
 
-                        <p className="mb-8 text-base font-normal text-[#64748B]">
+                        <p className="mb-8 text-text-secondary">
                             Start by creating your account.
                         </p>
                     </>
@@ -255,15 +241,13 @@ function AuthPage({ setIsAuthenticated }) {
                 {/* Step 2 Heading */}
                 {step === 2 && (
                     <>
-                        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-[#14B8A6]">
+                        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-secondary">
                             About you
                         </p>
 
-                        <h1 className="mb-2 text-4xl font-bold text-[#1E293B]">
-                            Tell us about you
-                        </h1>
+                        <h1 className="mb-2">Tell us about you</h1>
 
-                        <p className="mb-8 text-base font-normal text-[#64748B]">
+                        <p className="mb-8 text-text-secondary">
                             This information helps us personalize your
                             cost-of-living experience.
                         </p>
@@ -273,31 +257,29 @@ function AuthPage({ setIsAuthenticated }) {
                 {/* Step 3 Heading */}
                 {step === 3 && (
                     <>
-                        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-[#14B8A6]">
+                        <p className="mb-2 text-sm uppercase tracking-[0.2em] text-secondary">
                             Optional
                         </p>
 
-                        <h1 className="mb-2 text-4xl font-bold text-[#1E293B]">
-                            Your spending habits
-                        </h1>
+                        <h1 className="mb-2">Your monthly spending</h1>
 
-                        <p className="mb-8 text-base font-normal text-[#64748B]">
-                            Help us personalize your experience. You can
-                            skip this step and add this information later.
+                        <p className="mb-8 text-text-secondary">
+                            Rough numbers are fine. You can skip this and add it
+                            later.
                         </p>
                     </>
                 )}
 
                 {/* General Error */}
                 {error && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm font-normal text-[#EF4444]">
+                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm text-danger">
                         {error}
                     </p>
                 )}
 
                 {/* City Loading Error */}
                 {citiesError && step === 2 && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm font-normal text-[#EF4444]">
+                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm text-danger">
                         {citiesError}
                     </p>
                 )}
@@ -310,35 +292,65 @@ function AuthPage({ setIsAuthenticated }) {
                     {/* ================= STEP 1 ================= */}
                     {step === 1 && (
                         <>
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                Username
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    First name
+                                    <input
+                                        type="text"
+                                        value={firstName}
+                                        onChange={(e) => setFirstName(e.target.value)}
+                                        placeholder="First Name"
+                                        autoComplete="given-name"
+                                        required
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                    />
+                                </label>
 
-                                <input
-                                    type="text"
-                                    value={username}
-                                    onChange={(e) => setUsername(e.target.value)}
-                                    placeholder="Enter your username"
-                                    autoComplete="username"
-                                    required
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
-                                />
-                            </label>
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Last name
+                                    <input
+                                        type="text"
+                                        value={lastName}
+                                        onChange={(e) => setLastName(e.target.value)}
+                                        placeholder="Last Name"
+                                        autoComplete="family-name"
+                                        required
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                    />
+                                </label>
+                            </div>
+                            {/* username and email are short, so they share a row */}
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Username
 
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                Email
+                                    <input
+                                        type="text"
+                                        value={username}
+                                        onChange={(e) => setUsername(e.target.value)}
+                                        placeholder="Enter your username"
+                                        autoComplete="username"
+                                        required
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                    />
+                                </label>
 
-                                <input
-                                    type="email"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    placeholder="Enter your email"
-                                    autoComplete="email"
-                                    required
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
-                                />
-                            </label>
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Email
 
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
+                                    <input
+                                        type="email"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
+                                        placeholder="Enter your email"
+                                        autoComplete="email"
+                                        required
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                    />
+                                </label>
+                            </div>
+
+                            <label className="grid gap-2 text-sm font-medium text-text-primary">
                                 Password
 
                                 <div className="relative">
@@ -349,13 +361,13 @@ function AuthPage({ setIsAuthenticated }) {
                                         placeholder="Create a password"
                                         autoComplete="new-password"
                                         required
-                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pr-11 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 pr-11 text-base text-text-primary placeholder:text-text-secondary"
                                     />
 
                                     <button
                                         type="button"
                                         onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-[#64748B] hover:text-[#1E293B]"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-text-secondary hover:text-text-primary"
                                         aria-label={showPassword ? "Hide password" : "Show password"}
                                     >
                                         {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
@@ -363,96 +375,141 @@ function AuthPage({ setIsAuthenticated }) {
                                 </div>
                             </label>
 
-                            <button
-                                type="submit"
-                                className="btn mt-2"
-                            >
-                                Continue
-                            </button>
+                            <div className="mt-2 flex justify-end">
+                                <button type="submit" className="btn px-8">
+                                    Continue
+                                </button>
+                            </div>
                         </>
                     )}
 
                     {/* ================= STEP 2 ================= */}
                     {step === 2 && (
                         <>
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                Current City
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Current City
 
-                                <div className="relative">
-                                    <input
-                                        type="text"
-                                        value={query}
-                                        onChange={(e) => {
-                                            setQuery(e.target.value);
-                                            setSelectedCity(null);
-                                        }}
-                                        placeholder="Enter your city"
-                                        required
-                                        className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type="text"
+                                            value={query}
+                                            onChange={(e) => {
+                                                setQuery(e.target.value);
+                                                setSelectedCity(null);
+                                            }}
+                                            placeholder="Enter your city"
+                                            required
+                                            className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                        />
 
-                                    {/* City search results */}
-                                    {query && !selectedCity && (
-                                        <div className="absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-[#E2E8F0] bg-[#FFFFFF] shadow-lg">
-                                            {filteredCities.length > 0 ? (
-                                                filteredCities.map((city) => (
-                                                    <button
-                                                        type="button"
-                                                        key={city.id}
-                                                        onClick={() => {
-                                                            setSelectedCity(city);
-                                                            setQuery(
-                                                                `${city.name}, ${city.state}`
-                                                            );
-                                                        }}
-                                                        className="block w-full cursor-pointer px-4 py-3 text-left text-base text-[#1E293B] hover:bg-[#F8FAFC]"
-                                                    >
-                                                        {city.name}, {city.state}
-                                                    </button>
-                                                ))
-                                            ) : (
-                                                <div className="px-4 py-3 text-sm text-[#64748B]">
-                                                    No cities matching that search
-                                                </div>
-                                            )}
-                                        </div>
-                                    )}
-                                </div>
-                            </label>
+                                        {/* City search results */}
+                                        {query && !selectedCity && (
+                                            <div className="absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-border bg-white shadow-lg">
+                                                {filteredCities.length > 0 ? (
+                                                    filteredCities.map((city) => (
+                                                        <button
+                                                            type="button"
+                                                            key={city.id}
+                                                            onClick={() => {
+                                                                setSelectedCity(city);
+                                                                setQuery(`${city.name}, ${city.state}`);
+                                                            }}
+                                                            className="block w-full cursor-pointer px-4 py-3 text-left text-base text-text-primary hover:bg-bg"
+                                                        >
+                                                            {city.name}, {city.state}
+                                                        </button>
+                                                    ))
+                                                ) : (
+                                                    <div className="px-4 py-3 text-sm text-text-secondary">
+                                                        No cities matching that search
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                </label>
 
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                Annual Salary
+                                <label className="grid gap-2 text-sm font-medium text-text-primary">
+                                    Annual Salary
 
-                                <div className="relative">
-                                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-base text-[#64748B]">
-                                        $
+                                    <div className="relative">
+                                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">
+                                            $
+                                        </span>
+
+                                        <input
+                                            type="number"
+                                            value={salary}
+                                            onChange={(e) => setSalary(e.target.value)}
+                                            placeholder="60000"
+                                            min="0"
+                                            required
+                                            className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary placeholder:text-text-secondary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                        />
+                                    </div>
+                                </label>
+                            </div>
+
+                            {/* household size, used to pick the right EPI budget */}
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <div className="grid gap-2">
+                                    <span className="text-sm font-medium text-text-primary">
+                                        Adults in household
                                     </span>
 
-                                    <input
-                                        type="number"
-                                        value={salary}
-                                        onChange={(e) => setSalary(e.target.value)}
-                                        placeholder="60000"
-                                        min="0"
-                                        required
-                                        className="w-full appearance-none rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 pl-8 text-base font-normal text-[#1E293B] shadow-sm placeholder:text-[#64748B] focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                    />
+                                    <div className="flex gap-2">
+                                        {["1", "2"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setAdults(n)}
+                                                className={`h-11 flex-1 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-400 ${
+                                                    adults === n
+                                                        ? "bg-secondary text-white"
+                                                        : " bg-primary text-white  hover:bg-secondary"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
                                 </div>
-                            </label>
 
-                            <div className="mt-2 flex gap-3">
+                                <div className="grid gap-2">
+                                    <span className="text-sm font-medium text-text-primary">
+                                        Children
+                                    </span>
+
+                                    <div className="flex gap-2">
+                                        {["0", "1", "2", "3", "4"].map((n) => (
+                                            <button
+                                                key={n}
+                                                type="button"
+                                                onClick={() => setChildren(n)}
+                                                className={`h-11 flex-1 rounded-xl  text-base font-medium cursor-pointer transition ease-in-out duration-300 ${
+                                                    children === n
+                                                        ? "bg-secondary text-white"
+                                                        : " bg-primary text-white  hover:bg-secondary"
+                                                }`}
+                                            >
+                                                {n}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div className="mt-2 flex justify-end gap-3">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="btn flex-1"
+                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
                                 >
                                     Back
                                 </button>
 
-                                <button
-                                    type="submit"
-                                    className="btn flex-1"
-                                >
+                                <button type="submit" className="btn px-8">
                                     Continue
                                 </button>
                             </div>
@@ -462,101 +519,51 @@ function AuthPage({ setIsAuthenticated }) {
                     {/* ================= STEP 3 ================= */}
                     {step === 3 && (
                         <>
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                How often do you eat out?
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <MoneyInput
+                                    label="Housing"
+                                    value={housingSpend}
+                                    onChange={setHousingSpend}
+                                    placeholder="1200"
+                                />
+                                <MoneyInput
+                                    label="Food and groceries"
+                                    value={foodSpend}
+                                    onChange={setFoodSpend}
+                                    placeholder="600"
+                                />
+                                <MoneyInput
+                                    label="Transportation"
+                                    value={transportSpend}
+                                    onChange={setTransportSpend}
+                                    placeholder="450"
+                                />
+                                <MoneyInput
+                                    label="Everything else"
+                                    value={otherSpend}
+                                    onChange={setOtherSpend}
+                                    placeholder="400"
+                                />
+                            </div>
 
-                                <select
-                                    value={eatingOut}
-                                    onChange={(e) =>
-                                        setEatingOut(e.target.value)
-                                    }
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
-                                >
-                                    <option value="">
-                                        Select an option
-                                    </option>
-                                    <option value="rarely">Rarely</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="very_often">
-                                        Very Often
-                                    </option>
-                                </select>
-                            </label>
-
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                How often do you use public transportation?
-
-                                <select
-                                    value={transportation}
-                                    onChange={(e) =>
-                                        setTransportation(e.target.value)
-                                    }
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
-                                >
-                                    <option value="">
-                                        Select an option
-                                    </option>
-                                    <option value="never">Never</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="daily">Daily</option>
-                                </select>
-                            </label>
-
-                            <label className="grid gap-2 text-sm font-medium text-[#1E293B]">
-                                How often do you spend money on entertainment?
-
-                                <select
-                                    value={entertainment}
-                                    onChange={(e) =>
-                                        setEntertainment(e.target.value)
-                                    }
-                                    className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-base font-normal text-[#1E293B] shadow-sm focus:border-[#2563EB] focus:ring-2 focus:ring-[#14B8A6]/30"
-                                >
-                                    <option value="">
-                                        Select an option
-                                    </option>
-                                    <option value="rarely">Rarely</option>
-                                    <option value="sometimes">
-                                        Sometimes
-                                    </option>
-                                    <option value="often">Often</option>
-                                    <option value="very_often">
-                                        Very Often
-                                    </option>
-                                </select>
-                            </label>
-
-                            <p className="text-sm font-normal text-[#64748B]">
-                                You can update your spending habits later.
-                            </p>
-
-                            <div className="mt-2 flex gap-3">
+                            <div className="mt-2 flex justify-end gap-3">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="btn flex-1"
+                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
                                 >
                                     Back
                                 </button>
 
                                 <button
                                     type="button"
-                                    onClick={handleSubmit}
-                                    className="flex-1 cursor-pointer rounded-xl border border-[#E2E8F0] px-4 py-3 text-base font-medium text-[#64748B] transition hover:bg-[#E2E8F0]"
+                                    onClick={(event) => handleSubmit(event, true)}
+                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
                                 >
                                     Skip for now
                                 </button>
 
-                                <button
-                                    type="submit"
-                                    className="btn flex-1"
-                                >
+                                <button type="submit" className="btn px-8">
                                     Create Account
                                 </button>
                             </div>
@@ -568,4 +575,4 @@ function AuthPage({ setIsAuthenticated }) {
     );
 }
 
-export default AuthPage;
+export default SignUpPage;

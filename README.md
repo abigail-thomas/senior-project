@@ -22,6 +22,7 @@ lifestyle preferences, and financial goals.
 - React
 - Vite
 - Tailwind
+- Preline UI open-source Components
 - Utilized 'react-loading-indicators' for loading component
 
 ### Backend
@@ -34,11 +35,12 @@ no longer used to link places to metros)
 - SQLite
 
 ### Data Sources
-- **U.S. Census ACS 5-Year Estimates (2020–2024)** — median gross rent, median household income, median monthly housing costs, median home value, rent as a percent of income, and total population. The 5-year release is used instead of the 1-year release because 1-year estimates are only published for areas with 65,000+ population, which excludes the majority of U.S. places. The 5-year release covers every place.
-- **BEA Regional Price Parities** (`Regional` / `MARPP`, 2024) — price level index by metro area, where 100 = U.S. national average. Published for metropolitan statistical areas only.
+- **U.S. Census ACS 5-Year Estimates (2020–2024)** - median gross rent, median household income, median monthly housing costs, median home value, rent as a percent of income, and total population. The 5-year release is used instead of the 1-year release because 1-year estimates are only published for areas with 65,000+ population, which excludes the majority of U.S. places. The 5-year release covers every place.
+- **BEA Regional Price Parities** (`Regional` / `MARPP`, 2024) - price level index by metro area, where 100 = U.S. national average. Published for metropolitan statistical areas only.
 - **Census Gazetteer files (2024)** — place and CBSA identifiers, names, and coordinates.
-- **Geocorr (Missouri Census Data Center)** — place-to-CBSA crosswalk with population allocation factors, used to link each place to its metro area.
-- **Census TIGER/Line shapefiles (2024)** — geographic boundaries, retained for future map rendering.
+- **EPI Family Budget Calculator (2026 edition, 2025 dollars)** - annual county-level budgets for housing, food, transportation, healthcare, childcare, other necessities, and taxes, across ten household types (one or two adults with zero to four children). EPI publishes no city-level data, so each place is joined to its county.
+- **Geocorr (Missouri Census Data Center)** - place-to-CBSA and place-to-county crosswalks with population allocation factors, used to link each place to its metro area and county.
+- **Census TIGER/Line shapefiles (2024)** - geographic boundaries, retained for future map rendering.
 - **MapLibre GL JS**
 
 ### Geographic scope
@@ -102,7 +104,7 @@ python -m venv venv
 ```
 
 ### 5. Activate virtual environment
-**macOS / Linus:**
+**macOS / Linux:**
   ```bash
     source venv/bin/activate
   ```
@@ -114,7 +116,12 @@ python -m venv venv
 ### 6. Install backend packages
 ```pip install -r requirements.txt```
 
-### 7. Import the location data
+### 7. Set up the database
+```bash
+python manage.py migrate
+```
+
+### 8. Import the location data
 Run these from the `backend` directory, in this order.
 They read data files by relative path, so the working  
 directory matters.
@@ -124,14 +131,12 @@ python -m imports.import_places
 python -m imports.import_metros
 python -m imports.import_census_costs
 python -m imports.map_places_to_metros
-python -m imports.import_metro_costs 
+python -m imports.map_places_to_counties
+python -m imports.import_metro_costs
+python -m imports.import_county_costs 
   ```
 
-`import_census_costs` makes one API call per state
-and writes roughly 32,000 rows, so it takes several minutes.
-All imports use `update_or_create` and are safe to re-run.
-
-### 8. Run the project
+### 9. Run the project
 **Start the Backend:**
   ```
     python manage.py runserver

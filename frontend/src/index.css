@@ -19,6 +19,17 @@
     --color-text-secondary: #64748B;
     --font-gabarito: "Gabarito", sans-serif;
 
+    /* epi categories for view details page
+    we can resuse these colors too */
+    --color-housing: #2563EB;
+    --color-food: #14B8A6;
+    --color-transport: #8ee5db;
+    --color-health: #82a5fa;
+    --color-childcare: #8ea9e3;
+    --color-taxes: #589891;
+    --color-other: #7b807f;
+
+
     /* sizing */
     --rounded: rounded-xl;
 

@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'rest_framework.authtoken',
     'locations',
     'accounts',
+    'takeHomeCalculator',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

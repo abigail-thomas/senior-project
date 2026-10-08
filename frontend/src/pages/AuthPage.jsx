@@ -1,49 +1,38 @@
-import NavBar from "../components/NavBar";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-function AuthPage({ setIsAuthenticated }) {
+function AuthPage({ setIsAuthenticated, setDisplayName }) {
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
-    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [error, setError] = useState("");
     const navigate = useNavigate();
 
     
 
     async function handleSubmit(event) {
-    event.preventDefault()
-
-    const response = await fetch(
-        "/api/accounts/login/",
-        {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-                username,
-                password,
-            }),
+        event.preventDefault();
+        setError("");
+        try {
+            const response = await fetch("http://127.0.0.1:8000/api/accounts/login/", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username, password }),
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                setError(data.error || "Sign in failed.");
+                return;
+            }
+            localStorage.setItem("authToken", data.token);
+            localStorage.setItem("username", data.username);
+            setDisplayName(data.username);
+            setIsAuthenticated(true);
+            navigate("/");
+        } catch (error) {
+            console.error(error);
+            setError("Couldn't connect to the backend.");
         }
-    )
-
-    const data = await response.json()
-
-
-    console.log(data)
-
-    if (!response.ok) {
-        console.log(data.error)
-        return
     }
-
-    localStorage.setItem("authToken", data.token)
-    setIsAuthenticated(true)
-    console.log("Login successful")
-    navigate("/")  
-
-    
-}
 
     return (
         <>
@@ -59,6 +48,8 @@ function AuthPage({ setIsAuthenticated }) {
                 <p className="mb-8 ">
                     Sign in to continue exploring affordable places to live.
                 </p>
+
+                {error && <p role="alert" className="mb-4 text-sm text-[#EF4444]">{error}</p>}
 
                 <form onSubmit={handleSubmit} className="grid gap-6">
                     <label className="grid gap-2 text-sm font-medium text-text">

@@ -8,6 +8,8 @@ Fixes previous gaps of spatial boundaries (hopefully)
 import os
 import csv
 import django
+from django.db import transaction # speeds import up
+
 
 os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
 django.setup()
@@ -30,7 +32,7 @@ CBSA_RECODES = {
 best_match = {}
 place_to_cbsa = {}
 
-# use latin bc theres some accents on some cities
+# use latin bc theres accents on some cities
 with open(MAP, newline="", encoding="latin-1") as mapping_file:
     reader = csv.DictReader(mapping_file)
     next(reader) # theres an extra line in the file to skip (geocorr puts a human-readable header so skip it)
@@ -62,24 +64,26 @@ with open(MAP, newline="", encoding="latin-1") as mapping_file:
 mapped_to_metro = 0
 missing_metro = 0 # debuggin
 # pull all the valid cities
-for place in City.objects.filter(place_ID__isnull=False):
+with transaction.atomic():
 
-    # if the place_ID is in a metro area
-    cbsa = place_to_cbsa.get(place.place_ID)
-    if cbsa:
-        # get the city whose place_ID matches that metro_ID
-        # .first() returns the row or None if there isn't one
-        metro = City.objects.filter(metro_ID=cbsa).first()
-        if metro:
-            place.metro_area = metro
-            mapped_to_metro += 1 # increment as we get more places in metros
+    for place in City.objects.filter(place_ID__isnull=False):
+
+        # if the place_ID is in a metro area
+        cbsa = place_to_cbsa.get(place.place_ID)
+        if cbsa:
+            # get the city whose place_ID matches that metro_ID
+            # .first() returns the row or None if there isn't one
+            metro = City.objects.filter(metro_ID=cbsa).first()
+            if metro:
+                place.metro_area = metro
+                mapped_to_metro += 1 # increment as we get more places in metros
+            else:
+                missing_metro += 1
+                print(f"no metro row for CBSA {cbsa} ({place.name})")
         else:
-            missing_metro += 1
-            print(f"no metro row for CBSA {cbsa} ({place.name})")
-    else:
-        place.metro_area = None
+            place.metro_area = None
 
-    place.save() # saves changes to db
+        place.save() # saves changes to db
 
 print(f"{mapped_to_metro} places mapped to a metro")
 print(f"{missing_metro} places with a CBSA code we don't have")
