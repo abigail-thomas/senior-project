@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import MoneyInput from "../components/MoneyInput.jsx";
+import { API_BASE_URL } from "../utils/api.js";
 
 // Basic client-side password checks that mirror Django's default
 // AUTH_PASSWORD_VALIDATORS as closely as is practical in the browser.
@@ -56,7 +57,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     useEffect(() => {
         async function loadCities() {
             try {
-                const res = await fetch("http://127.0.0.1:8000/api/cities/");
+                const res = await fetch(`${API_BASE_URL}/api/cities/`);
 
                 const data = await res.json();
 
@@ -139,7 +140,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/api/accounts/register/",
+                `${API_BASE_URL}/api/accounts/register/`,
                 {
                     method: "POST",
                     headers: {

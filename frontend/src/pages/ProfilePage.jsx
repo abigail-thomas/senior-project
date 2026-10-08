@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import MoneyInput from "../components/MoneyInput.jsx";
+import { API_BASE_URL } from "../utils/api.js";
 
 function ProfilePage({ setDisplayName }) {
     const [firstName, setFirstName] = useState("");
@@ -34,7 +35,7 @@ function ProfilePage({ setDisplayName }) {
         async function loadCities() {
             try {
                 const response = await fetch(
-                    "http://127.0.0.1:8000/api/cities/"
+                    `${API_BASE_URL}/api/cities/`
                 );
 
                 const data = await response.json();
@@ -59,7 +60,7 @@ function ProfilePage({ setDisplayName }) {
         async function loadProfile() {
             try {
                 const response = await fetch(
-                    "http://127.0.0.1:8000/api/accounts/profile/",
+                    `${API_BASE_URL}/api/accounts/profile/`,
                     {
                         headers: {
                             Authorization: `Token ${token}`,
@@ -128,7 +129,7 @@ function ProfilePage({ setDisplayName }) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/api/accounts/profile/",
+                `${API_BASE_URL}/api/accounts/profile/`,
                 {
                     method: "PUT",
                     headers: {

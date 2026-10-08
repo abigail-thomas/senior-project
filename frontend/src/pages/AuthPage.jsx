@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../utils/api.js";
 
 function AuthPage({ setIsAuthenticated, setDisplayName }) {
     const [username, setUsername] = useState("");
@@ -13,7 +14,7 @@ function AuthPage({ setIsAuthenticated, setDisplayName }) {
         event.preventDefault();
         setError("");
         try {
-            const response = await fetch("http://127.0.0.1:8000/api/accounts/login/", {
+            const response = await fetch(`${API_BASE_URL}/api/accounts/login/`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ username, password }),

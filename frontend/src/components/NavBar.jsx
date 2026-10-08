@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Component, User, Settings, LogOut, ChevronDown } from "lucide-react";
+import { API_BASE_URL } from "../utils/api.js";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
@@ -24,7 +25,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
 
             try {
                 const response = await fetch(
-                    "http://127.0.0.1:8000/api/accounts/profile/",
+                    `${API_BASE_URL}/api/accounts/profile/`,
                     {
                         headers: {
                             Authorization: `Token ${token}`,
