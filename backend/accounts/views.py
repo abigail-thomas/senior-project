@@ -1,20 +1,31 @@
-from django.shortcuts import render
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.password_validation import validate_password
 from django.core.exceptions import ValidationError
+from django.db import transaction
+from decimal import Decimal, InvalidOperation
 from rest_framework import status
 from rest_framework.authtoken.models import Token
-from rest_framework.decorators import api_view, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from .models import UserProfile
+from .models import UserProfile, FavoriteCity
+from rest_framework.authentication import TokenAuthentication
+from locations.models import City
 
 # Create your views here.
 User = get_user_model()
 
+def money(value):
+    # empty fields come through as "" which FloatField rejects
+    if value in (None, ""):
+        return None
+    return float(value)
+
 @api_view(["POST"])
 @permission_classes([AllowAny])
 def register(request):
+    first_name = request.data.get("first_name", "").strip()
+    last_name = request.data.get("last_name", "").strip()
     username = request.data.get("username", "").strip()
     email = request.data.get("email", "").strip()
     password = request.data.get("password", "")
@@ -22,9 +33,13 @@ def register(request):
     city_id = request.data.get("city_id")
     salary = request.data.get("salary")
 
-    eating_out = request.data.get("eating_out", "")
-    transportation = request.data.get("transportation", "")
-    entertainment = request.data.get("entertainment", "")
+    # EPI data
+    adults = request.data.get("adults", 1)
+    children = request.data.get("children", 0)
+    housing_spend = money(request.data.get("housing_spend"))
+    food_spend = money(request.data.get("food_spend"))
+    transportation_spend = money(request.data.get("transportation_spend"))
+    other_spend = money(request.data.get("other_spend"))
 
     if not username or not email or not password:
         return Response(
@@ -32,7 +47,7 @@ def register(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
-    if not city_id or not salary:
+    if not city_id or salary is None or salary == "":
         return Response(
             {"error": "City and salary are required."},
             status=status.HTTP_400_BAD_REQUEST,
@@ -61,27 +76,37 @@ def register(request):
             status=status.HTTP_400_BAD_REQUEST,
         )
 
+    city = City.objects.filter(pk=city_id).first()
+    if city is None:
+        return Response({"error": "Please select a valid city."}, status=status.HTTP_400_BAD_REQUEST)
+
     try:
-        user = User.objects.create_user(
-            username=username,
-            email=email,
-            password=password
-        )
+        salary = Decimal(str(salary))
+        if not salary.is_finite() or salary < 0 or salary > Decimal("9999999999.99"):
+            raise InvalidOperation
+    except (InvalidOperation, ValueError, TypeError):
+        return Response({"error": "Please enter a valid salary."}, status=status.HTTP_400_BAD_REQUEST)
 
-        UserProfile.objects.create(
-            user=user,
-            current_city_id=city_id,
-            salary=salary,
-            eating_out=eating_out,
-            transportation=transportation,
-            entertainment=entertainment,
-        )
-
-        token = Token.objects.create(user=user)
+    try:
+        with transaction.atomic():
+            user = User.objects.create_user(
+                first_name=first_name, last_name=last_name,
+                username=username, email=email, password=password
+            )
+            UserProfile.objects.create(
+                user=user, current_city=city, salary=salary,
+                adults=adults, children=children,
+                housing_spend=housing_spend,
+                food_spend=food_spend,
+                transportation_spend=transportation_spend,
+                other_spend=other_spend,
+            )
+            token = Token.objects.create(user=user)
 
         return Response(
             {
                 "token": token.key,
+                "username": user.username,
                 "message": "User registered successfully."
             },
             status=status.HTTP_201_CREATED,
@@ -110,6 +135,128 @@ def login(request):
 
     token, created = Token.objects.get_or_create(user=user)
     return Response(
-        {"token": token.key, "message": "User logged in successfully."},
+        {
+            "token": token.key,
+            "username": user.username,
+            "message": "User logged in successfully."
+        },
         status=status.HTTP_200_OK,
     )
+
+
+@api_view(["GET", "PUT"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def profile(request):
+    user = request.user
+    user_profile = UserProfile.objects.filter(user=user).first()
+    if user_profile is None:
+        return Response({"error": "Profile not found."}, status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == "GET":
+        return Response({
+            "first_name": user.first_name,
+            "last_name": user.last_name,
+            "username": user.username,
+            "email": user.email,
+            "city": {
+                "id": user_profile.current_city.id,
+                "place_ID": user_profile.current_city.place_ID,
+                "name": user_profile.current_city.name,
+                "state": user_profile.current_city.state,
+            } if user_profile.current_city else None,
+            "salary": user_profile.salary,
+            "adults": user_profile.adults,
+            "children": user_profile.children,
+            "housing_spend": user_profile.housing_spend,
+            "food_spend": user_profile.food_spend,
+            "transportation_spend": user_profile.transportation_spend,
+            "other_spend": user_profile.other_spend,
+        })
+
+    username = request.data.get("username", "").strip()
+    email = request.data.get("email", "").strip()
+    city_id = request.data.get("city_id")
+    salary = request.data.get("salary")
+    adults = request.data.get("adults")
+    children = request.data.get("children")
+
+    if not username or not email or not city_id or salary is None or salary == "":
+        return Response(
+            {"error": "Username, email, city, and salary are required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if User.objects.filter(username=username).exclude(id=user.id).exists():
+        return Response(
+            {"error": "Username already exists."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if User.objects.filter(email=email).exclude(id=user.id).exists():
+        return Response(
+            {"error": "Email already exists."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    city = City.objects.filter(pk=city_id).first()
+    if city is None:
+        return Response({"error": "Please select a valid city."}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        salary = Decimal(str(salary))
+        if not salary.is_finite() or salary < 0 or salary > Decimal("9999999999.99"):
+            raise InvalidOperation
+    except (InvalidOperation, ValueError, TypeError):
+        return Response({"error": "Please enter a valid salary."}, status=status.HTTP_400_BAD_REQUEST)
+
+    with transaction.atomic():
+        user.first_name = request.data.get("first_name", "").strip()
+        user.last_name = request.data.get("last_name", "").strip()
+        user.username = username
+        user.email = email
+        user.save()
+
+        user_profile.current_city = city
+        user_profile.salary = salary
+        user_profile.adults = int(adults) if adults else 1
+        user_profile.children = int(children) if children else 0
+        user_profile.housing_spend = money(request.data.get("housing_spend"))
+        user_profile.food_spend = money(request.data.get("food_spend"))
+        user_profile.transportation_spend = money(request.data.get("transportation_spend"))
+        user_profile.other_spend = money(request.data.get("other_spend"))
+        user_profile.save()
+
+    return Response({
+        "message": "Profile updated successfully."
+    })
+
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def favorites(request):
+    # Only load favorites belonging to the signed-in user.
+    saved = FavoriteCity.objects.filter(user=request.user).select_related("city")
+    cities = []
+    for favorite in saved:
+        cities.append({
+            "place_ID": favorite.city.place_ID,
+            "name": favorite.city.name,
+            "state": favorite.city.state,
+        })
+    return Response(cities)
+
+
+@api_view(["PUT", "DELETE"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def favorite_city(request, place_id):
+    city = City.objects.filter(place_ID=place_id).first()
+    if city is None:
+        return Response({"error": "City not found."}, status=status.HTTP_404_NOT_FOUND)
+    if request.method == "PUT":
+        # Saving again should not create a duplicate.
+        FavoriteCity.objects.get_or_create(user=request.user, city=city)
+        return Response({"place_ID": city.place_ID, "name": city.name, "state": city.state})
+    FavoriteCity.objects.filter(user=request.user, city=city).delete()
+    return Response(status=status.HTTP_204_NO_CONTENT)

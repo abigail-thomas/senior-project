@@ -1,57 +1,9 @@
 import {useEffect, useState} from 'react'
-import { MoveRight } from 'lucide-react';
-import organizeCostData from "../utils/organizeCostData";
+import CityCard from "./CityCard.jsx";
+import useFavorites from "../hooks/useFavorites";
 import Loader from "./Loader.jsx"
+import { getCities, getCityCosts } from "../utils/api";
 
-/*
-    Some format functions that will really help to keep code looking clean by avoiding repeats.
-    These format the data if they pass the data null checks.
-*/
-function formatRPP(value) {
-    if (value == null) {
-        return {
-            percent: "N/A",
-            direction: "Data not available" ,
-            color: "text-text-secondary",
-        };
-    }
-    const percent = Math.abs(value - 100).toFixed(2) + "%";
-    const direction = value < 100 ? "below the National average" : "above the National average";
-
-    let color;
-    if (value < 97) {
-        color = "!text-success";
-    } else if (value <= 103) {
-        color = "!text-text-primary";
-    } else if (value <= 110) {
-        color = "!text-warning";
-    } else {
-        color = "!text-danger";
-    }
-
-    return { percent, direction, color};
-    // return `${Math.abs(value - 100).toFixed(2)}% ${value <= 100 ? " below " : " above "} the national average`;
-}
-
-function formatDollar(value) {
-    return value != null ? `$${value.toLocaleString()}` : "N/A";
-}
-
-function formatPercent(value) {
-    if (value == null) {
-        return { percent: "N/A", color: "!text-text-secondary" };
-    }
-
-    let color;
-    if (value < 30) {
-        color = "!text-success";
-    } else if (value <= 50) {
-        color = "!text-warning";
-    } else {
-        color = "!text-danger";
-    }
-
-    return { percent: `${value}%`, color };}
 
 function CityLookup() {
 
@@ -69,12 +21,11 @@ function CityLookup() {
     let [loading, setLoading] = useState(false);
     let [error, setError] = useState(null);
 
+    const { favorites, loading: favoritesLoading, pending, error: favoritesError, mutationError, toggleFavorite, token } = useFavorites();
+
     useEffect(() => {
         async function loadCities() {
-            const res = await fetch("http://127.0.0.1:8000/api/cities");
-            const data = await res.json();
-
-            setCities(data);
+            setCities(await getCities());
         }
         loadCities();
     }, [])
@@ -106,15 +57,10 @@ function CityLookup() {
         // set to 3 seconds delay rn
         const start = Date.now();
 
-        {/* api fetch in here w {city} and {currency} */}
+
+        /* api fetch in here w {city} and {currency} */
         try {
-            const res = await fetch(
-                `http://127.0.0.1:8000/api/cost-of-living/?place_id=${selectedCity.place_ID}`
-            );
-            const data = await res.json();
-            organized = organizeCostData(data);
-
-
+            organized = await getCityCosts(selectedCity.place_ID);
         } catch (e) {
             setError("Couldn't load data for that city. Try again.");
             console.log(e);
@@ -133,15 +79,23 @@ function CityLookup() {
     }
 
 
+    const isFavorite = results && favorites.some(city => city.place_ID === results.location.placeId);
+
+    function handleFavorite() {
+        toggleFavorite({
+            place_ID: results.location.placeId,
+            name: results.location.city,
+            state: results.location.state,
+        });
+    }
+
+
     return (
 
-        <div className={`bg-bg transition-all duration-300 ${results || loading ? "py-8" : "py-20"}`}>
-
-            <h1 className="mt-10 text-center p-4 ">New city. New budget.</h1>
-            <p className="text-center">Compare prices between U.S. cities to find cost of your next move.</p>
+        <div className={`bg-bg transition-all duration-300 my-auto ${results || loading ? "py-8" : "py-20"}`}>
 
             {/* form for cities */}
-                <form className="flex xl:max-w-4xl max-w-xl mt-8 mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
+                <form className="flex xl:max-w-4xl max-w-xl mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
                       onSubmit={handleSubmit} action="">
 
                     <div className="relative flex-1">
@@ -192,6 +146,8 @@ function CityLookup() {
                 </form>
                 <p className="text-center p-4">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
 
+            {(favoritesError || mutationError) && <p role="alert" className="text-center text-danger">{favoritesError || mutationError}</p>}
+            {results && !token && <p className="text-center text-sm">Sign in to save favorite cities.</p>}
             {(loading || error || results) && (
                 <div className="mt-6 rounded-xl bg-card border mx-auto max-w-6xl">
 
@@ -201,60 +157,12 @@ function CityLookup() {
                     <p className="mx-auto px-6 pb-20 text-danger">{error}</p>
                 )}
                 {results && (
-                    <div>
-                        <h2 className="mt-8 text-center">
-                            {results.location.city}, {results.location.state}
-                        </h2>
-
-                        <div className="grid grid-cols-1 p-4 rounded bg-white animate-fade-up">
-
-                            {/* Census */}
-                            <div className="rounded bg-white p-6 ">
-                                <h2 className="">Housing &amp; Income</h2>
-                                <p>Census ACS 2020-2024 data</p>
-
-                                <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
-                                    <div className="card border p-3">
-                                        <p className="text-sm! ">Median Rent</p>
-                                        <h3>{formatDollar(results.housing.medianRent)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm!">Median Household Income</p>
-                                        <h3>{formatDollar(results.housing.medianIncome)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm! ">Monthly Housing Costs</p>
-                                        <h3>{formatDollar(results.housing.monthlyHousingCosts)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm! ">Median Home Value</p>
-                                        <h3>{formatDollar(results.housing.medianHomeValue)}</h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm! ">Rent as % of Income</p>
-                                        <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
-                                            {formatPercent(results.housing.rentPercentIncome).percent}
-                                        </h3>
-                                    </div>
-                                    <div className="card border p-3 ">
-                                        <p className="text-sm!">Metro Housing Price Level</p>
-                                        <h3 className={formatRPP(results.priceParities.housing).color} >{formatRPP(results.priceParities.housing).percent}</h3>
-                                        <p className="text-xs!">{formatRPP(results.priceParities.housing).direction}</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-
-                     <div className="flex justify-end p-4 pt-0">
-                        <button
-                            type="button"
-                            className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
-                        View details
-                            <MoveRight className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
-                        </button>
-                    </div>
-                    </div>
+                    <CityCard results={results}
+                        isFavorite={isFavorite}
+                        onToggleFavorite={handleFavorite}
+                        favoriteDisabled={!token || favoritesLoading || pending || Boolean(favoritesError)}
+                        favoriteTitle={token ? 'Toggle favorite city' : 'Sign in to save favorite cities'}
+                    />
                 )}
             </div>
             )}

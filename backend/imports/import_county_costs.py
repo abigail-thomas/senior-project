@@ -16,7 +16,7 @@ import openpyxl # python library for reading excel files
 from locations.models import CountyCost
 
 EPI_FILE = "locations/data/epi/fbc_data_2026.xlsx"
-YEAR = 2025
+YEAR = 2026 # its actually 2025 data , but published 2026
 
 # like csv.DictReader but for excel sheets
 workbook = openpyxl.load_workbook(EPI_FILE, read_only=True)
