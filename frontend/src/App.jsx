@@ -7,6 +7,7 @@ import Home from './pages/Home.jsx'
 import AuthPage from './pages/AuthPage.jsx'
 import SignUpPage from './pages/SignUpPage.jsx'
 import ProfilePage from './pages/ProfilePage.jsx'
+import DashboardPage from './pages/DashboardPage.jsx'
 import ViewDetails from "./pages/ViewDetails.jsx";
 import Footer from './components/Footer.jsx'
 
@@ -31,6 +32,7 @@ function App() {
     <ScrollUp/>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/dashboard" element={isAuthenticated ? <DashboardPage username={displayName} /> : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />} />
 
         <Route
             path="/auth"
