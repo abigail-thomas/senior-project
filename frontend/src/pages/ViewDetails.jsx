@@ -21,7 +21,6 @@ function ViewDetails() {
     const [activeTab, setActiveTab] = useState("overview");
 
     const hometown = results?.hometown ?? null;
-    console.log(hometown);
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
     useEffect(() => {

@@ -336,7 +336,7 @@ function ProfilePage({ setDisplayName }) {
                                         </label>
 
                                         <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                            Annual Salary
+                                            Annual Household Salary
                                             <div className="relative">
                                                 <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">$</span>
                                                 <input
