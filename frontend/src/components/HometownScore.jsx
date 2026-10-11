@@ -33,6 +33,29 @@ function HometownScore( {results} ) {
     const homeTotal = monthly(home.adjusted_total);
     const totalDifference = hereTotal - homeTotal;
 
+    function scoreMessage(here, home, cityName, hometown) {
+        // this city is better than home
+        if (here > home) {
+            // home is better, but this city is comfortable anyway
+            if (here >= 76) {
+                return `
+                    Your income goes further in ${cityName} than it does at home. 
+                    However, ${cityName} is still a comfortable fit for your income.`;
+            }
+
+            // home is better, and this city covers the basics with some room
+            if (here >= 50) {
+                return `
+                    Your income goes further in ${cityName} than it does at home.
+                     ${cityName} would still cover your basics, though your income goes further at home.`;
+            }
+        }
+
+
+
+        return `Your income goes further at ${hometown.name} than it does at ${cityName}. Consider other cities that better fit your current income.`;
+    }
+
     return (
 
 
@@ -77,17 +100,9 @@ function HometownScore( {results} ) {
             </div>
 
             </div>
-            <p className="mx-auto ">Your income doesn't go as far in
-                {" "}{results.hometown.score < results.personalScore ? results.hometown.name : results.location.city}
-                {" "} as it does in {" "}
-                {results.hometown.score > results.personalScore ? results.hometown.name : results.location.city}
-                {". "}
+            <p className="mx-auto ">
 
-                {results.personalScore > results.hometown.score
-                    ? `Your income goes further in ${results.location.city} than it does at home.`
-                    : results.personalScore >= 70
-                        ? `However, ${results.location.city} is still an affordable city for you.`
-                        : "Consider other cities that better fit your current income."}
+                {scoreMessage(results.personalScore, results.hometown.score, results.location.city, hometown)}
             </p>
 
         </div>
