@@ -60,7 +60,7 @@ function ScoreLegend({ open, onClose }) {
                     <div className="flex items-center gap-3">
                         <span className="inline-flex items-center gap-2 rounded-lg bg-warning/15 px-3 py-1 text-sm font-medium text-warning">
                             <TrendingUpDown className="h-4 w-4" />
-                            <span className="w-12 whitespace-nowrap">50 - 75</span>
+                            <span className="w-12 whitespace-nowrap">50 - 70</span>
                         </span>
 
                         <span className="text-sm text-text-secondary">
@@ -71,7 +71,7 @@ function ScoreLegend({ open, onClose }) {
                     <div className="flex items-center gap-3">
                         <span className="inline-flex items-center gap-2 rounded-lg bg-success/15 px-3 py-1 text-sm font-medium text-success">
                             <TrendingUp className="h-4 w-4" />
-                            <span className="w-12 whitespace-nowrap">75 - 100</span>
+                            <span className="w-12 whitespace-nowrap">70 - 100</span>
                         </span>
 
                         <span className="text-sm text-text-secondary">

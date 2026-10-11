@@ -1,14 +1,16 @@
 import {useEffect, useState} from "react";
 import { useParams } from "react-router-dom";
 
-
+import HometownCompare from "../components/HometownCompare.jsx";
+import HometownScore from "./HometownScore.jsx";
 import BarChart from "../Components/BarChart";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 
 import {
     TrendingUp,
     TrendingUpDown,
-    TrendingDown,
+    TrendingDown, BuildingComplex,
+    Scale,
 
 } from "lucide-react";
 
@@ -42,6 +44,7 @@ function ComparisonTab() {
     const [showScoreLegend, setShowScoreLegend] = useState(false);
 
 
+    console.log("hometown: ", results)
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
     useEffect(() => {
@@ -72,6 +75,7 @@ function ComparisonTab() {
 
     if (error) {
         return (
+
             <div className="bg-bg px-6 py-12">
                 <p className="mx-auto max-w-3xl text-danger">{error}</p>
             </div>
@@ -80,9 +84,27 @@ function ComparisonTab() {
 
 
     return (
-        <div className="bg-bg px-6">
-            <BarChart results={results} />
+        <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 ">
 
+            {/* left side */}
+            <div className="grid col-span-1 content-start gap-4 ">
+                <div className="bg-white rounded-xl border-border border p-6">
+                <span className="flex items-baseline gap-2">
+                    <Scale className="translate-y-1 text-text-primary" />
+                    <h3>Score Insights</h3>
+                </span>
+                    <HometownScore results={results}/>
+
+                </div>
+                <div className="">
+                    <BarChart results={results} />
+                </div>
+            </div>
+
+            {/* right side */}
+            <div className="col-span-2 rounded-xl border border-border bg-white p-6">
+                <HometownCompare results={results} />
+            </div>
         </div>
     );
 }

@@ -5,7 +5,7 @@ import CoverageBar from "../Components/CoverageBar.jsx";
 import ScoreLegend from "../Components/ScoreLegend.jsx";
 import CityBreakdown from "../Components/CityBreakdown.jsx";
 import BarChart from "../Components/BarChart";
-import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
+import { formatRPP, formatDollar, formatPercent, scoreColor } from "../utils/formatters";
 
 import {
     TrendingUp,
@@ -20,20 +20,6 @@ import {
 import {getCityCosts} from "../utils/api.js";
 import Loader from "./Loader.jsx";
 
-function scoreColor(score) {
-    if (score) {
-        if (score <= 50) {
-            return "bg-danger/15 text-danger";
-        }
-        if (score <= 75) {
-            return "bg-warning/15 text-warning";
-        } else {
-            return "bg-success/15 text-success";
-        }
-    } else {
-        return "bg-bg text-text-secondary";
-    }
-}
 
 function scoreIcon(score) {
     if (score == null) {
@@ -247,6 +233,25 @@ function OverviewTab() {
                             Covers goods, housing, utilities, and services
                             across the whole metro area.
                         </p>
+                        <div className="mt-5 grid gap-2 border-t border-border pt-4">
+                            {[
+                                ["Housing", results.priceParities.housing],
+                                ["Goods", results.priceParities.goods],
+                                ["Utilities", results.priceParities.utilities],
+                                ["Services", results.priceParities.otherServices],
+                            ].map(([label, value]) => (
+                                <div key={label} className="flex items-baseline justify-between text-sm">
+                                    <span className="text-text-secondary">{label}</span>
+
+                                    <span className={formatRPP(value).color}>
+                                    {formatRPP(value).percent}{" "}
+                                    <span className="text-xs text-text-secondary">
+                                        {value < 100 ? "below" : "above"}
+                                    </span>
+                                </span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                     )}
                 </div>

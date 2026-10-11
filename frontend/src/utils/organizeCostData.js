@@ -32,6 +32,7 @@ function organizeCostData(data) {
         breakdown: data.breakdown,
         personalSalary: data.personal_salary,
         hometown: data.hometown,
+        spending: data.spending ?? null,
     };
 }
 

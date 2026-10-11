@@ -11,7 +11,7 @@ function CoverageBar( {score}) {
 
     if (score <= 49) {
         fill = "bg-danger";
-    } else if (score <= 74) {
+    } else if (score <= 69) {
         fill = "bg-warning";
     } else {
         fill = "bg-success";

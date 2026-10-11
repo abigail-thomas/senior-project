@@ -154,6 +154,8 @@ def personal_score(user_profile, place):
         return None
 
     result = ratio * 50
+    print("ratio: ", ratio)
+    print("result score: ", result)
 
     # nothing above 100
     if result > 100:

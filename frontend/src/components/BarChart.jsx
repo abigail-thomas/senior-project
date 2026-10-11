@@ -15,8 +15,7 @@ function BarChart({ results }) {
     const salary = results.personalSalary;
     const median = results.housing.medianIncome;
     const rec = results.breakdown.adjusted_total;
-    console.log("here");
-    console.log(results.breakdown.adjusted_total);
+
     // nothing to compare if we're missing one of them
     if (!salary || !median || !rec) {
         return null;
@@ -79,18 +78,17 @@ function BarChart({ results }) {
                         style={{ height: `${(rec / max) * BAR_HEIGHT}px` }}
                     />
 
-                    <span className="text-xs text-text-secondary">Recommended Budget</span>
+                    <span className="text-xs text-text-secondary w-20 text-center">Recommended</span>
                 </div>
             </div>
 
             <p className="mt-5 text-center text-sm text-text-secondary">
                 You earn {formatDollar(difference_local)}{" "}
-                {salary > median ? "more" : "less"} than the average household here.
+                {salary > median ? "more" : "less"} than the average household here
+                and {formatDollar(difference_rec)}{" "}
+                {salary > rec ? "more" : "less"} than the recommended budget here.
             </p>
-            <p className="mt-5 text-center text-sm text-text-secondary">
-                You earn {formatDollar(difference_rec)}{" "}
-                {salary > rec ? "more" : "less"} than the recommended budget here..
-            </p>
+
         </div>
     );
 }
