@@ -30,7 +30,7 @@ function scoreIcon(score) {
         return <TrendingDown className="h-5 w-5" />;
     }
 
-    if (score <= 75) {
+    if (score <= 70) {
         return <TrendingUpDown className="h-5 w-5" />;
     }
 
