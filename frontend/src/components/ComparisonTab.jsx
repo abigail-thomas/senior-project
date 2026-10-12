@@ -1,9 +1,12 @@
 import {useEffect, useState} from "react";
 import { useParams } from "react-router-dom";
 
+import CoverageBar from "./CoverageBar.jsx";
+import ScoreLegend from "./ScoreLegend.jsx";
+import CityBreakdown from "./CityBreakdown.jsx";
+import BarChart from "./BarChart.jsx";
 import HometownCompare from "../components/HometownCompare.jsx";
 import HometownScore from "./HometownScore.jsx";
-import BarChart from "../Components/BarChart";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 
 import {

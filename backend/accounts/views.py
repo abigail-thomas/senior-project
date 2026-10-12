@@ -37,8 +37,11 @@ def register(request):
     adults = request.data.get("adults", 1)
     children = request.data.get("children", 0)
     housing_spend = money(request.data.get("housing_spend"))
+    utilities_spend = money(request.data.get("utilities_spend"))
     food_spend = money(request.data.get("food_spend"))
     transportation_spend = money(request.data.get("transportation_spend"))
+    healthcare_spend = money(request.data.get("healthcare_spend"))
+    childcare_spend = money(request.data.get("childcare_spend"))
     other_spend = money(request.data.get("other_spend"))
 
     if not username or not email or not password:
@@ -97,8 +100,11 @@ def register(request):
                 user=user, current_city=city, salary=salary,
                 adults=adults, children=children,
                 housing_spend=housing_spend,
+                utilities_spend=utilities_spend,
                 food_spend=food_spend,
                 transportation_spend=transportation_spend,
+                healthcare_spend=healthcare_spend,
+                childcare_spend=childcare_spend,
                 other_spend=other_spend,
             )
             token = Token.objects.create(user=user)
@@ -169,8 +175,11 @@ def profile(request):
             "adults": user_profile.adults,
             "children": user_profile.children,
             "housing_spend": user_profile.housing_spend,
+            "utilities_spend": user_profile.utilities_spend,
             "food_spend": user_profile.food_spend,
             "transportation_spend": user_profile.transportation_spend,
+            "healthcare_spend": user_profile.healthcare_spend,
+            "childcare_spend": user_profile.childcare_spend,
             "other_spend": user_profile.other_spend,
         })
 
@@ -222,8 +231,11 @@ def profile(request):
         user_profile.adults = int(adults) if adults else 1
         user_profile.children = int(children) if children else 0
         user_profile.housing_spend = money(request.data.get("housing_spend"))
+        user_profile.utilities_spend = money(request.data.get("utilities_spend"))
         user_profile.food_spend = money(request.data.get("food_spend"))
         user_profile.transportation_spend = money(request.data.get("transportation_spend"))
+        user_profile.healthcare_spend = money(request.data.get("healthcare_spend"))
+        user_profile.childcare_spend = money(request.data.get("childcare_spend"))
         user_profile.other_spend = money(request.data.get("other_spend"))
         user_profile.save()
 

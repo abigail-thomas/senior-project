@@ -10,6 +10,7 @@ import ProfilePage from './pages/ProfilePage.jsx'
 import DashboardPage from './pages/DashboardPage.jsx'
 import ViewDetails from "./pages/ViewDetails.jsx";
 import Footer from './components/Footer.jsx'
+import BudgetPage from './pages/BudgetPage.jsx'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -32,6 +33,7 @@ function App() {
     <ScrollUp/>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/budget" element={<BudgetPage />} />
         <Route path="/dashboard" element={isAuthenticated ? <DashboardPage username={displayName} /> : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />} />
 
         <Route
