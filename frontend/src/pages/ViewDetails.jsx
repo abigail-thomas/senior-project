@@ -21,7 +21,9 @@ function ViewDetails() {
     const [activeTab, setActiveTab] = useState("overview");
 
     const hometown = results?.hometown ?? null;
-    console.log(hometown);
+
+    console.log("hometown", hometown);
+
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
     useEffect(() => {
@@ -79,10 +81,11 @@ function ViewDetails() {
                 {results.personalScore && (
                     <p className="ml-8 mt-2 text-text-secondary">
                         Your income covers{" "}
-                        {(results.personalScore / 50).toFixed(1)}&times; a
+                        {(results.personalScore / 50).toFixed(2)}&times; a
                         modest budget here.
                     </p>
                 )}
+
             </div>
 
             { /* tabs */ }

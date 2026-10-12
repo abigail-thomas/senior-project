@@ -94,6 +94,8 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                         Home
                     </a>
 
+                    
+
                     {isAuthenticated && (
                         <a
                             className="link"
@@ -102,6 +104,10 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                             Dashboard
                         </a>
                     )}
+
+                    <Link className="link" to="/budget">
+                        Budget
+                    </Link>
                 </div>
 
                 {/* Account area */}

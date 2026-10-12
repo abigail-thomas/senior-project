@@ -97,11 +97,20 @@ def cost_of_living(request):
     breakdown = None
     hometown = None
 
+    spending = None # optional to add your spending habits so this is likely to stay at None
+
 
     if request.user.is_authenticated:
         user_profile = UserProfile.objects.filter(user=request.user).first()
         personal_ratio = scoring.personal_coverage(user_profile, place)
         personal_score = scoring.personal_score(user_profile, place) # this is just the ratio x 50
+
+        spending = {
+            "housing": user_profile.housing_spend,
+            "food": user_profile.food_spend,
+            "transportation": user_profile.transportation_spend,
+            "other_necessities": user_profile.other_spend,
+        }
 
         if user_profile:
             # household for the epi data
@@ -110,8 +119,22 @@ def cost_of_living(request):
             personal_salary = user_profile.salary
 
             if user_profile.current_city:
-                hometown = user_profile.current_city.place_ID
+                home = user_profile.current_city
 
+
+                home_census = CensusCost.objects.filter(place=home, year=2024).first()
+                hometown = {
+                    "place_ID": home.place_ID,
+                    "name": home.name,
+                    "state": home.state,
+                    "score": scoring.personal_score(user_profile, home),
+                    "breakdown": scoring.breakdown(home, household),
+                    "median_income": home_census.median_income if home_census else None,
+                    "median_rent": home_census.median_rent if home_census else None,
+                }
+
+
+    print("personal ratio: ", personal_ratio)
 
 
 
@@ -151,6 +174,7 @@ def cost_of_living(request):
             "breakdown": breakdown,
             "personal_salary": personal_salary,
             "hometown": hometown,
+            "spending": spending,
     })
 
 # cities endpoint

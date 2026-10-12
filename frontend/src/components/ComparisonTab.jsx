@@ -5,35 +5,21 @@ import CoverageBar from "./CoverageBar.jsx";
 import ScoreLegend from "./ScoreLegend.jsx";
 import CityBreakdown from "./CityBreakdown.jsx";
 import BarChart from "./BarChart.jsx";
+import HometownCompare from "../components/HometownCompare.jsx";
+import HometownScore from "./HometownScore.jsx";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 
 import {
     TrendingUp,
     TrendingUpDown,
-    TrendingDown,
-    MapPin,
-    BuildingComplex,
-    Houses,
-    Info
+    TrendingDown, BuildingComplex,
+    Scale,
+
 } from "lucide-react";
 
 import {getCityCosts} from "../utils/api.js";
 import Loader from "./Loader.jsx";
 
-function scoreColor(score) {
-    if (score) {
-        if (score <= 50) {
-            return "bg-danger/15 text-danger";
-        }
-        if (score <= 75) {
-            return "bg-warning/15 text-warning";
-        } else {
-            return "bg-success/15 text-success";
-        }
-    } else {
-        return "bg-bg text-text-secondary";
-    }
-}
 
 function scoreIcon(score) {
     if (score == null) {
@@ -61,6 +47,7 @@ function ComparisonTab() {
     const [showScoreLegend, setShowScoreLegend] = useState(false);
 
 
+    console.log("results: ", results)
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
     useEffect(() => {
@@ -91,6 +78,7 @@ function ComparisonTab() {
 
     if (error) {
         return (
+
             <div className="bg-bg px-6 py-12">
                 <p className="mx-auto max-w-3xl text-danger">{error}</p>
             </div>
@@ -99,8 +87,32 @@ function ComparisonTab() {
 
 
     return (
-        <div className="bg-bg px-6">
+        <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 ">
 
+            {/* left side */}
+            <div className="grid col-span-1 content-start gap-4 ">
+                <div className="bg-white rounded-xl border-border border p-6">
+                <span className="flex items-baseline gap-2">
+                    <Scale className="translate-y-1 text-text-primary" />
+                    <h3>Score Insights</h3>
+                </span>
+                    <HometownScore results={results}/>
+
+                </div>
+                <div className="">
+                    <BarChart results={results} />
+                </div>
+            </div>
+
+            {/* right side */}
+            <div className="col-span-2 rounded-xl border border-border bg-white p-6">
+                {results.location.placeId === results.hometown.place_ID ? (
+                    <h3>This is your hometown.</h3>
+                ) : (
+                    <HometownCompare results={results} />
+
+                )}
+            </div>
         </div>
     );
 }

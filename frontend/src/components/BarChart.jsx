@@ -14,14 +14,16 @@ const BAR_HEIGHT = 140;
 function BarChart({ results }) {
     const salary = results.personalSalary;
     const median = results.housing.medianIncome;
+    const rec = results.breakdown.adjusted_total;
 
-    // nothing to compare if we're missing either side
-    if (!salary || !median) {
+    // nothing to compare if we're missing one of them
+    if (!salary || !median || !rec) {
         return null;
     }
 
-    const max = Math.max(salary, median);
-    const difference = Math.abs(salary - median);
+    const max = Math.max(salary, median, rec);
+    const difference_local = Math.abs(salary - median);
+    const difference_rec = Math.abs(salary - rec);
 
     return (
         <div className="bg-white rounded-xl p-6 border border-border">
@@ -31,7 +33,8 @@ function BarChart({ results }) {
             </span>
 
             <p className="mb-6 text-xs text-text-secondary">
-                Compared to the typical household in {results.location.city}
+                Compared to the typical household in {results.location.city} and recommended annual budget
+
             </p>
 
             <div className="flex items-end justify-center gap-10">
@@ -63,13 +66,29 @@ function BarChart({ results }) {
                         Local median
                     </span>
                 </div>
+
+                <div className="flex flex-col items-center gap-2">
+                    <span className="text-sm font-medium">
+                        {formatDollar(rec)}
+                    </span>
+
+                    {/* shrink-0 stops flexbox squashing the height we set */}
+                    <div
+                        className="w-16 shrink-0 rounded-t bg-transport"
+                        style={{ height: `${(rec / max) * BAR_HEIGHT}px` }}
+                    />
+
+                    <span className="text-xs text-text-secondary w-20 text-center">Recommended</span>
+                </div>
             </div>
 
-            {/* the bars can look similar, so say the gap plainly */}
             <p className="mt-5 text-center text-sm text-text-secondary">
-                You earn {formatDollar(difference)}{" "}
-                {salary > median ? "more" : "less"} than the average household here.
+                You earn {formatDollar(difference_local)}{" "}
+                {salary > median ? "more" : "less"} than the average household here
+                and {formatDollar(difference_rec)}{" "}
+                {salary > rec ? "more" : "less"} than the recommended budget here.
             </p>
+
         </div>
     );
 }

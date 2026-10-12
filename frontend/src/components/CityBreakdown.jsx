@@ -1,24 +1,6 @@
 import { formatHousehold } from "../utils/formatters";
 import { Landmark} from 'lucide-react';
-
-const categories = [
-    { key: "housing", label: "Rent", color: "bg-housing" },
-    { key: "food", label: "Food & Groceries", color: "bg-food" },
-    { key: "transportation", label: "Gas & Auto", color: "bg-transport" },
-    { key: "healthcare", label: "Healthcare", color: "bg-health" },
-    { key: "childcare", label: "Childcare", color: "bg-childcare" },
-    { key: "taxes", label: "Taxes", color: "bg-taxes" },
-    { key: "other_necessities", label: "Other", color: "bg-other" },
-];
-
-// epi does annual and monthly data, lets get a monthly breakdown for this page
-function monthly(annual) {
-    if (annual == null) {
-        return null;
-    }
-
-    return Math.round(annual / 12);
-}
+import {categories, monthly, amountFor} from "../utils/epi_categories.js";
 
 
 function CityBreakdown({ breakdown }) {
@@ -28,15 +10,9 @@ function CityBreakdown({ breakdown }) {
 
     // build the monthly figure for each category
     // housing is the city's rent, everything else is the epi budget
-    const amounts = {
-        housing: monthly(breakdown.city.median_rent_yearly),
-        food: monthly(breakdown.county.food),
-        transportation: monthly(breakdown.county.transportation),
-        healthcare: monthly(breakdown.county.healthcare),
-        childcare: monthly(breakdown.county.childcare),
-        taxes: monthly(breakdown.county.taxes),
-        other_necessities: monthly(breakdown.county.other_necessities),
-    };
+    const amounts = Object.fromEntries(
+        categories.map((c) => [c.key, amountFor(breakdown, c.key)])
+    );
 
     // drop anything missing or zero, so a household with no children
     // doesn't get an empty childcare row

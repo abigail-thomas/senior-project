@@ -20,20 +20,6 @@ import {
 import {getCityCosts} from "../utils/api.js";
 import Loader from "./Loader.jsx";
 
-function scoreColor(score) {
-    if (score) {
-        if (score <= 50) {
-            return "bg-danger/15 text-danger";
-        }
-        if (score <= 75) {
-            return "bg-warning/15 text-warning";
-        } else {
-            return "bg-success/15 text-success";
-        }
-    } else {
-        return "bg-bg text-text-secondary";
-    }
-}
 
 function scoreIcon(score) {
     if (score == null) {
@@ -44,7 +30,7 @@ function scoreIcon(score) {
         return <TrendingDown className="h-5 w-5" />;
     }
 
-    if (score <= 75) {
+    if (score <= 70) {
         return <TrendingUpDown className="h-5 w-5" />;
     }
 
@@ -105,7 +91,7 @@ function OverviewTab() {
             <div className="mx-auto grid max-w-7xl gap-4 xl:grid-cols-3">
 
                 {/* main column */}
-                <div className="grid content-start gap-4 xl:col-span-2">
+                <div className="grid gap-4 xl:col-span-2">
 
                     <CityBreakdown breakdown={results.breakdown} />
 
@@ -172,11 +158,10 @@ function OverviewTab() {
                         </div>
                     </div>
 
-                    <BarChart results={results} />
                 </div>
 
                 {/* sidebar */}
-                <div className="grid content-start gap-4">
+                <div className="grid  gap-4">
 
                     <div className="rounded-xl border border-border bg-white px-6 pt-6 ">
                         <span className="flex items-baseline gap-2">
@@ -189,25 +174,31 @@ function OverviewTab() {
                                 <Info className="translate-y-1 text-text-primary" />
 
                             </button>
-                            <h3 className="">Your Score</h3>
+                            <h3 className="">Affordability Score</h3>
                         </span>
 
                         <span
-                            className={`mt-4  flex items-center justify-center gap-2 bg-white! text-5xl font-medium ${scoreColor(
+                            className={` mt-4 flex items-center justify-center gap-2 bg-white! text-5xl font-medium ${scoreColor(
                                 results.personalScore
                             )}`}
                         >
+
                             {scoreIcon(results.personalScore)}
-                            {results.personalScore ??
-                                "sign in to see your score"}
+                            <span className="mr-8">
+                                {results.personalScore ??
+                                    "sign in to see your score"}
+                            </span>
+
                         </span>
 
-                        <CoverageBar score={results.personalScore} />
+                        <CoverageBar score={results.personalScore}/>
 
                         <ScoreLegend open={showScoreLegend} onClose={() => setShowScoreLegend(false)}/>
                     </div>
 
                     {/* bea price level for the whole metro */}
+                    { results.priceParities.allItems && (
+
                     <div className="rounded-xl border border-border bg-white p-6">
                         <span className="flex items-baseline gap-2">
                             <BuildingComplex className="translate-y-1 text-text-primary" />
@@ -242,7 +233,27 @@ function OverviewTab() {
                             Covers goods, housing, utilities, and services
                             across the whole metro area.
                         </p>
+                        <div className="mt-5 grid gap-2 border-t border-border pt-4">
+                            {[
+                                ["Housing", results.priceParities.housing],
+                                ["Goods", results.priceParities.goods],
+                                ["Utilities", results.priceParities.utilities],
+                                ["Services", results.priceParities.otherServices],
+                            ].map(([label, value]) => (
+                                <div key={label} className="flex items-baseline justify-between text-sm">
+                                    <span className="text-text-secondary">{label}</span>
+
+                                    <span className={formatRPP(value).color}>
+                                    {formatRPP(value).percent}{" "}
+                                    <span className="text-xs text-text-secondary">
+                                        {value < 100 ? "below" : "above"}
+                                    </span>
+                                </span>
+                                </div>
+                            ))}
+                        </div>
                     </div>
+                    )}
                 </div>
             </div>
         </div>

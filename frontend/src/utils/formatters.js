@@ -65,3 +65,39 @@ export function formatHousehold(code) {
 
     return `${adultText}, ${children} ${children === 1 ? "child" : "children"}`;
 }
+
+// the 0-100 affordability score
+// higher is better here, unlike rent burden
+export function scoreColor(score) {
+    if (score == null) {
+        return "!text-text-secondary";
+    }
+
+    if (score <= 49) {
+        return "!text-danger";
+    }
+
+    if (score <= 69) {
+        return "!text-warning";
+    }
+
+    return "!text-success";
+}
+
+// for costs, where higher here means more expensive
+export function costColor(difference) {
+    if (difference == null) {
+        return "";
+    }
+
+    return difference > 0 ? "!text-danger" : "!text-success";
+}
+
+// "+$144" or "-$31"
+export function formatDifference(difference) {
+    if (difference == null) {
+        return "—";
+    }
+
+    return (difference > 0 ? "+" : "-") + formatDollar(Math.abs(difference));
+}

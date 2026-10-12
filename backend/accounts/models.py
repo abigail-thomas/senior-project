@@ -20,8 +20,11 @@ class UserProfile(models.Model):
     adults = models.IntegerField(default=1)
     children = models.IntegerField(default=0)
     housing_spend = models.FloatField(null=True, blank=True)
+    utilities_spend = models.FloatField(null=True, blank=True)
     food_spend = models.FloatField(null=True, blank=True)
     transportation_spend = models.FloatField(null=True, blank=True)
+    healthcare_spend = models.FloatField(null=True, blank=True)
+    childcare_spend = models.FloatField(null=True, blank=True)
     other_spend = models.FloatField(null=True, blank=True)
 
     def __str__(self):
