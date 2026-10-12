@@ -199,7 +199,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
 
                         {isAuthenticated ? (
                             <>
-                                <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><LayoutDashboard size={18} /> Dashboard</Link>
+                                <Link to="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><LayoutDashboard size={18} /> Dashboard</Link>
                                 <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><User size={18} /> Profile</Link>
                                 <Link to="/settings" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><Settings size={18} /> Settings</Link>
                                 <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50 hover:text-red-500"><LogOut size={18} /> Sign Out</button>
