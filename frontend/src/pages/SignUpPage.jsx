@@ -44,8 +44,11 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     const [adults, setAdults] = useState("");
     const [children, setChildren] = useState("");
     const [housingSpend, setHousingSpend] = useState("");
+    const [utilitiesSpend, setUtilitiesSpend] = useState("");
     const [foodSpend, setFoodSpend] = useState("");
     const [transportSpend, setTransportSpend] = useState("");
+    const [healthcareSpend, setHealthcareSpend] = useState("");
+    const [childcareSpend, setChildcareSpend] = useState("");
     const [otherSpend, setOtherSpend] = useState("");
 
     const [error, setError] = useState("");
@@ -154,8 +157,11 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                         adults,
                         children,
                         housing_spend: skipSpending ? "" : housingSpend,
+                        utilities_spend: skipSpending ? "" : utilitiesSpend,
                         food_spend: skipSpending ? "" : foodSpend,
                         transportation_spend: skipSpending ? "" : transportSpend,
+                        healthcare_spend: skipSpending ? "" : healthcareSpend,
+                        childcare_spend: skipSpending ? "" : childcareSpend,
                         other_spend: skipSpending ? "" : otherSpend,
                     }),
                 }
@@ -527,6 +533,12 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     placeholder="1200"
                                 />
                                 <MoneyInput
+                                    label="Utilities"
+                                    value={utilitiesSpend}
+                                    onChange={setUtilitiesSpend}
+                                    placeholder="200"
+                                />
+                                <MoneyInput
                                     label="Food and groceries"
                                     value={foodSpend}
                                     onChange={setFoodSpend}
@@ -537,6 +549,18 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     value={transportSpend}
                                     onChange={setTransportSpend}
                                     placeholder="450"
+                                />
+                                <MoneyInput
+                                    label="Healthcare"
+                                    value={healthcareSpend}
+                                    onChange={setHealthcareSpend}
+                                    placeholder="400"
+                                />
+                                <MoneyInput
+                                    label="Childcare"
+                                    value={childcareSpend}
+                                    onChange={setChildcareSpend}
+                                    placeholder="1200"
                                 />
                                 <MoneyInput
                                     label="Everything else"

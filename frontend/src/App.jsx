@@ -33,6 +33,7 @@ function App() {
     <ScrollUp/>
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/budget" element={<BudgetPage />} />
         <Route path="/dashboard" element={isAuthenticated ? <DashboardPage username={displayName} /> : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />} />
 
         <Route

@@ -13,12 +13,25 @@ function ProfilePage({ setDisplayName }) {
 
     const [salary, setSalary] = useState("");
 
+    // yearlyIncome: "",
+	// housing: "",
+	// utilities: "",
+	// groceries: "",
+	// transportation: "",
+	// healthcare: "",
+	// childcare: "",
+	// taxes: "",
+	// otherExpenses: "",
+
     // EPI needs dis
     const [adults, setAdults] = useState("1");
     const [children, setChildren] = useState("0");
     const [housingSpend, setHousingSpend] = useState("");
-    const [foodSpend, setFoodSpend] = useState("");
+    const [utilitiesSpend, setUtilitiesSpend] = useState("");
+    const [grocerySpend, setGrocerySpend] = useState("");
     const [transportSpend, setTransportSpend] = useState("");
+    const [healthcareSpend, setHealthcareSpend] = useState("");
+    const [childcareSpend, setChildcareSpend] = useState("");
     const [otherSpend, setOtherSpend] = useState("");
 
 
@@ -84,8 +97,11 @@ function ProfilePage({ setDisplayName }) {
                 setAdults(String(data.adults));
                 setChildren(String(data.children));
                 setHousingSpend(data.housing_spend ?? "");
-                setFoodSpend(data.food_spend ?? "");
+                setUtilitiesSpend(data.utilities_spend ?? "");
+                setGrocerySpend(data.food_spend ?? "");
                 setTransportSpend(data.transportation_spend ?? "");
+                setHealthcareSpend(data.healthcare_spend ?? "");
+                setChildcareSpend(data.childcare_spend ?? "");
                 setOtherSpend(data.other_spend ?? "");
 
 
@@ -145,8 +161,11 @@ function ProfilePage({ setDisplayName }) {
                         adults,
                         children,
                         housing_spend: housingSpend,
-                        food_spend: foodSpend,
+                        utilities_spend: utilitiesSpend,
+                        food_spend: grocerySpend,
                         transportation_spend: transportSpend,
+                        healthcare_spend: healthcareSpend,
+                        childcare_spend: childcareSpend,
                         other_spend: otherSpend,
                     }),
                 }
@@ -394,6 +413,9 @@ function ProfilePage({ setDisplayName }) {
                                     </div>
                                 </div>
 
+
+
+
                                 {/* Spending habits */}
                                 <div className="lg:border-l lg:border-border lg:pl-12">
                                     <h2 className="mb-1">Monthly Spending</h2>
@@ -409,9 +431,15 @@ function ProfilePage({ setDisplayName }) {
                                             placeholder="1200"
                                         />
                                         <MoneyInput
+                                            label="Utilities"
+                                            value={utilitiesSpend}
+                                            onChange={setUtilitiesSpend}
+                                            placeholder="600"
+                                        />
+                                        <MoneyInput
                                             label="Food and groceries"
-                                            value={foodSpend}
-                                            onChange={setFoodSpend}
+                                            value={grocerySpend}
+                                            onChange={setGrocerySpend}
                                             placeholder="600"
                                         />
                                         <MoneyInput
@@ -419,6 +447,18 @@ function ProfilePage({ setDisplayName }) {
                                             value={transportSpend}
                                             onChange={setTransportSpend}
                                             placeholder="450"
+                                        />
+                                        <MoneyInput
+                                            label="Healthcare"
+                                            value={healthcareSpend}
+                                            onChange={setHealthcareSpend}
+                                            placeholder="400"
+                                        />
+                                        <MoneyInput
+                                            label="Childcare"
+                                            value={childcareSpend}
+                                            onChange={setChildcareSpend}
+                                            placeholder="1200"
                                         />
                                         <MoneyInput
                                             label="Everything else"
