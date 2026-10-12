@@ -50,10 +50,13 @@ function HometownScore( {results} ) {
                      ${cityName} would still cover your basics, though your income goes further at home.`;
             }
         }
+        if (home > here) {
+            return `Your income goes further at ${hometown.name} than it does at ${cityName}. Consider other cities that better fit your current income.`;
+        }
+        return 'This is your hometown.'
 
 
 
-        return `Your income goes further at ${hometown.name} than it does at ${cityName}. Consider other cities that better fit your current income.`;
     }
 
     return (

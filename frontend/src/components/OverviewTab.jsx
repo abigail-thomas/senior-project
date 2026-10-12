@@ -91,7 +91,7 @@ function OverviewTab() {
             <div className="mx-auto grid max-w-7xl gap-4 xl:grid-cols-3">
 
                 {/* main column */}
-                <div className="grid content-start gap-4 xl:col-span-2">
+                <div className="grid gap-4 xl:col-span-2">
 
                     <CityBreakdown breakdown={results.breakdown} />
 
@@ -161,7 +161,7 @@ function OverviewTab() {
                 </div>
 
                 {/* sidebar */}
-                <div className="grid content-start gap-4">
+                <div className="grid  gap-4">
 
                     <div className="rounded-xl border border-border bg-white px-6 pt-6 ">
                         <span className="flex items-baseline gap-2">

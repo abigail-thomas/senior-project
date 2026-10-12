@@ -44,7 +44,7 @@ function ComparisonTab() {
     const [showScoreLegend, setShowScoreLegend] = useState(false);
 
 
-    console.log("hometown: ", results)
+    console.log("results: ", results)
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
     useEffect(() => {
@@ -103,7 +103,12 @@ function ComparisonTab() {
 
             {/* right side */}
             <div className="col-span-2 rounded-xl border border-border bg-white p-6">
-                <HometownCompare results={results} />
+                {results.location.placeId === results.hometown.place_ID ? (
+                    <h3>This is your hometown.</h3>
+                ) : (
+                    <HometownCompare results={results} />
+
+                )}
             </div>
         </div>
     );

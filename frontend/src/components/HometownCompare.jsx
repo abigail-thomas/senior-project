@@ -21,7 +21,7 @@ function HometownCompare({ results }) {
 
     // personal spending habits
     const spending = results.spending;
-    console.log(results.spending);
+    console.log(hometown.place_ID, "", results.location.placeId);
 
     // only show the spending column if they filled any of it in
     const hasSpending =
@@ -51,16 +51,19 @@ function HometownCompare({ results }) {
     const totalDifference = hereTotal - homeTotal;
     const cols = hasSpending ? "grid-cols-5" : "grid-cols-4";
 
+        return(
 
-    return (
         <div className="">
+
             <span className="flex items-baseline gap-2">
-                <ArrowLeftRight className="translate-y-1 text-text-primary" />
+                <ArrowLeftRight className="translate-y-1 text-text-primary"/>
                 <h3>{results.location.city} vs {hometown.name}</h3>
             </span>
             <p className=" text-xs text-text-secondary">
                 Monthly costs comparison for same household size
             </p>
+
+            {hometown.name}
 
 
             {/* breakdown */}
@@ -79,7 +82,7 @@ function HometownCompare({ results }) {
                         className={`grid ${cols} gap-4 border-b border-border pb-2 text-sm`}
                     >
                         <span className="flex items-center gap-2 text-text-secondary">
-                            <span className={`inline-block h-2 w-2 rounded-xl ${row.color}`} />
+                            <span className={`inline-block h-2 w-2 rounded-xl ${row.color}`}/>
                             {row.label}
                         </span>
 
@@ -100,7 +103,9 @@ function HometownCompare({ results }) {
             </div>
 
         </div>
-    )
+);
+
 }
+
 
 export default HometownCompare;
