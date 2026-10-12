@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Component, User, Settings, LogOut, ChevronDown } from "lucide-react";
+import { Component, User, Settings, LogOut, ChevronDown, Menu, X, House, LayoutDashboard } from "lucide-react";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
@@ -8,6 +8,9 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
     const [lastName, setLastName] = useState("");
 
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [isMobileOpen, setIsMobileOpen] = useState(false);
+
+
 
     useEffect(() => {
         async function loadUsername() {
@@ -53,24 +56,37 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
         navigate("/auth");
     };
 
-    const handleProfile = () => {
-        navigate("/profile");
+    const closeMenus = () => {
+        setIsDropdownOpen(false);
+        setIsMobileOpen(false);
     };
+
 
     const handleSignOut = () => {
         localStorage.removeItem("authToken")
         localStorage.removeItem("username")
-        setUsername("")
+        setUsername("");
         setFirstName("");
         setLastName("");
-        setIsAuthenticated(false)
-        setIsDropdownOpen(false);
+        setIsAuthenticated(false);
+        closeMenus();
 
         navigate("/")
     }
 
     return (
-        <nav className="bg-white font-gabarito border-b">
+        <nav className="relative bg-white font-gabarito border-b">
+
+            {(isDropdownOpen || isMobileOpen) && (
+                <div
+                    className="fixed inset-0 z-40"
+                    onClick={() => {
+                        setIsDropdownOpen(false);
+                        setIsMobileOpen(false);
+                    }}
+                />
+            )}
+
             <div className="mx-auto max-w-6xl flex justify-between items-center gap-6 px-6 py-3">
 
                 {/* logo */}
@@ -85,7 +101,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 </a>
 
                 {/* Main navigation */}
-                <div className="flex justify-center gap-6">
+                <div className="hidden md:flex justify-center gap-6">
                     <a
                         className="link"
                         href="/"
@@ -104,7 +120,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 </div>
 
                 {/* Account area */}
-                <div className="">
+                <div className="hidden md:block">
                     {isAuthenticated ? (
                         <>
                             <button
@@ -128,8 +144,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
 
                             {/* Dropdown menu */}
                             {isDropdownOpen && (
-                                <div className=" absolute mt-3 w-48 rounded-lg border border-gray-100 bg-white shadow-lg py-2 z-50
-                                 " >
+                                <div className=" absolute mt-3 w-48 rounded-lg border border-gray-100 bg-white shadow-lg py-2 z-50" >
                             {/* Profile */}
                                 <Link
                                     to="/profile"
@@ -165,6 +180,29 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                         </button>
                     )}
                 </div>
+
+                <button
+                    onClick={() => setIsMobileOpen(!isMobileOpen)}
+                    className="md:hidden relative z-50 flex h-10 w-10 items-center justify-center rounded-md text-text-secondary hover:bg-gray-50"
+                >
+                    {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
+                </button>
+                {isMobileOpen && (
+                    <div className="md:hidden absolute inset-x-0 top-full z-50 border-b bg-white shadow-lg px-4 pt-2 pb-4 space-y-1">
+                        <Link to="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><House size={18} /> Home</Link>
+
+                        {isAuthenticated ? (
+                            <>
+                                <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><LayoutDashboard size={18} /> Dashboard</Link>
+                                <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><User size={18} /> Profile</Link>
+                                <Link to="/settings" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><Settings size={18} /> Settings</Link>
+                                <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50 hover:text-red-500"><LogOut size={18} /> Sign Out</button>
+                            </>
+                        ) : (
+                            <button onClick={() => { setIsMobileOpen(false); handleRedirect(); }} className="btn w-full mt-2">Sign In</button>
+                        )}
+                    </div>
+                )}
 
             </div>
         </nav>
