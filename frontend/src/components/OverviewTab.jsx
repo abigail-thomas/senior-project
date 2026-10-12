@@ -5,7 +5,7 @@ import CoverageBar from "./CoverageBar.jsx";
 import ScoreLegend from "./ScoreLegend.jsx";
 import CityBreakdown from "./CityBreakdown.jsx";
 import BarChart from "./BarChart.jsx";
-import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
+import { formatRPP, formatDollar, formatPercent, scoreColor } from "../utils/formatters";
 
 import {
     TrendingUp,
