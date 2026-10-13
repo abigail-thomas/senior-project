@@ -23,7 +23,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
 
                 {/* Census */}
                 <div className="rounded bg-white p-6 ">
-                    <h2 className="">Housing &amp; Income</h2>
+                    <h2 className="">Housing & Income</h2>
                     <p>Census ACS 2020-2024 data</p>
 
                     <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
