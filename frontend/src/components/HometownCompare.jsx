@@ -4,7 +4,7 @@
 */
 import {ArrowLeftRight} from "lucide-react";
 import { formatDollar, scoreColor, costColor, formatDifference } from "../utils/formatters";
-import { categories, monthly, amountFor } from "../utils/epi_categories.js";
+import { categories, amountFor } from "../utils/epi_categories.js";
 
 
 
@@ -19,17 +19,10 @@ function HometownCompare({ results }) {
     const here = results.breakdown;
     const home = hometown.breakdown;
 
-    // personal spending habits
-    const spending = results.spending;
     console.log(hometown.place_ID, "", results.location.placeId);
 
-    // only show the spending column if they filled any of it in
-    const hasSpending =
-        spending &&
-        Object.values(spending).some((v) => v != null);
 
     // remove childcare  row for users w 0 children
-    // and spending if not filled in
     const rows = categories
         .map((c) => ({
             key: c.key,
@@ -42,14 +35,7 @@ function HometownCompare({ results }) {
         .map((r) => ({
             ...r,
             difference: r.here != null && r.home != null ? r.here - r.home : null,
-            spend: spending ? spending[r.key] : null,
         }));
-
-
-    const hereTotal = monthly(here.adjusted_total);
-    const homeTotal = monthly(home.adjusted_total);
-    const totalDifference = hereTotal - homeTotal;
-    //const cols = hasSpending ? "grid-cols-5" : "grid-cols-4";
 
         return(
 
