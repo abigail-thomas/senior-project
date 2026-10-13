@@ -88,7 +88,7 @@ function OverviewTab() {
         <div className="">
 
 
-            <div className="mx-auto grid max-w-7xl gap-4 xl:grid-cols-3">
+            <div className="mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 sm:grid-cols-2">
 
                 {/* main column */}
                 <div className="grid min-w-0 gap-4 lg:col-span-2">
