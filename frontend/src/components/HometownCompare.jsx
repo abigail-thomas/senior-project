@@ -77,7 +77,6 @@ function HometownCompare({ results }) {
                 <span></span>
                 <span className="text-right">{results.location.city}</span>
                 <span className="text-right">{hometown.name}</span>
-                {hasSpending && <span className="text-right">Current Spending</span>}
                 <span className="text-right">Difference</span>
             </div>
 
