@@ -5,6 +5,8 @@ import { getProfile, getCityCosts } from '../utils/api';
 import { formatDollar } from '../utils/formatters';
 import {ArrowRight, MapPin, MoveRight, TrendingUp, UserRound} from 'lucide-react';
 
+
+
 // Salary comes from Django as a string. Keep missing values separate from zero.
 function number(value) {
   if (value === null || value === undefined || value === '') return null;
@@ -165,6 +167,8 @@ function DashboardPage({ username }) {
           <FavoriteCities />
         </section>
       </div>
+
+
     </main>
   );
 }
