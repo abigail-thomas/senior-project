@@ -20,9 +20,19 @@ function ViewDetails() {
     // and wants to compare, they'd want to be directed right to compare tab maybe
     const [activeTab, setActiveTab] = useState("overview");
 
+
     const hometown = results?.hometown ?? null;
 
-    console.log("hometown", hometown);
+    const hometownID = results?.hometown?.place_ID ?? null;
+    const searchedCityID = results?.location?.placeId ?? null;
+
+    console.log("Results:", results);
+    console.log("Hometown ID:", hometownID);
+    console.log("Searched city ID:", searchedCityID);
+
+
+    // console.log("hometown", hometown.place_ID);
+    //console.log("searched city:. ", results.location.placeId);
 
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
@@ -88,7 +98,10 @@ function ViewDetails() {
 
             </div>
 
-            { /* tabs */ }
+            { /* tabs
+            if viewing ur hometown, comparison tab isnt there
+            */ }
+
             <div className="mx-auto max-w-7xl mb-6 pl-8 flex gap-4 border-b border-border">
                 <button type="button" onClick={() => setActiveTab("overview")}
                         className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
@@ -98,14 +111,20 @@ function ViewDetails() {
                         }`}>
                     Overview
                 </button>
-                <button type="button" onClick={() => setActiveTab("comparison")}
-                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+
+                {hometownID && searchedCityID && hometownID !== searchedCityID && (
+                    <button type="button" onClick={() => setActiveTab("comparison")}
+                            className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
                             ${activeTab === "comparison"
-                            ? "border-b-2 !border-primary text-text-primary"
-                            : "border-transparent text-text-secondary "
-                        }`}>
-                    Comparison
-                </button>
+                                ? "border-b-2 !border-primary text-text-primary"
+                                : "border-transparent text-text-secondary "
+                            }`}>
+                        Comparison
+                    </button>
+                )}
+
+
+
             </div>
 
             <div className="mx-auto max-w-7xl">
