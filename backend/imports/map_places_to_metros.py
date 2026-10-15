@@ -31,7 +31,7 @@ CBSA_RECODES = {
 # ex: the Villages spans multiple counties, match it to where it has the greatest population
 best_match = {}
 place_to_cbsa = {}
-
+place_population = {}
 # use latin bc theres accents on some cities
 with open(MAP, newline="", encoding="latin-1") as mapping_file:
     reader = csv.DictReader(mapping_file)
@@ -44,6 +44,8 @@ with open(MAP, newline="", encoding="latin-1") as mapping_file:
 
     '''
     for row in reader:
+        place_population[place_id] = int(row["pop20"])
+
         # skip micro areas, they dont have RPP scores
         if row["cbsatype20"] != "Metro":
             continue
@@ -52,6 +54,10 @@ with open(MAP, newline="", encoding="latin-1") as mapping_file:
         cbsa = row["cbsa20"].strip()
         cbsa = CBSA_RECODES.get(cbsa, cbsa)   # swap stale codes for current ones
         allocation = float(row["afact"]) # place size category-to-metro division code allocation factor
+
+        place_id = row["state"] + row["place"]
+        population = int(row["pop20"])
+        cbsa = row["cbsa20"].strip()
 
         # finding the best match
         # if a place has been placed, check to make sure its really the best match
@@ -82,6 +88,11 @@ with transaction.atomic():
                 print(f"no metro row for CBSA {cbsa} ({place.name})")
         else:
             place.metro_area = None
+
+        population = place_population.get(place.place_ID)
+        if population is not None:
+            place.population = population
+            place.population_year = 2020
 
         place.save() # saves changes to db
 

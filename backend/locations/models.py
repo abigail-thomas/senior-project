@@ -56,6 +56,14 @@ class City(models.Model):
     lat = models.FloatField()
     long = models.FloatField()
 
+    # population data
+    population = models.IntegerField(null=True, blank=True)
+    # pretty sure we have the 2020 populaiton in here but we can update it they do that every year or something
+    population_year = models.IntegerField(
+        null=True,
+        blank=True
+    )
+
     # the fips code used to identify each county in a state
     county_fips = models.CharField(max_length=5, null=True, blank=True)
 
