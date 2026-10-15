@@ -135,6 +135,43 @@ class CountyCost(models.Model):
     def __str__(self):
         return f"{self.county_name}, {self.state} - {self.family_type}"
 
+
+# building the budget table that store's each city's adjusted budget for each of the
+# 10 household types
+# for the heat map to make loading faster
+class PlaceHeatMaps(models.Model):
+
+    place = models.ForeignKey(
+        City,
+        on_delete=models.CASCADE,
+        related_name="heatmap_scores"
+    )
+
+    household = models.CharField(max_length=5)  # "1p0c" through "2p4c"
+    census_year = models.IntegerField()
+    epi_year = models.IntegerField()
+
+    epi_total = models.FloatField()
+    epi_housing = models.FloatField()
+    annual_rent = models.FloatField()
+
+    adjusted_budget = models.FloatField()
+    general_score = models.IntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["place", "household", "census_year", "epi_year"],
+                name="unique_place_household_budget",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["household", "census_year", "epi_year"]),
+        ]
+
+    def __str__(self):
+        return f"{self.place.name}, {self.household} - {self.adjusted_budget}"
+
 '''
 After making any edits to a field run:
 python manage.py makemigrations

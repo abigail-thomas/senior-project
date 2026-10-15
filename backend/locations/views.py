@@ -2,13 +2,13 @@ import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import City, CensusCost, MetroCost, CountyCost
+from .models import City, CensusCost, MetroCost, CountyCost, PlaceHeatMaps
 # Create your views here.
 from dotenv import load_dotenv
 
 # use this so it can register when someone is signed-in
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny,IsAuthenticated
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.response import Response
 
@@ -19,7 +19,6 @@ from accounts.models import UserProfile
 from locations import affordability_score as scoring
 
 # use this so it can register when someone is signed-in
-
 @api_view(["GET"])
 @authentication_classes([TokenAuthentication])
 @permission_classes([AllowAny])
@@ -190,3 +189,59 @@ def cities(request):
     )
     return JsonResponse(list(queries), safe=False)
 
+
+
+
+
+
+# use this so it can register when someone is signed-in
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([AllowAny])
+def metro_scores(request):
+
+
+
+    if request.user.is_authenticated:
+        user_profile = UserProfile.objects.filter(user=request.user).first()
+        if user_profile is None or not user_profile.salary:
+            return Response({"error: profile needs salary"})
+
+    household = scoring.household_code(user_profile.adults, user_profile.children)
+    salary = float(user_profile.salary)
+
+    # stored budget for this household size, for cities inside the metro area for heat mapzzzz
+    rows = PlaceHeatMaps.objects.filter(
+        household=household,
+        census_year=scoring.CENSUS_YEAR,
+        epi_year=scoring.EPI_YEAR,
+        place__metro_area__isnull=False,
+    ).values("adjusted_budget", "place__metro_area__metro_ID")
+
+    # group each city's core by the metro it belongs to
+    # so {geoid: , city score, city score, ...}
+    scores_by_metro = {}
+    for row in rows:
+        geoid = row["place__metro_area__metro_ID"]
+        # (users salary / the recommended annual budget) x 50
+        score = min(round(salary / row["adjusted_budget"] * 50), 100)
+
+        if geoid not in scores_by_metro:
+            scores_by_metro[geoid] = []
+
+        scores_by_metro[geoid].append(score)
+
+    # summarize each metro
+    metros = {}
+    for geoid, scores in scores_by_metro.items():
+        metros[geoid] = {
+            "avg": round(sum(scores) / len(scores)),
+            "min": min(scores),
+            "max": max(scores),
+            "count": len(scores),
+        }
+
+    return Response({
+        "household": household,
+        "metros": metros,
+    })

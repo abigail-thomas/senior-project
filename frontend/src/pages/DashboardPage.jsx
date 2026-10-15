@@ -3,7 +3,9 @@ import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { getProfile, getCityCosts } from '../utils/api';
 import { formatDollar } from '../utils/formatters';
-import { ArrowRight, MapPin, TrendingUp, UserRound } from 'lucide-react';
+import {ArrowRight, MapPin, MoveRight, TrendingUp, UserRound} from 'lucide-react';
+
+
 
 // Salary comes from Django as a string. Keep missing values separate from zero.
 function number(value) {
@@ -84,7 +86,7 @@ function DashboardPage({ username }) {
           </Link>
         </header>
 
-        <section aria-labelledby="current-city-heading" className="overflow-hidden rounded-2xl border bg-white shadow-sm">
+        <section aria-labelledby="current-city-heading" className="overflow-hidden rounded-2xl border bg-white ">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-6 py-6 sm:px-8">
             <div>
               <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin size={17} aria-hidden="true" /> YOUR CURRENT CITY</div>
@@ -98,7 +100,7 @@ function DashboardPage({ username }) {
           {profile && (
           <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_290px]">
             <div>
-              <h3 className="mb-1 text-xl">Housing &amp; income</h3>
+              <h3 className="mb-1 text-xl">Housing &amp; Income</h3>
               <p className="mb-5 text-sm">A quick look at your income alongside local costs.</p>
               <div className="grid gap-3 sm:grid-cols-3">
                 {overview.map(({ label, value, detail }) => (
@@ -110,7 +112,7 @@ function DashboardPage({ username }) {
                 ))}
               </div>
               <div className="mt-6 rounded-xl border p-4">
-                <h3 className="text-lg">Your household &amp; spending</h3>
+                <h3 className="text-lg">Your Household &amp; Spending</h3>
                 <p className="mt-2 text-sm">{profile.adults} adult{profile.adults === 1 ? '' : 's'} · {profile.children} child{profile.children === 1 ? '' : 'ren'}</p>
                 <div className="mt-3 grid gap-3 sm:grid-cols-3">
                   {spending.map(({ label, value }) => (
@@ -127,20 +129,25 @@ function DashboardPage({ username }) {
               <h3 className="text-xl">How do you compare?</h3>
               <div className="mt-5 space-y-4 border-t pt-4 text-sm">
                 <div>
-                  <p className="font-semibold text-text-primary">Salary vs. household income</p>
+                  <p className="font-semibold text-text-primary">Salary vs. Household Income</p>
                   <p className="mt-1">{comparison(salary, medianIncome)}</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-text-primary">Your housing spending vs. local costs</p>
+                  <p className="font-semibold text-text-primary">Your Housing Spending vs. Local Costs</p>
                   <p className="mt-1">{housingSpend === null ? 'Add housing spending in your profile to compare.' : comparison(housingSpend, localHousing)}</p>
                 </div>
                 <div>
-                  <p className="font-semibold text-text-primary">Median rent as a share of your salary</p>
+                  <p className="font-semibold text-text-primary">Median Rent as a Share of Your Salary</p>
                   <p className="mt-1">{rentShare === null ? 'Not available' : `${rentShare}% of your monthly salary`}</p>
                 </div>
               </div>
               <p className="mt-5 text-xs">The income comparison uses your individual salary and the city's household median, which may include multiple earners. Monthly salary is annual salary divided by 12, without a tax adjustment.</p>
-              {city.place_ID && <Link to={`/city/${city.place_ID}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">View city details <ArrowRight size={17} aria-hidden="true" /></Link>}
+              {city.place_ID &&
+                  <Link to={`/city/${city.place_ID}`}
+                        className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">
+                    View city details
+                <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
+              </Link>}
 
             </aside>
           </div>
@@ -153,11 +160,15 @@ function DashboardPage({ username }) {
               <h2 id="favorites-heading">Favorite cities</h2>
               <p className="mt-2 text-sm">Saved cities will appear here as cards you can browse.</p>
             </div>
-            <Link to="/" className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities <ArrowRight size={17} aria-hidden="true" /></Link>
+            <Link to="/" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities
+              <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
+            </Link>
           </div>
           <FavoriteCities />
         </section>
       </div>
+
+
     </main>
   );
 }

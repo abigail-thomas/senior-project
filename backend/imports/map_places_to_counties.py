@@ -56,7 +56,7 @@ with transaction.atomic():
 
 
         else:
-            place.metro_area = None
+            place.county_fips = None
             missing_county += 1
 
         place.save() # saves changes to db
