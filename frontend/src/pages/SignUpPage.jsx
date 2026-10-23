@@ -149,6 +149,8 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
+                        first_name: firstName.trim(),
+                        last_name: lastName.trim(),
                         username,
                         email,
                         password,
