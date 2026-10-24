@@ -28,6 +28,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     // Account information
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [firstName, setFirstName] = useState("");
@@ -95,6 +96,11 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
         // Step 1 validation
         if (step === 1) {
+            if (password !== confirmPassword) {
+                setError("Passwords do not match.");
+                return;
+            }
+
             const passwordError = getPasswordError(password, username);
 
             if (passwordError) {
@@ -134,6 +140,12 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     async function handleSubmit(event, skipSpending = false) {
         event.preventDefault();
         setError("");
+
+        if (password !== confirmPassword) {
+            setError("Passwords do not match.");
+            setStep(1);
+            return;
+        }
 
         if (!selectedCity) {
             setError("Please select a city.");
@@ -358,30 +370,49 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 </label>
                             </div>
 
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                Password
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <label className="grid min-w-0 gap-2 text-sm font-medium text-text-primary">
+                                    Password
 
-                                <div className="relative">
+                                    <div className="relative">
+                                        <input
+                                            type={showPassword ? "text" : "password"}
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            placeholder="Create a password"
+                                            autoComplete="new-password"
+                                            required
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                        />
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword(!showPassword)}
+                                            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                                            aria-label={showPassword ? "Hide passwords" : "Show passwords"}
+                                            aria-pressed={showPassword}
+                                        >
+                                            {showPassword
+                                                ? <EyeOff size={20} />
+                                                : <Eye size={20} />}
+                                        </button>
+                                    </div>
+                                </label>
+
+                                <label className="grid min-w-0 gap-2 text-sm font-medium text-text-primary">
+                                    Confirm password
+
                                     <input
                                         type={showPassword ? "text" : "password"}
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        placeholder="Create a password"
+                                        value={confirmPassword}
+                                        onChange={(e) => setConfirmPassword(e.target.value)}
+                                        placeholder="Re-enter your password"
                                         autoComplete="new-password"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 pr-11 text-base text-text-primary placeholder:text-text-secondary"
+                                        className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
                                     />
-
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-text-secondary hover:text-text-primary"
-                                        aria-label={showPassword ? "Hide password" : "Show password"}
-                                    >
-                                        {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-                                    </button>
-                                </div>
-                            </label>
+                                </label>
+                            </div>
 
                             <div className="mt-2 flex justify-end">
                                 <button type="submit" className="btn px-8">
