@@ -30,6 +30,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -387,14 +388,14 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                                         <button
                                             type="button"
-                                            onClick={() => setShowPassword(!showPassword)}
+                                            onClick={() => setShowPassword(value => !value)}
                                             className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
-                                            aria-label={showPassword ? "Hide passwords" : "Show passwords"}
+                                            aria-label={showPassword ? "Hide password" : "Show password"}
                                             aria-pressed={showPassword}
                                         >
                                             {showPassword
-                                                ? <EyeOff size={20} />
-                                                : <Eye size={20} />}
+                                                ? <EyeOff size={20} aria-hidden="true" />
+                                                : <Eye size={20} aria-hidden="true" />}
                                         </button>
                                     </div>
                                 </label>
@@ -402,15 +403,33 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <label className="grid min-w-0 gap-2 text-sm font-medium text-text-primary">
                                     Confirm password
 
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        value={confirmPassword}
-                                        onChange={(e) => setConfirmPassword(e.target.value)}
-                                        placeholder="Re-enter your password"
-                                        autoComplete="new-password"
-                                        required
-                                        className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type={showConfirmPassword ? "text" : "password"}
+                                            value={confirmPassword}
+                                            onChange={(e) => setConfirmPassword(e.target.value)}
+                                            placeholder="Re-enter your password"
+                                            autoComplete="new-password"
+                                            required
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                        />
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowConfirmPassword(value => !value)}
+                                            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                                            aria-label={
+                                                showConfirmPassword
+                                                    ? "Hide confirm password"
+                                                    : "Show confirm password"
+                                            }
+                                            aria-pressed={showConfirmPassword}
+                                        >
+                                            {showConfirmPassword
+                                                ? <EyeOff size={20} aria-hidden="true" />
+                                                : <Eye size={20} aria-hidden="true" />}
+                                        </button>
+                                    </div>
                                 </label>
                             </div>
 
