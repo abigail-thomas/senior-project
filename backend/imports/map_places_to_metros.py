@@ -44,28 +44,23 @@ with open(MAP, newline="", encoding="latin-1") as mapping_file:
 
     '''
     for row in reader:
-        place_population[place_id] = int(row["pop20"])
 
         # skip micro areas, they dont have RPP scores
         # if row["cbsatype20"] != "Metro":
         #     continue
-        # ^^ i brought back micros bc the heat map will be super empty in the midwest w/o them
-
-
+        # ^^ ai brought back micros bc the heat map will be super empty in the midwest w/o them
 
         place_id = row["state"] + row["place"] # building the place ID
         cbsa = row["cbsa20"].strip()
         cbsa = CBSA_RECODES.get(cbsa, cbsa)   # swap stale codes for current ones
         allocation = float(row["afact"]) # place size category-to-metro division code allocation factor
 
+        place_population[place_id] = int(row["pop20"])
+
         # skip places that aren't in any CBSA
         if cbsa == "99999":
             continue
 
-
-        place_id = row["state"] + row["place"]
-        population = int(row["pop20"])
-        cbsa = row["cbsa20"].strip()
 
         # finding the best match
         # if a place has been placed, check to make sure its really the best match
@@ -86,6 +81,12 @@ with transaction.atomic():
 
     for place in City.objects.filter(place_ID__isnull=False):
 
+        population = place_population.get(place.place_ID)
+
+        if population is not None:
+            place.population = population
+            place.population_year = 2020
+
         # if the place_ID is in a metro area
         cbsa = place_to_cbsa.get(place.place_ID)
         metro = cbsa_lookup.get(cbsa) if cbsa else None
@@ -98,12 +99,6 @@ with transaction.atomic():
             place.metro_area = None
             if cbsa:
                 missing_codes[cbsa] = missing_codes.get(cbsa, 0) + 1
-
-        place.save()
-        population = place_population.get(place.place_ID)
-        if population is not None:
-            place.population = population
-            place.population_year = 2020
 
         place.save() # saves changes to db
 
