@@ -8,7 +8,7 @@ from rest_framework.authtoken.models import Token
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
-from .models import UserProfile, FavoriteCity
+from .models import UserProfile, FavoriteCity, SavedBudget
 from rest_framework.authentication import TokenAuthentication
 from locations.models import City
 
@@ -272,3 +272,58 @@ def favorite_city(request, place_id):
         return Response({"place_ID": city.place_ID, "name": city.name, "state": city.state})
     FavoriteCity.objects.filter(user=request.user, city=city).delete()
     return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+@api_view(["GET", "POST"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def save_budget(request):
+    if request.method == "GET":
+        budgets = SavedBudget.objects.filter(user=request.user)
+        return Response([
+            {
+                "id": saved.id,
+                "name": saved.name,
+                "budget": saved.budget,
+                "created_at": saved.created_at,
+            }
+            for saved in budgets
+        ])
+
+    
+    name = request.data.get("name", "")
+    budget = request.data.get("budget")
+
+    if not isinstance(name, str) or not name.strip():
+        return Response(
+            {"error": "Enter a name for this budget."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if len(name.strip()) > 100:
+        return Response(
+            {"error": "Budget names must be 100 characters or fewer."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if not isinstance(budget, dict):
+        return Response(
+            {"error": "Budget data is required."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    saved = SavedBudget.objects.create(
+        user=request.user,
+        name=name.strip(),
+        budget=budget,
+    )
+
+    return Response(
+        {
+            "id": saved.id,
+            "name": saved.name,
+            "budget": saved.budget,
+            "created_at": saved.created_at.isoformat(),
+        },
+        status=status.HTTP_201_CREATED,
+    )

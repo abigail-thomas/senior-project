@@ -49,3 +49,36 @@ export async function getProfile() {
     if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load your profile.");
     return data;
 }
+
+export async function getSavedBudgets(token) {
+    const res = await fetch(`${BASE_URL}/api/accounts/budgets/`, {
+        headers: { Authorization: `Token ${token}` },
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || "Couldn't load saved budgets.");
+    }
+
+    return data;
+}
+
+export async function saveBudget(name, budget, token) {
+    const res = await fetch(`${BASE_URL}/api/accounts/budgets/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Token ${token}`,
+        },
+        body: JSON.stringify({ name, budget }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || "Couldn't save this budget.");
+    }
+
+    return data;
+}
