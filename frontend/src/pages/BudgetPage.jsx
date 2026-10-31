@@ -53,6 +53,7 @@ function BudgetPage() {
 	const [savingBudget, setSavingBudget] = useState(false);
 	const [saveBudgetError, setSaveBudgetError] = useState("");
 	const [saveBudgetSuccess, setSaveBudgetSuccess] = useState("");
+	const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
 
 	useEffect(() => {
 		localStorage.setItem(storageKey, JSON.stringify(budget));
@@ -155,27 +156,17 @@ function BudgetPage() {
 				<h2 id="custom-budget-heading" className="mb-0 lg:col-span-2">Custom Budget</h2>
 
 				<form className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
-					<div className="grid gap-3 sm:col-span-2 sm:grid-cols-[1fr_auto]">
-						<label className="grid gap-2 text-sm font-medium text-text-primary">
-							Budget name
-							<input
-								type="text"
-								value={budgetName}
-								onChange={(event) => setBudgetName(event.target.value)}
-								maxLength={100}
-								placeholder="e.g. Monthly plan"
-								className="w-full border border-secondary/40 p-3 text-base shadow-sm"
-							/>
-						</label>
-
+					<div className="grid gap-3 sm:col-span-2">
 						<button
 							type="button"
-							onClick={handleSaveBudget}
-							disabled={savingBudget}
-							className="inline-flex items-center justify-center gap-2 self-end rounded-xl border border-secondary/40 px-4 py-3 text-text-primary hover:border-secondary disabled:opacity-50"
+							onClick={() => {
+								setSaveBudgetError("");
+								setSaveBudgetSuccess("");
+								setIsSaveDialogOpen(true);
+							}}
+							className="inline-flex items-center justify-center gap-2 justify-self-end rounded-xl border border-secondary/40 px-3 py-2 text-sm text-text-primary hover:border-secondary disabled:opacity-50"
 						>
-							<Star size={20} aria-hidden="true" />
-							{savingBudget ? "Saving..." : "Save budget"}
+							Save Budget
 						</button>
 
 						{saveBudgetError && (
@@ -285,9 +276,77 @@ function BudgetPage() {
 						</span>
 						<input type="number" name="otherExpenses" value={budget.otherExpenses} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[7].color }} />
 					</label>
+
+					{isSaveDialogOpen && (
+						<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"> 
+							<div 
+								role="dialog"
+								aria-model="true"
+								aria-labelledby="save-budget-heading"
+								className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg"
+							>
+								<h3 id="save-budget-heading" className="mb-4 text-lg font-semibold text-text-primary">
+									Save Budget
+								</h3>
+
+								{ <form 
+									onSubmit={(event) => {
+										event.preventDefeault();
+										handleSaveBudget();
+									}}
+									className="grid gap-4"
+								>
+									<label className="grid gap-2 text-sm font-medium text-text-primary">
+										Budget name
+										<input	
+											type="text"
+											value={budgetName}
+											onChange={(event) => setBudgetName(event.target.value)}
+											maxLength={100}
+											placeholder="e.g. Monthly plan"
+											autofocus
+											className="w-full border border-secondary/40 p-3 text-base shadow-sm"
+										/>
+									</label>
+
+									{saveBudgetError && (
+										<p role="alert" className="text-sm text-danger">
+											{saveBudgetError}
+										</p>
+									)}
+
+									{saveBudgetSuccess && (
+										<p role="status" className="text-sm textsuccess">
+											{saveBudgetSuccess}
+										</p>
+									)}
+
+									<div className="flex justify-end gap-3">
+										<button
+											type="button"
+											onClick={() => setIsSaveDialogOpen(false)}
+											className="rounded-xl border border-secondary/40 px-4 py-2 text-text-primary hover:border-secondary"
+										>
+											Cancel
+										</button>
+
+										<button 
+											type="submit"
+											disabled={savingBudget}
+											className="rounded-xl border border-secondary/40 px-4 py-2 text-text-primary hover:border-secondary"
+										>
+											{savingBudget ? "Saving..." : "Save"}
+										</button>
+									</div>
+								</form>
+								}		
+
+							</div>
+						</div>
+					)}
 				</form>
-				<aside aria-label="Additional budget information" className="min-h-48 rounded-xl border border-secondary/40 bg-white shadow-sm" >
-					<h3 className="mb-4 text-lg font-semibold text-text-primary">
+				<aside aria-label="Additional budget information" className="min-h-48 rounded-xl border border-secondary/40 bg-white p-4 shadow-sm" >
+					<h3 className="mb-4 border-b border-secondary/40 pb-3 text-center text-lg font-semibold text-text-primary">
 						Saved budgets
 					</h3>
 					{savedBudgetsLoading && (
