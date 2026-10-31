@@ -37,7 +37,7 @@ function HometownScore( {results} ) {
         // this city is better than home
         if (here > home) {
             // home is better, but this city is comfortable anyway
-            if (here >= 76) {
+            if (here >= 70) {
                 return `
                     Your income goes further in ${cityName} than it does at home. 
                     However, ${cityName} is still a comfortable fit for your income.`;
@@ -47,7 +47,12 @@ function HometownScore( {results} ) {
             if (here >= 50) {
                 return `
                     Your income goes further in ${cityName} than it does at home.
-                     ${cityName} would still cover your basics, though your income goes further at home.`;
+                     ${cityName} would still cover your basics though.`;
+            }
+            else {
+                return `
+                    Your income goes further in ${cityName} than it does at home,
+                    but does not cover the basics. You may want to consider other options.`;
             }
         }
         if (home > here) {

@@ -92,10 +92,10 @@ function CityLookup() {
 
     return (
 
-        <div className={`bg-bg transition-all duration-300 my-auto ${results || loading ? "py-8" : "py-20"}`}>
+        <div className={`bg-bg transition-all duration-300 my-auto ${results || loading ? "py-8" : "py-12"}`}>
 
             {/* form for cities */}
-                <form className="flex xl:max-w-4xl max-w-xl mb-2 px-6 py-4 bg-white mx-auto items-center gap-4 rounded-xl border"
+                <form className="flex xl:max-w-4xl max-w-xl mb-2 p-14 bg-white mx-auto items-center gap-4 rounded-xl border"
                       onSubmit={handleSubmit} action="">
 
                     <div className="relative flex-1">
@@ -144,7 +144,7 @@ function CityLookup() {
                     >Analyze Costs
                     </button>
                 </form>
-                <p className="text-center p-4">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
+                <p className="text-center p-4 mb-16">Data from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
 
             {(favoritesError || mutationError) && <p role="alert" className="text-center text-danger">{favoritesError || mutationError}</p>}
             {results && !token && <p className="text-center text-sm">Sign in to save favorite cities.</p>}

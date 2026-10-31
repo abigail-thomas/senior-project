@@ -2,11 +2,13 @@ import { BarChart3, Banknote, Building2 } from "lucide-react";
 
 function Features() {
     return (
-        <div id="features" className="mx-auto max-w-6xl px-6 py-20">
-            <h2 className="">Features</h2>
-            <p className="mt-2">
-                Everything you need to compare the cost of living, in one place.
-            </p>
+        <div id="features" className=" mx-auto max-w-6xl py-20">
+
+                <h2 className="">Features</h2>
+                <p className="mt-2">
+                    Everything you need to compare the cost of living, in one place.
+                </p>
+
 
             <div className="mt-8 grid gap-6 md:grid-cols-3">
                 <div className="card scale border p-6 cursor-default">

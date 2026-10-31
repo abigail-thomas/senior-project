@@ -274,6 +274,60 @@ def favorite_city(request, place_id):
     return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@api_view(["POST"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def change_password(request):
+    current_password = request.data.get("current_password")
+    new_password = request.data.get("new_password")
+    confirm_password = request.data.get("confirm_password")
+
+    if not all(
+        isinstance(value, str) and value
+        for value in (current_password, new_password, confirm_password)
+    ):
+        return Response(
+            {"error": "Please complete all password fields."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if not request.user.check_password(current_password):
+        return Response(
+            {"error": "Your current password is incorrect."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if new_password != confirm_password:
+        return Response(
+            {"error": "Your new passwords do not match."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if current_password == new_password:
+        return Response(
+            {"error": "Choose a different password from your current one."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    try:
+        validate_password(new_password, user=request.user)
+    except ValidationError as error:
+        return Response(
+            {
+                "error": "Password does not meet the requirements.",
+                "details": error.messages,
+            },
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    request.user.set_password(new_password)
+    request.user.save(update_fields=["password"])
+
+    return Response(
+        {"message": "Password changed successfully."},
+        status=status.HTTP_200_OK,
+    )
+
 @api_view(["GET", "POST"])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])

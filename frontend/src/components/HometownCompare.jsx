@@ -49,29 +49,34 @@ function HometownCompare({ results }) {
     const hereTotal = monthly(here.adjusted_total);
     const homeTotal = monthly(home.adjusted_total);
     const totalDifference = hereTotal - homeTotal;
-    const cols = hasSpending ? "grid-cols-5" : "grid-cols-4";
+    //const cols = hasSpending ? "grid-cols-5" : "grid-cols-4";
 
         return(
 
         <div className="">
 
-            <span className="flex items-baseline gap-2">
-                <ArrowLeftRight className="translate-y-1 text-text-primary"/>
-                <h3>{results.location.city} vs {hometown.name}</h3>
-            </span>
-            <p className=" text-xs text-text-secondary">
-                Monthly costs comparison for same household size
-            </p>
+            <div className="lg:flex justify-between pb-4 ">
+                <div>
+                    <span className="flex items-baseline gap-2">
+                        <ArrowLeftRight className="translate-y-1 text-text-primary"/>
+                        <h3>{results.location.city} vs {hometown.name}</h3>
+                    </span>
+                    <p className=" text-xs text-text-secondary">
+                        Monthly costs comparison for same household size
+                    </p>
+                </div>
 
-            {hometown.name}
+
+            </div>
+
+
 
 
             {/* breakdown */}
-            <div className={`grid ${cols} gap-4 pt-4 pb-2 text-xs text-text-secondary`}>
+            <div className={`grid grid-cols-4 gap-4 pt-4 pb-2 text-xs text-text-secondary`}>
                 <span></span>
                 <span className="text-right">{results.location.city}</span>
                 <span className="text-right">{hometown.name}</span>
-                {hasSpending && <span className="text-right">Current Spending</span>}
                 <span className="text-right">Difference</span>
             </div>
 
@@ -79,7 +84,7 @@ function HometownCompare({ results }) {
                 {rows.map((row) => (
                     <div
                         key={row.label}
-                        className={`grid ${cols} gap-4 border-b border-border pb-2 text-sm`}
+                        className={`grid grid-cols-4  gap-4 border-b border-border pb-2 text-sm`}
                     >
                         <span className="flex items-center gap-2 text-text-secondary">
                             <span className={`inline-block h-2 w-2 rounded-xl ${row.color}`}/>
@@ -89,11 +94,11 @@ function HometownCompare({ results }) {
                         <span className="text-right">{formatDollar(row.here)}</span>
                         <span className="text-right">{formatDollar(row.home)}</span>
 
-                        {hasSpending && (
+                        {/*{hasSpending && (
                             <span className="text-right text-text-secondary">
                                 {row.spend != null ? formatDollar(row.spend) : "—"}
                             </span>
-                        )}
+                        )}*/}
 
                         <span className={`text-right ${costColor(row.difference)}`}>
                             {formatDifference(row.difference)}
@@ -101,6 +106,14 @@ function HometownCompare({ results }) {
                     </div>
                 ))}
             </div>
+
+
+
+            <button className="btn mt-8 ">
+                <a href="/budget">Begin Budgeting</a>
+            </button>
+
+
 
         </div>
 );
