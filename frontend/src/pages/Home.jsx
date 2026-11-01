@@ -1,5 +1,6 @@
 import CityLookup from '../components/CityLookup.jsx';
 import Features from '../components/Features.jsx';
+import Stats from '../components/Stats.jsx';
 
 function Home() {
     return (
@@ -13,6 +14,7 @@ function Home() {
 
             <CityLookup/>
             <Features />
+            <Stats />
         </div>
     )
 

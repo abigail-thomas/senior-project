@@ -2,13 +2,13 @@ import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import City, CensusCost, MetroCost, CountyCost
+from .models import City, CensusCost, MetroCost, CountyCost, PlaceHeatMaps
 # Create your views here.
 from dotenv import load_dotenv
 
 # use this so it can register when someone is signed-in
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
-from rest_framework.permissions import AllowAny
+from rest_framework.permissions import AllowAny,IsAuthenticated
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.response import Response
 
@@ -19,7 +19,6 @@ from accounts.models import UserProfile
 from locations import affordability_score as scoring
 
 # use this so it can register when someone is signed-in
-
 @api_view(["GET"])
 @authentication_classes([TokenAuthentication])
 @permission_classes([AllowAny])
@@ -190,3 +189,123 @@ def cities(request):
     )
     return JsonResponse(list(queries), safe=False)
 
+'''
+map the cities to metros for the drawing the heat maps
+'''
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def city_metro_map(request):
+    # the city to look up comes from the end of the URL: /api/map/city/?place_id=1278300
+    place_id = request.GET.get("place_id")
+
+    # get the user's personal info
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    if user_profile is None:
+        return Response({"error":"No account found."}, status=400) # bad request
+
+    # get household size
+    household = scoring.household_code(user_profile.adults, user_profile.children)
+    # get salary
+    salary = float(user_profile.salary)
+
+    # get the city the user searched
+    city = City.objects.filter(place_ID=place_id).first()
+
+    if city is None:
+        return Response({"error": "City not found"}, status=404)
+
+    # get the metro the city is in
+    metro = city.metro_area
+
+    if metro:
+        # place_ID__isnull=False makes sure we only get real cities, not metro rows
+        places = City.objects.filter(metro_area=metro, place_ID__isnull=False)
+    else:
+        places = City.objects.filter(id=city.id)
+
+    # get this user's household budget for every city in the metro
+    budget_rows = PlaceHeatMaps.objects.filter(
+        place__in=places,
+        household=household,
+        census_year=scoring.CENSUS_YEAR,
+        epi_year=scoring.EPI_YEAR,
+    )
+
+    # dictionary to store key value pairs -> city id and budget per city
+    budgets = {}
+    for budget_row in budget_rows:
+        city_id = budget_row.place_id
+        budget_amount = budget_row.adjusted_budget
+        budgets[city_id] = budget_amount
+
+    # calculate and store the user's score for each city
+    # so i shoulda named this scored_cities but oh well
+    cities_score = []
+    city_score = None # for ranking later
+    for place in places.values("id", "place_ID", "name", "state"):
+        budget = budgets.get(place["id"])
+        if not budget:
+            continue # leave out places w no epi data
+
+        score = min(round(salary / budget * 50), 100) if budget else None
+
+        cities_score.append({
+            "place_ID": place["place_ID"],
+            "name": place["name"],
+            "state": place["state"],
+            "score": score,
+        })
+
+        if place["place_ID"] == city.place_ID:
+            city_score = score
+
+    # ranking for a top cities in metro component
+    rank = None
+    if city_score is not None:
+        higher = 0
+        for c in cities_score:
+            if c["score"] > city_score:
+                higher += 1
+        rank = higher + 1
+
+    sorted_cities = []
+    remaining = list(cities_score)
+
+    # loop until remaining is empty
+    while remaining:
+        best = remaining[0]
+        for c in remaining:
+            if c["score"] > best["score"]:
+                best = c
+
+        sorted_cities.append(best)
+        remaining.remove(best)
+
+    top_cities = sorted_cities[:5] # just top 3 -> maybe change to top 5 or 10 idk
+
+    state_codes = []
+    for c in cities_score:
+        state_code = c["place_ID"][:2] # just the first two chars which are the state code
+        if state_code not in state_codes:
+            # add code if it isnt alr in list
+            state_codes.append(state_code)
+
+    return Response({
+        "city": {
+            "place_ID": city.place_ID,
+            "name": city.name,
+            "state": city.state,
+        },
+        "metro": {
+            "geoid": metro.metro_ID,
+            "name": metro.name,
+            "is_metro": metro.is_metro,
+        } if metro else None,
+        "household": household,
+        "state_codes": state_codes,
+        "cities_score": sorted_cities,
+        "rank": rank,
+        "ranked_total": len(cities_score),
+        "top_cities": top_cities,
+    })

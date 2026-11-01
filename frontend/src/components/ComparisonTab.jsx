@@ -8,12 +8,16 @@ import BarChart from "./BarChart.jsx";
 import HometownCompare from "../components/HometownCompare.jsx";
 import HometownScore from "./HometownScore.jsx";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
+import HeatMap from "./Heatmap.jsx";
+
+import TopCities from "./TopCities.jsx";
 
 import {
     TrendingUp,
     TrendingUpDown,
     TrendingDown, BuildingComplex,
     Scale,
+    MapPlus, ArrowLeftRight,
 
 } from "lucide-react";
 
@@ -90,7 +94,7 @@ function ComparisonTab() {
         <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 ">
 
             {/* left side */}
-            <div className="grid col-span-1 content-start gap-4 ">
+            <div className="flex flex-col col-span-1  gap-4 ">
                 <div className="bg-white rounded-xl border-border border p-6">
                 <span className="flex items-baseline gap-2">
                     <Scale className="translate-y-1 text-text-primary" />
@@ -99,19 +103,33 @@ function ComparisonTab() {
                     <HometownScore results={results}/>
 
                 </div>
-                <div className="">
                     <BarChart results={results} />
-                </div>
+
+                    <TopCities placeId={placeId} />
             </div>
 
-            {/* right side */}
-            <div className="col-span-2 rounded-xl border border-border bg-white p-6">
-                {results.location.placeId === results.hometown.place_ID ? (
-                    <h3>This is your hometown.</h3>
-                ) : (
-                    <HometownCompare results={results} />
 
-                )}
+            {/* right side */}
+            <div className="grid col-span-2  gap-4 ">
+                <div className=" rounded-xl border border-border bg-white p-6">
+                    {results.location.placeId === results.hometown.place_ID ? (
+                        <h3>This is your hometown.</h3>
+                    ) : (
+                        <HometownCompare results={results} />
+
+                    )}
+                </div>
+                <div className=" rounded-xl border border-border bg-white p-6">
+                    <span className="flex items-baseline gap-2">
+                        <MapPlus className="translate-y-1 text-text-primary"/>
+                        <h3 className="mb-1">Compare to nearby cities</h3>
+                    </span>
+                    <HeatMap placeId={placeId} className=""/>
+
+                </div>
+
+
+
             </div>
         </div>
     );

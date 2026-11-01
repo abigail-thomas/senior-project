@@ -72,7 +72,7 @@ export default function FavoriteCities() {
     if (loading) return <p role="status">Loading favorite cities...</p>;
     if (error) return <p role="alert" className="text-danger">{error}</p>;
     if (!favorites.length) return (
-        <div className="rounded-2xl border border-dashed bg-white px-6 py-12 text-center sm:py-16">
+        <div className="rounded-xl border border-dashed bg-white px-6 py-12 text-center sm:py-16">
             <Star className="mx-auto mb-4 text-primary" size={32} aria-hidden="true" />
             <h3 className="text-xl">No favorite cities yet</h3>
             <p className="mx-auto mt-2 max-w-md text-sm">Click the star on a city card to save it here.</p>
@@ -109,7 +109,7 @@ export default function FavoriteCities() {
                                 jumpToCity(filteredCities[0]);
                             }
                         }}
-                        className="w-full rounded-xl border bg-white py-3 pl-11! pr-4 text-text-primary focus:outline-none focus:ring-2 focus:ring-secondary/30" />
+                        className="w-full rounded-xl border bg-white py-3 pl-11! pr-4 text-text-primary" />
                 </div>
                 {showResults && (
                     <div id="favorite-city-results" className="absolute top-full z-20 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border bg-white shadow-lg">
@@ -118,7 +118,7 @@ export default function FavoriteCities() {
                                 {filteredCities.map(savedCity => (
                                     <li key={savedCity.place_ID}>
                                         <button type="button" onClick={() => jumpToCity(savedCity)}
-                                            className="block w-full cursor-pointer px-4 py-3 text-left text-text-primary hover:bg-bg focus:bg-bg focus:outline-none">
+                                            className="block w-full cursor-pointer px-4 py-3 text-left text-text-primary hover:bg-bg ">
                                             {savedCity.name}, {savedCity.state}
                                         </button>
                                     </li>
@@ -133,22 +133,23 @@ export default function FavoriteCities() {
                 <div className="flex gap-2">
                     <button type="button" aria-label="Previous favorite city" disabled={currentIndex === 0}
                         onClick={() => setIndex(currentIndex - 1)}
-                        className="rounded-xl border bg-white p-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                        <ChevronLeft aria-hidden="true" />
+                        className="rounded-xl border bg-white p-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-text-secondary ">
+                        <ChevronLeft aria-hidden="true " className="text-text-primary" />
                     </button>
                     <button type="button" aria-label="Next favorite city" disabled={currentIndex === favorites.length - 1}
                         onClick={() => setIndex(currentIndex + 1)}
-                        className="rounded-xl border bg-white p-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-                        <ChevronRight aria-hidden="true" />
+                        className="rounded-xl border bg-white p-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-text-secondary ">
+                        <ChevronRight aria-hidden="true" className="text-text-primary" />
                     </button>
                 </div>
             </div>
             </div>
-            <div className="grid rounded-2xl border bg-white overflow-hidden">
+            <div className="grid rounded-xl border bg-white overflow-hidden">
                 {favorites.map((savedCity, position) => (
                     <FavoriteCitySlide key={savedCity.place_ID} city={savedCity}
                         selected={position === currentIndex} pending={pending}
-                        onRemove={() => toggleFavorite(savedCity)} />
+                        onRemove={() => toggleFavorite(savedCity)}
+                    />
                 ))}
             </div>
         </div>
