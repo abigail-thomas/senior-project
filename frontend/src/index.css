@@ -114,5 +114,8 @@ input:focus, select:focus{
     @apply transform ease-in-out hover:scale-102 duration-300;
 }
 
-
+/* tint the background map tan/gray so the city colors stand out */
+.leaflet-tile-pane {
+    filter: grayscale(50%) sepia(20%) brightness(1.05) contrast(0.9);
+}
 

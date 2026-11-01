@@ -9,6 +9,9 @@ import HometownCompare from "../components/HometownCompare.jsx";
 import HometownScore from "./HometownScore.jsx";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
 
+
+import HeatMap from "../components/HeatMap";
+
 import {
     TrendingUp,
     TrendingUpDown,
@@ -112,6 +115,8 @@ function ComparisonTab() {
                     <HometownCompare results={results} />
 
                 )}
+                <HeatMap placeId={placeId} />
+
             </div>
         </div>
     );
