@@ -72,7 +72,7 @@ function LockToMetro({ bounds }) {
     return null; // it doesn't draw anything, it just controls the map
 }
 
-function HeatMap( {placeId}) {
+function HeatMap( {placeId }) {
 
     const [mapData, setMapData] = useState(null);
     const [shapes, setShapes] = useState(null);
@@ -263,9 +263,9 @@ function HeatMap( {placeId}) {
         <div>
             {/* title, ex: "Orlando-Kissimmee-Sanford Metro Area" */}
             {mapData.metro && (
-                <h3 className="text-lg font-semibold mb-2">
+                <p className="mt-1 text-xs text-text-secondary mb-5">
                     {mapData.metro.name} {mapData.metro.is_metro ? "Metro Area" : "Micro Area"}
-                </h3>
+                </p>
             )}
 
             {/* relative so the legend can sit in the map's corner */}
@@ -275,7 +275,7 @@ function HeatMap( {placeId}) {
                     bounds={bounds}                   // starting view
                     zoomSnap={0.25}                   // allows in-between zoom levels for a tighter fit
                     maxBoundsViscosity={1.0}          // makes the drag limit solid instead of springy
-                    style={{ height: "500px", width: "100%" }} // Leaflet needs a real height
+                    style={{ height: "450px", width: "100%" }} // Leaflet needs a real height
                 >
                     <TileLayer
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

@@ -240,9 +240,13 @@ def city_metro_map(request):
         budgets[city_id] = budget_amount
 
     # calculate and store the user's score for each city
+    # so i shoulda named this scored_cities but oh well
     cities_score = []
+    city_score = None # for ranking later
     for place in places.values("id", "place_ID", "name", "state"):
         budget = budgets.get(place["id"])
+        if not budget:
+            continue # leave out places w no epi data
 
         score = min(round(salary / budget * 50), 100) if budget else None
 
@@ -252,6 +256,33 @@ def city_metro_map(request):
             "state": place["state"],
             "score": score,
         })
+
+        if place["place_ID"] == city.place_ID:
+            city_score = score
+
+    # ranking for a top cities in metro component
+    rank = None
+    if city_score is not None:
+        higher = 0
+        for c in cities_score:
+            if c["score"] > city_score:
+                higher += 1
+        rank = higher + 1
+
+    sorted_cities = []
+    remaining = list(cities_score)
+
+    # loop until remaining is empty
+    while remaining:
+        best = remaining[0]
+        for c in remaining:
+            if c["score"] > best["score"]:
+                best = c
+
+        sorted_cities.append(best)
+        remaining.remove(best)
+
+    top_cities = sorted_cities[:5] # just top 3 -> maybe change to top 5 or 10 idk
 
     state_codes = []
     for c in cities_score:
@@ -273,5 +304,8 @@ def city_metro_map(request):
         } if metro else None,
         "household": household,
         "state_codes": state_codes,
-        "cities_score": cities_score,
+        "cities_score": sorted_cities,
+        "rank": rank,
+        "ranked_total": len(cities_score),
+        "top_cities": top_cities,
     })

@@ -41,16 +41,21 @@ function HometownCompare({ results }) {
 
         <div className="">
 
-            <div className="lg:flex justify-between pb-4 ">
+            <div className="lg:flex justify-between items-start pb-4 ">
                 <div>
                     <span className="flex items-baseline gap-2">
                         <ArrowLeftRight className="translate-y-1 text-text-primary"/>
-                        <h3>{results.location.city} vs {hometown.name}</h3>
+                        <h3 className="mb-1">{results.location.city} vs {hometown.name}</h3>
                     </span>
                     <p className=" text-xs text-text-secondary">
                         Monthly costs comparison for same household size
                     </p>
                 </div>
+                <button className="btn mt-2 inline-block">
+                    <a href="/budget">Begin Budgeting</a>
+                </button>
+
+
 
 
             </div>
@@ -94,10 +99,6 @@ function HometownCompare({ results }) {
             </div>
 
 
-
-            <button className="btn mt-8 ">
-                <a href="/budget">Begin Budgeting</a>
-            </button>
 
 
 
