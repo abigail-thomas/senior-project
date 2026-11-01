@@ -107,6 +107,8 @@ function ViewDetails() {
                         </p>
                     </div>
 
+                    <div className="flex justify-center items-center gap-2">
+                    <p className="text-xs ">Add to Favorites?</p>
                     <button
                         type="button"
                         onClick={handleFavorite}
@@ -132,6 +134,7 @@ function ViewDetails() {
                             aria-hidden="true"
                         />
                     </button>
+                    </div>
                 </div>
 
                 {results.personalScore && (
