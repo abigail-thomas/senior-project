@@ -2,7 +2,7 @@ import { BarChart3, BanknoteArrowUp, Building2, MapPinCheck, UserStar } from "lu
 
 function Features() {
     return (
-        <div className="bg-white border-t border-border py-10">
+        <div className="bg-bg border-t border-border py-10">
             <div id="features" className=" mx-auto max-w-6xl py-20">
 
                 <h2 className="">Features</h2>
@@ -12,7 +12,7 @@ function Features() {
 
 
                 <div className="mt-8 grid gap-6 md:grid-cols-3">
-                    <div className="card scale border p-6 cursor-defaul">
+                    <div className="card scale border p-6 cursor-default">
                         <MapPinCheck className="h-6 w-6 icon " />
                         <h3 className="mt-4">Complete U.S. Coverage</h3>
                         <p className="mt-2 text-sm">Over 32,000 places, including the small towns and unincorporated communities most tools leave out.</p>
