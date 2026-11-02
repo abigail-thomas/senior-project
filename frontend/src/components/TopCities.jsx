@@ -5,6 +5,12 @@ import {Trophy} from "lucide-react";
 
 const MAP_URL = "http://localhost:8000/api/map/city/";
 
+
+const green = "#22C55E";
+const amber = "#F59E0B";
+const red = "#EF4444";
+
+
 function TopCities( {placeId} ) {
     const [data, setData] = useState(null);
 
@@ -67,35 +73,56 @@ function TopCities( {placeId} ) {
 
             <div className="flex justify-between text-medium! py-1 border-b border-border mt-4 text-text-primary!">
                 <span>1. {data.top_cities[0].name}</span>
-                <span className="">{data.top_cities[0].score}</span>
+                <span className={`font-medium 
+                ${
+                    data.top_cities[0].score < 50 ? `text-danger` : 
+                    data.top_cities[0].score > 69 ? `text-success` :
+                    `text-amber`
+                }`}>{data.top_cities[0].score}</span>
             </div>
 
             {data.top_cities[1] && (
             <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
                 <span>2. {data.top_cities[1].name}</span>
-                <span className="font-medium">{data.top_cities[1].score}</span>
-            </div>
+                <span className={`font-medium 
+                ${
+                    data.top_cities[1].score < 50 ? `text-danger` :
+                        data.top_cities[1].score > 69 ? `text-success` :
+                            `text-amber`
+                }`}>{data.top_cities[1].score}</span>            </div>
             )}
 
             {data.top_cities[2] && (
                 <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
                     <span>3. {data.top_cities[2].name}</span>
-                    <span className="font-medium">{data.top_cities[2].score}</span>
-                </div>
+                    <span className={`font-medium 
+                ${
+                        data.top_cities[2].score < 50 ? `text-danger` :
+                            data.top_cities[2].score > 69 ? `text-success` :
+                                `text-amber`
+                    }`}>{data.top_cities[2].score}</span>                </div>
             )}
 
             {data.top_cities[3] && (
                 <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
                     <span>4. {data.top_cities[3].name}</span>
-                    <span className="font-medium">{data.top_cities[3].score}</span>
-                </div>
+                    <span className={`font-medium 
+                ${
+                        data.top_cities[3].score < 50 ? `text-danger` :
+                            data.top_cities[3].score > 69 ? `text-success` :
+                                `text-amber`
+                    }`}>{data.top_cities[3].score}</span>                </div>
             )}
 
             {data.top_cities[4] && (
                 <div className="flex justify-between text-medium! py-1 mt-1 text-text-primary!">
                     <span>5. {data.top_cities[4].name}</span>
-                    <span className="font-medium">{data.top_cities[4].score}</span>
-                </div>
+                    <span className={`font-medium 
+                ${
+                        data.top_cities[4].score < 50 ? `text-danger` :
+                            data.top_cities[4].score > 69 ? `text-success` :
+                                `text-amber`
+                    }`}>{data.top_cities[4].score}</span>                </div>
             )}
 
 
