@@ -36,17 +36,17 @@ function HometownScore( {results} ) {
     function scoreMessage(here, home, cityName, hometown) {
         // this city is better than home
         if (here > home) {
-            // home is better, but this city is comfortable anyway
+            // city you searched is good for you
             if (here >= 70) {
                 return `
-                    Your income goes further in ${cityName} than it does at home. 
-                    However, ${cityName} is still a comfortable fit for your income.`;
+                    Your income goes further in ${cityName} than it does at home.`;
             }
 
-            // home is better, and this city covers the basics with some room
+            // this city is okay for you, but search for other options too
             if (here >= 50) {
                 return `
-                    Your income goes further in ${cityName} than it does at home.
+                    Your income goes further in ${cityName} than it does at home, 
+                    but does not leave you much extra spending room. 
                      ${cityName} would still cover your basics though.`;
             }
             else {
@@ -55,6 +55,7 @@ function HometownScore( {results} ) {
                     but does not cover the basics. You may want to consider other options.`;
             }
         }
+        // home is more affordable
         if (home > here) {
             return `Your income goes further at ${hometown.name} than it does at ${cityName}. Consider other cities that better fit your current income.`;
         }
@@ -68,7 +69,7 @@ function HometownScore( {results} ) {
 
 
         <div className="pt-4 ">
-            <div className="flex justify-between border-b border-border pb-2 mb-4 mx-4">
+            <div className="flex justify-between border-b border-border pb-2 mb-4 mx-4 text-center">
 
 
             <div>

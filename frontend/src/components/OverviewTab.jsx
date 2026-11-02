@@ -126,7 +126,7 @@ function OverviewTab() {
                                 </span>
                             </div>
 
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                            <div className="flex items-baseline justify-between  pb-2">
                                 <span className="text-sm text-text-secondary">
                                     Median home value
                                 </span>
@@ -137,7 +137,7 @@ function OverviewTab() {
                                 </span>
                             </div>
 
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                            <div className="flex items-baseline justify-between pb-2">
                                 <span className="text-sm text-text-secondary">
                                     Rent as % of income
                                 </span>

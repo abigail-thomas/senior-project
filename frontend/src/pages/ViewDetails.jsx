@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { getCityCosts } from "../utils/api";
+import useFavorites from "../hooks/useFavorites";
 
 import Loader from "../components/Loader.jsx";
-import { MapPin } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 
 import OverviewTab from "../components/OverviewTab.jsx";
 import ComparisonTab from "../components/ComparisonTab.jsx"
@@ -20,6 +21,27 @@ function ViewDetails() {
     // and wants to compare, they'd want to be directed right to compare tab maybe
     const [activeTab, setActiveTab] = useState("overview");
 
+    const {
+        favorites,
+        loading: favoritesLoading,
+        pending,
+        error: favoritesError,
+        mutationError,
+        toggleFavorite,
+        token,
+    } = useFavorites();
+
+    const isFavorite = favorites.some(
+        city => city.place_ID === results?.location.placeId
+    );
+
+    function handleFavorite() {
+        toggleFavorite({
+            place_ID: results.location.placeId,
+            name: results.location.city,
+            state: results.location.state,
+        });
+    }
 
     const hometown = results?.hometown ?? null;
 
@@ -71,21 +93,57 @@ function ViewDetails() {
     }
 
     return (
-        <div className="bg-bg px-6 py-12 ">
+        <div className="bg-bg px-6 py-12">
 
             {/* header */}
             <div className="mx-auto max-w-7xl pb-10">
-                <div className="flex flex-wrap items-baseline gap-2">
-                    <h1 className="flex flex-wrap items-baseline gap-2">
-                        <MapPin />
-                        {results.location.city}, {results.location.state}
-                    </h1>
+                <div className="flex items-start justify-between gap-3 sm:gap-6">
+                    <div className="min-w-0 flex-1">
+                        <div className="flex items-start gap-2">
+                            <MapPin
+                                className="mt-1.5 h-6 w-6 shrink-0"
+                                aria-hidden="true"
+                            />
+                            <h1 className="min-w-0 break-words text-3xl! sm:text-4xl!">
+                                {results.location.city}, {results.location.state}
+                            </h1>
+                        </div>
 
-                    <p className="pl-8 text-sm text-text-secondary lg:pl-4">
-                        {results.breakdown?.county.name}
-                        {results.location.metro &&
-                            ` - ${results.location.metro} metro`}
-                    </p>
+                        <p className="mt-2 pl-8 text-sm text-text-secondary">
+                            {results.breakdown?.county?.name}
+                            {results.location.metro &&
+                                ` - ${results.location.metro} metro`}
+                        </p>
+                    </div>
+
+                    <div className="flex justify-center items-center gap-2">
+                    <p className="text-xs ">Add to Favorites?</p>
+                    <button
+                        type="button"
+                        onClick={handleFavorite}
+                        disabled={
+                            !token ||
+                            favoritesLoading ||
+                            pending ||
+                            Boolean(favoritesError)
+                        }
+                        aria-pressed={isFavorite}
+                        aria-busy={favoritesLoading || pending}
+                        aria-label={`${isFavorite ? "Remove" : "Add"} ${results.location.city} ${isFavorite ? "from" : "to"} favorites`}
+                        title={
+                            token
+                                ? "Toggle favorite city"
+                                : "Sign in to save favorite cities"
+                        }
+                        className="shrink-0 rounded-full p-3 text-warning transition hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                    >
+                        <Star
+                            size={25}
+                            fill={isFavorite ? "currentColor" : "none"}
+                            aria-hidden="true"
+                        />
+                    </button>
+                    </div>
                 </div>
 
                 {results.personalScore && (
@@ -96,6 +154,11 @@ function ViewDetails() {
                     </p>
                 )}
 
+                {(favoritesError || mutationError) && (
+                    <p role="alert" className="mt-2 pl-8 text-sm text-danger!">
+                        {favoritesError || mutationError}
+                    </p>
+                )}
             </div>
 
             { /* tabs
