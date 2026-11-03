@@ -111,11 +111,19 @@ def adjusted_budget(place, household=default_household):
         year=CENSUS_YEAR
     ).first()
 
-    if census is None or census.median_rent is None:
+    if census is not None:
+        if census.median_rent is not None:
+            # epi figures are annual so change census data to annual
+            annual_rent = census.median_rent * 12
+        elif census.housing_costs is not None:
+            # if the place does not have enough rent info, fallback to housing costs
+            annual_rent = census.housing_costs * 12
+        else:
+            return None
+    else:
         return None
 
-    # epi figures are annual so change census data to annual
-    annual_rent = census.median_rent * 12
+
 
     return budget.total - budget.housing + annual_rent
 
@@ -171,7 +179,12 @@ def breakdown(place, household=default_household):
     if budget is None or census is None:
         return None
 
-    annual_rent = census.median_rent * 12 if census.median_rent else None
+    if census.median_rent is not None:
+        annual_rent = census.median_rent * 12
+    elif census.housing_costs is not None:
+        annual_rent = census.housing_costs * 12
+    else:
+        annual_rent = None
 
     return {
         "household": household,

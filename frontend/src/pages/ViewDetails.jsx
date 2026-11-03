@@ -112,9 +112,9 @@ function ViewDetails() {
                     </div>
 
                     <div className="flex justify-center items-center gap-2">
-                        <p className="text-xs hidden md:block">
+                        <span className="text-xs hidden md:block">
                             {isFavorite ? "Remove from Favorites?" : "Add to Favorites?"}
-                        </p>
+                        </span>
                         <button
                             type="button"
                             onClick={handleFavorite}
