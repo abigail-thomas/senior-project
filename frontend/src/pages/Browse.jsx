@@ -2,7 +2,6 @@
 function Browse() {
     return (
         <div>
-            HI
         </div>
     )
 
