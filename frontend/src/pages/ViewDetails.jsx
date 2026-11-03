@@ -6,6 +6,7 @@ import useFavorites from "../hooks/useFavorites";
 import Loader from "../components/Loader.jsx";
 import { MapPin, Star } from "lucide-react";
 
+import ReviewsTab from "../components/ReviewsTab.jsx";
 import OverviewTab from "../components/OverviewTab.jsx";
 import ComparisonTab from "../components/ComparisonTab.jsx"
 
@@ -170,9 +171,15 @@ function ViewDetails() {
                         }`}>
                     Comparison
                 </button>
+                <button type="button" onClick={() => setActiveTab("reviews")}
+                    aria-pressed={activeTab === "reviews"}
+                    className={`cursor-pointer px-1 pb-1 text-sm font-medium ${activeTab === "reviews" ? "border-b-2 !border-primary text-text-primary" : "text-text-secondary"}`}>
+                    Reviews
+                </button>
             </div>
 
             <div className="mx-auto max-w-7xl">
+                {activeTab === "reviews" && <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />}
                 {activeTab === "overview" && <OverviewTab results={results} />}
 
                 {activeTab === "comparison" && (

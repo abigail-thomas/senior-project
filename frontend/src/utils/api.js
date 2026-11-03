@@ -49,3 +49,21 @@ export async function getProfile() {
     if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load your profile.");
     return data;
 }
+
+
+export async function reviewRequest(placeId, { page = 1, method = "GET", body, reviewId, signal } = {}) {
+    const token = localStorage.getItem("authToken");
+    const suffix = reviewId == null ? `?page=${page}` : `${reviewId}/`;
+    const res = await fetch(`${BASE_URL}/api/cities/${encodeURIComponent(placeId)}/reviews/${suffix}`, {
+        method, signal,
+        headers: {
+            ...(token ? { Authorization: `Token ${token}` } : {}),
+            ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
+        },
+        ...(body !== undefined ? { body: JSON.stringify({ body }) } : {}),
+    });
+    if (res.status === 204) return;
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+    return data;
+}

@@ -8,7 +8,7 @@ import BarChart from "./BarChart.jsx";
 import HometownCompare from "../components/HometownCompare.jsx";
 import HometownScore from "./HometownScore.jsx";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
-import HeatMap from "./Heatmap.jsx";
+import HeatMap from "./HeatMap.jsx";
 
 import TopCities from "./TopCities.jsx";
 
