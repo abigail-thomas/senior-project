@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Component, User, Settings, LogOut, ChevronDown, Menu, X, House, LayoutDashboard } from "lucide-react";
+import { Component, User, Settings, LogOut, ChevronDown, Menu, X, House, LayoutDashboard , MapPinned} from "lucide-react";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
@@ -108,6 +108,14 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     >
                         Home
                     </a>
+                    {isAuthenticated && (
+                        <a
+                            className="link"
+                            href="/browse"
+                        >
+                            Browse
+                        </a>
+                    )}
 
                     
 
@@ -120,9 +128,14 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                         </a>
                     )}
 
-                    <Link className="link" to="/budget">
-                        Budget
-                    </Link>
+                    {isAuthenticated && (
+                        <a
+                            className="link"
+                            href="/budget"
+                        >
+                            Budget
+                        </a>
+                    )}
                 </div>
 
                 {/* Account area */}
@@ -199,6 +212,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
 
                         {isAuthenticated ? (
                             <>
+                                <Link to="/browse" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><MapPinned size={18} /> Browse</Link>
                                 <Link to="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><LayoutDashboard size={18} /> Dashboard</Link>
                                 <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><User size={18} /> Profile</Link>
                                 <Link to="/settings" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><Settings size={18} /> Settings</Link>
