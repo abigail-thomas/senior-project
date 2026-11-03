@@ -112,7 +112,7 @@ function OverviewTab() {
                                 <span className="text-sm text-text-secondary">
                                     Median rent
                                 </span>
-                                <span className="font-medium text-text-primary">
+                                <span className="font-medium text-text-primary!">
                                     {formatDollar(results.housing.medianRent)}
                                 </span>
                             </div>
@@ -121,7 +121,7 @@ function OverviewTab() {
                                 <span className="text-sm text-text-secondary">
                                     Median income
                                 </span>
-                                <span className="font-medium text-text-primary">
+                                <span className="font-medium !text-text-primary">
                                     {formatDollar(results.housing.medianIncome)}
                                 </span>
                             </div>
@@ -130,7 +130,7 @@ function OverviewTab() {
                                 <span className="text-sm text-text-secondary">
                                     Median home value
                                 </span>
-                                <span className="font-medium text-text-primary">
+                                <span className="font-medium !text-text-primary">
                                     {formatDollar(
                                         results.housing.medianHomeValue
                                     )}
@@ -142,7 +142,7 @@ function OverviewTab() {
                                     Rent as % of income
                                 </span>
                                 <span
-                                    className={`font-medium ${
+                                    className={`font-medium text-text-primary!${
                                         formatPercent(
                                             results.housing.rentPercentIncome
                                         ).color

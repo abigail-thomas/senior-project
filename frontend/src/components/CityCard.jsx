@@ -29,7 +29,13 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                     <div className="m-2 p-2 grid md:grid-cols-3 grid-cols-2 gap-6">
                         <div className="card border p-3">
                             <p className="text-sm! ">Median Rent</p>
-                            <h3>{formatDollar(results.housing.medianRent)}</h3>
+                            { results.housing.medianRent && (
+                                <h3>{formatDollar(results.housing.medianRent)}</h3>
+                            )}
+                            <p className="text-xs! ">Rent data not available for this location.</p>
+
+
+
                         </div>
                         <div className="card border p-3 ">
                             <p className="text-sm!">Median Household Income</p>
@@ -45,9 +51,14 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                         </div>
                         <div className="card border p-3 ">
                             <p className="text-sm! ">Rent as % of Income</p>
-                            <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
-                                {formatPercent(results.housing.rentPercentIncome).percent}
-                            </h3>
+                            { results.housing.medianRent && (
+                                <h3 className={formatPercent(results.housing.rentPercentIncome).color}>
+                                    {formatPercent(results.housing.rentPercentIncome).percent}
+                                </h3>
+                            )}
+                            <p className="text-xs! ">Rent data not available for this location.</p>
+
+
                         </div>
                         <div className="card border p-3 ">
                             <p className="text-sm!">Metro Housing Price Level</p>
