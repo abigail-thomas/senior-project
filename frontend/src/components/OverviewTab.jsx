@@ -263,14 +263,8 @@ function OverviewTab() {
                             <h3>N/A</h3>
                         </span>
 
-                            <p className="mb-4 text-xs text-text-secondary">
-                                Metro price level - BEA 2024
-                            </p>
-
-
-
                             <p className="mt-3 text-xs text-text-secondary">
-                                Data not available.
+                                Metropolitan data not available for micro areas.
                             </p>
                         </div>
                     )}

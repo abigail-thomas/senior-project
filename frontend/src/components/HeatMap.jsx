@@ -111,9 +111,6 @@ function HeatMap( {placeId }) {
                         stateFiles.push(file);
                     } catch (err) {
                         console.log("state file failed:", code, err);
-
-                        // we haven't added this state's file yet (only Florida for now),
-                        // so skip it instead of crashing the whole map
                     }
                 }
                 // step 3: keep only this metro's shapes
