@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
-import {Trophy} from "lucide-react";
-
+import {Trophy, ExternalLink, MoveRight} from "lucide-react";
+import {Link, useNavigate} from "react-router-dom";
 
 const MAP_URL = "http://localhost:8000/api/map/city/";
 
@@ -13,6 +13,8 @@ const red = "#EF4444";
 
 function TopCities( {placeId} ) {
     const [data, setData] = useState(null);
+    const navigate = useNavigate();
+
 
     const above69 = [];
 
@@ -73,56 +75,101 @@ function TopCities( {placeId} ) {
 
             <div className="flex justify-between text-medium! py-1 border-b border-border mt-4 text-text-primary!">
                 <span>1. {data.top_cities[0].name}</span>
-                <span className={`font-medium 
+                <span className={`font-medium flex items-center gap-2
                 ${
                     data.top_cities[0].score < 50 ? `text-danger` : 
                     data.top_cities[0].score > 69 ? `text-success` :
                     `text-amber`
-                }`}>{data.top_cities[0].score}</span>
+                }`}>{data.top_cities[0].score}
+
+                    <button
+                        onClick={() => navigate(`/city/${data.cities_score[0].place_ID}`)}
+                        type="button"
+                        className="  hover:cursor-pointer ">
+                        <ExternalLink className="w-4 h-4 text-primary" />
+                    </button>
+                </span>
             </div>
 
             {data.top_cities[1] && (
             <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
                 <span>2. {data.top_cities[1].name}</span>
-                <span className={`font-medium 
+                <span className={`font-medium flex items-center gap-2
                 ${
                     data.top_cities[1].score < 50 ? `text-danger` :
                         data.top_cities[1].score > 69 ? `text-success` :
                             `text-amber`
-                }`}>{data.top_cities[1].score}</span>            </div>
+                }`}>{data.top_cities[1].score}
+
+                    <button
+                        onClick={() => navigate(`/city/${data.cities_score[1].place_ID}`)}
+                        type="button"
+                        className="  hover:cursor-pointer ">
+                        <ExternalLink className="w-4 h-4 text-primary" />
+                    </button>
+                </span>
+            </div>
             )}
 
             {data.top_cities[2] && (
                 <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
                     <span>3. {data.top_cities[2].name}</span>
-                    <span className={`font-medium 
+                    <span className={`font-medium flex items-center gap-2
                 ${
                         data.top_cities[2].score < 50 ? `text-danger` :
                             data.top_cities[2].score > 69 ? `text-success` :
                                 `text-amber`
-                    }`}>{data.top_cities[2].score}</span>                </div>
+                    }`}>{data.top_cities[2].score}
+
+                        <button
+                            onClick={() => navigate(`/city/${data.cities_score[2].place_ID}`)}
+                            type="button"
+                            className="  hover:cursor-pointer ">
+                        <ExternalLink className="w-4 h-4 text-primary" />
+                    </button>
+                </span>
+
+                </div>
             )}
 
             {data.top_cities[3] && (
                 <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
                     <span>4. {data.top_cities[3].name}</span>
-                    <span className={`font-medium 
+                    <span className={`font-medium flex items-center gap-2
                 ${
                         data.top_cities[3].score < 50 ? `text-danger` :
                             data.top_cities[3].score > 69 ? `text-success` :
                                 `text-amber`
-                    }`}>{data.top_cities[3].score}</span>                </div>
+                    }`}>{data.top_cities[3].score}
+
+                        <button
+                            onClick={() => navigate(`/city/${data.cities_score[3].place_ID}`)}
+                            type="button"
+                            className="  hover:cursor-pointer ">
+                        <ExternalLink className="w-4 h-4 text-primary" />
+                    </button>
+                </span>
+                </div>
             )}
 
             {data.top_cities[4] && (
                 <div className="flex justify-between text-medium! py-1 mt-1 text-text-primary!">
                     <span>5. {data.top_cities[4].name}</span>
-                    <span className={`font-medium 
+                    <span className={`font-medium flex items-center gap-2
                 ${
                         data.top_cities[4].score < 50 ? `text-danger` :
                             data.top_cities[4].score > 69 ? `text-success` :
                                 `text-amber`
-                    }`}>{data.top_cities[4].score}</span>                </div>
+                    }`}>{data.top_cities[4].score}
+
+                        <button
+                            onClick={() => navigate(`/city/${data.cities_score[4].place_ID}`)}
+                            type="button"
+                            className="  hover:cursor-pointer ">
+                        <ExternalLink className="w-4 h-4 text-primary" />
+                    </button>
+                </span>
+                </div>
             )}
 
 

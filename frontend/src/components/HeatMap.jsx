@@ -1,8 +1,12 @@
 // one metro and its city shapes for heat map
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
 import L from "leaflet"; // only used to calculate the map's zoom area
 // leaflet is an open-source JS library for building interactive maps btw
+import { MoveRight} from "lucide-react";
+
+
 
 const MAP_URL = "http://localhost:8000/api/map/city/";
 
@@ -64,7 +68,6 @@ function LockToMetro({ bounds }) {
             paddingBottomRight: [10, 100],
             animate: false,                  // jump there instantly so getZoom() below is correct
         });
-
         map.setMinZoom(map.getZoom());       // can't zoom out past the metro
         map.setMaxBounds(map.getBounds());   // can't drag outside the starting view
     }, [map]);
@@ -77,6 +80,8 @@ function HeatMap( {placeId }) {
     const [mapData, setMapData] = useState(null);
     const [shapes, setShapes] = useState(null);
     const [error, setError] = useState(null);
+
+    const navigate = useNavigate(); // lets the popup button switch pages without a full reload
 
     // code that runs after the components appears on the page
     useEffect(() => {
@@ -134,8 +139,8 @@ function HeatMap( {placeId }) {
                     }
                 }
 
-                console.log("state files loaded:", stateFiles.length);
-                console.log("metro ids:", metroIds.slice(0, 5), "shapes matched:", metroShapes.length);
+                // console.log("state files loaded:", stateFiles.length);
+                // console.log("metro ids:", metroIds.slice(0, 5), "shapes matched:", metroShapes.length);
 
                 // save everything so React redraws with the map
                 // (unless the user already looked up a different city, then throw it away)
@@ -254,6 +259,37 @@ function HeatMap( {placeId }) {
         if (shape.properties.GEOID === selectedId) {
             layer.on("add", () => layer.bringToFront());
         }
+
+        // clicking a city opens a small popup with a link to its details page
+        const cityId = shape.properties.GEOID;
+
+        // the score's color, same groups as the map and legend
+        const scoreColor = style(shape).fillColor;
+
+        let scoreText = "No score data";
+        if (score != null) {
+            scoreText = `Your score: <strong style="color: ${scoreColor}">${score}</strong>`;
+        }
+
+        layer.bindPopup(`
+            <div style="font-family: inherit; min-width: 120px;">
+                <p style="margin: 0 4px 0 0; font-size: 14px; font-weight: 600; color: #1E293B;">
+                    ${name}
+                </p>
+                <p style="margin: 2px 0 0; font-size: 12px; color: #64748B;">
+                    ${scoreText}
+                </p>
+                <a href="/city/${cityId}"
+                   style="margin-top: 8px; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 600; color: #2563EB; text-decoration: none;"
+                   onmouseover="this.querySelector('svg').style.transform='translateX(3px)'"
+                   onmouseout="this.querySelector('svg').style.transform='translateX(0)'">
+                    View details
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform 0.2s ease;">
+                        <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </div>
+        `);
     }
 
     // the rectangle that fits every city in the metro, so the map zooms to it
