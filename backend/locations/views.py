@@ -162,6 +162,7 @@ def cost_of_living(request):
                 "housing_costs": housing_costs,
                 "median_home_value": median_home_value,
                 "rent_as_percent_income": rent_as_percent_income,
+                "population": census.population,
             },
             "county": {
                 "county_fips": place.county_fips,

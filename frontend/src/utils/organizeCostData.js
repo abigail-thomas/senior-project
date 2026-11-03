@@ -6,7 +6,8 @@ function organizeCostData(data) {
             state: data.place.state,
             metro: data.metro.name,
             placeId: data.place.place_ID,
-            metroId: data.metro.metro_ID
+            metroId: data.metro.metro_ID,
+            population: data.census.population,
         },
 
         housing: {
@@ -14,7 +15,7 @@ function organizeCostData(data) {
             medianIncome: data.census.median_income,
             monthlyHousingCosts: data.census.housing_costs,
             medianHomeValue: data.census.median_home_value,
-            rentPercentIncome: data.census.rent_as_percent_income
+            rentPercentIncome: data.census.rent_as_percent_income,
         },
 
         priceParities: {

@@ -49,8 +49,7 @@ function ViewDetails() {
     const searchedCityID = results?.location?.placeId ?? null;
 
     console.log("Results:", results);
-    console.log("Hometown ID:", hometownID);
-    console.log("Searched city ID:", searchedCityID);
+
 
 
     // console.log("hometown", hometown.place_ID);
@@ -97,6 +96,7 @@ function ViewDetails() {
 
             {/* header */}
             <div className="mx-auto max-w-7xl pb-10">
+
                 <div className="flex items-start justify-between gap-3 sm:gap-6">
                     <div className="min-w-0 flex-1">
                         <div className="flex items-start gap-2">
@@ -107,52 +107,69 @@ function ViewDetails() {
                             <h1 className="min-w-0 break-words text-3xl! sm:text-4xl!">
                                 {results.location.city}, {results.location.state}
                             </h1>
-                        </div>
 
-                        <p className="mt-2 pl-8 text-sm text-text-secondary">
-                            {results.breakdown?.county?.name}
-                            {results.location.metro &&
-                                ` - ${results.location.metro} metro`}
-                        </p>
+                        </div>
                     </div>
 
                     <div className="flex justify-center items-center gap-2">
-                    <p className="text-xs ">Add to Favorites?</p>
-                    <button
-                        type="button"
-                        onClick={handleFavorite}
-                        disabled={
-                            !token ||
-                            favoritesLoading ||
-                            pending ||
-                            Boolean(favoritesError)
-                        }
-                        aria-pressed={isFavorite}
-                        aria-busy={favoritesLoading || pending}
-                        aria-label={`${isFavorite ? "Remove" : "Add"} ${results.location.city} ${isFavorite ? "from" : "to"} favorites`}
-                        title={
-                            token
-                                ? "Toggle favorite city"
-                                : "Sign in to save favorite cities"
-                        }
-                        className="shrink-0 rounded-full p-3 text-warning transition hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                    >
-                        <Star
-                            size={25}
-                            fill={isFavorite ? "currentColor" : "none"}
-                            aria-hidden="true"
-                        />
-                    </button>
+                        <p className="text-xs hidden md:block">
+                            {isFavorite ? "Remove from Favorites?" : "Add to Favorites?"}
+                        </p>
+                        <button
+                            type="button"
+                            onClick={handleFavorite}
+                            disabled={
+                                !token ||
+                                favoritesLoading ||
+                                pending ||
+                                Boolean(favoritesError)
+                            }
+                            aria-pressed={isFavorite}
+                            aria-busy={favoritesLoading || pending}
+                            title={
+                                token
+                                    ? "Toggle favorite city"
+                                    : "Sign in to save favorite cities"
+                            }
+                            className="shrink-0 rounded-full p-3 text-warning transition hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+
+                            <Star
+                                size={25}
+                                fill={isFavorite ? "currentColor" : "none"}
+                                aria-hidden="true"
+                            />
+                        </button>
                     </div>
                 </div>
 
-                {results.personalScore && (
-                    <p className="ml-8 mt-2 text-text-secondary">
-                        Your income covers{" "}
-                        {(results.personalScore / 50).toFixed(2)}&times; a
-                        modest budget here.
+                <p className=" pl-8 text-sm text-text-primary!">
+
+                    <span className="block sm:inline">
+                        {results.breakdown?.county?.name}
+
+                    </span>
+
+                    {results.location.metro && (
+                        <>
+                            {/* the separator only appears when both are on one line */}
+                            <span className="hidden sm:inline"> - </span>
+
+                            {/* "…" only if it's too long even at full width */}
+                            <span
+                                className="block truncate sm:inline sm:overflow-visible sm:whitespace-normal"
+                                title={`${results.location.metro} metro`}
+                            >
+                                {results.location.metro} metro
+                            </span>
+                        </>
+                    )}
+                    <p className="text-xs ">
+                        {results.location.population != null && (
+                            <> Population: {Math.round(results.location.population).toLocaleString()}</>
+                        )}
                     </p>
-                )}
+                </p>
 
                 {(favoritesError || mutationError) && (
                     <p role="alert" className="mt-2 pl-8 text-sm text-danger!">
@@ -161,9 +178,6 @@ function ViewDetails() {
                 )}
             </div>
 
-            { /* tabs
-            if viewing ur hometown, comparison tab isnt there
-            */ }
 
             <div className="mx-auto max-w-7xl mb-6 pl-8 flex gap-4 border-b border-border">
                 <button type="button" onClick={() => setActiveTab("overview")}

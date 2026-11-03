@@ -125,6 +125,7 @@ python -m imports.map_places_to_metros
 python -m imports.map_places_to_counties
 python -m imports.import_metro_costs
 python -m imports.import_county_costs 
+python -m imports.build_state_shapes
   ```
 
 ### 9. Build the stored budgets for the map

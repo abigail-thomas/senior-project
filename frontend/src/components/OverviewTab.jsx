@@ -254,6 +254,23 @@ function OverviewTab() {
                         </div>
                     </div>
                     )}
+
+                    { !results.priceParities.allItems && (
+
+                        <div className="rounded-xl border border-border bg-white p-6">
+                        <span className="flex items-baseline gap-2">
+                            <BuildingComplex className="translate-y-1 text-text-primary" />
+                            <h3>N/A</h3>
+                        </span>
+
+                            <p className="mt-3 text-xs text-text-secondary">
+                                Metropolitan data not available for micro areas.
+                            </p>
+                        </div>
+                    )}
+
+
+
                 </div>
             </div>
         </div>
