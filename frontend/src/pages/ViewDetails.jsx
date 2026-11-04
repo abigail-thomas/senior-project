@@ -51,11 +51,6 @@ function ViewDetails() {
 
     console.log("Results:", results);
 
-
-
-    // console.log("hometown", hometown.place_ID);
-    //console.log("searched city:. ", results.location.placeId);
-
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
     useEffect(() => {
@@ -97,6 +92,8 @@ function ViewDetails() {
 
             {/* header */}
             <div className="mx-auto max-w-7xl pb-10">
+
+                {/* row 1: city name on the left, favorites on the right */}
                 <div className="flex items-start justify-between gap-3 sm:gap-6">
                     <div className="min-w-0 flex-1">
                         <div className="flex items-start gap-2">
@@ -125,6 +122,7 @@ function ViewDetails() {
                             }
                             aria-pressed={isFavorite}
                             aria-busy={favoritesLoading || pending}
+                            aria-label={`${isFavorite ? "Remove" : "Add"} ${results.location.city} ${isFavorite ? "from" : "to"} favorites`}
                             title={
                                 token
                                     ? "Toggle favorite city"
@@ -132,7 +130,6 @@ function ViewDetails() {
                             }
                             className="shrink-0 rounded-full p-3 text-warning transition hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
-
                             <Star
                                 size={25}
                                 fill={isFavorite ? "currentColor" : "none"}
@@ -142,11 +139,10 @@ function ViewDetails() {
                     </div>
                 </div>
 
-                <p className=" pl-8 text-sm text-text-primary!">
-
+                {/* row 2: county and metro */}
+                <p className="pl-8 text-sm text-text-primary!">
                     <span className="block sm:inline">
                         {results.breakdown?.county?.name}
-
                     </span>
 
                     {results.location.metro && (
@@ -163,10 +159,12 @@ function ViewDetails() {
                             </span>
                         </>
                     )}
-                    <p className="text-xs ">
-                        {results.location.population != null && (
-                            <> Population: {Math.round(results.location.population).toLocaleString()}</>
-                        )}
+                </p>
+
+                {/* row 3: population */}
+                {results.location.population != null && (
+                    <p className="pl-8 text-xs text-text-secondary">
+                        Population: {Math.round(results.location.population).toLocaleString()}
                     </p>
                 )}
 
@@ -177,7 +175,7 @@ function ViewDetails() {
                 )}
             </div>
 
-            { /* tabs */ }
+            {/* tabs */}
             <div className="mx-auto max-w-7xl mb-6 pl-8 flex gap-4 border-b border-border">
                 <button type="button" onClick={() => setActiveTab("overview")}
                         className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
@@ -199,20 +197,18 @@ function ViewDetails() {
                     </button>
                 )}
 
-
-
-
-                    Comparison
-                </button>
                 <button type="button" onClick={() => setActiveTab("reviews")}
-                    aria-pressed={activeTab === "reviews"}
-                    className={`cursor-pointer px-1 pb-1 text-sm font-medium ${activeTab === "reviews" ? "border-b-2 !border-primary text-text-primary" : "text-text-secondary"}`}>
+                        aria-pressed={activeTab === "reviews"}
+                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                            ${activeTab === "reviews"
+                            ? "border-b-2 !border-primary text-text-primary"
+                            : "border-transparent text-text-secondary"
+                        }`}>
                     Reviews
                 </button>
             </div>
 
             <div className="mx-auto max-w-7xl">
-                {activeTab === "reviews" && <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />}
                 {activeTab === "overview" && <OverviewTab results={results} />}
 
                 {activeTab === "comparison" && (
@@ -221,6 +217,10 @@ function ViewDetails() {
                         currentPlaceId={placeId}
                         homePlaceId={hometown}
                     />
+                )}
+
+                {activeTab === "reviews" && (
+                    <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />
                 )}
             </div>
 
