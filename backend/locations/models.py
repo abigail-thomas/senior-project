@@ -180,3 +180,13 @@ python manage.py migrate
 '''
 
 
+
+
+class CityReview(models.Model):
+    city = models.ForeignKey(City, on_delete=models.CASCADE, related_name="reviews")
+    author = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="city_reviews")
+    body = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]

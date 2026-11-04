@@ -6,6 +6,7 @@ import useFavorites from "../hooks/useFavorites";
 import Loader from "../components/Loader.jsx";
 import { MapPin, Star } from "lucide-react";
 
+import ReviewsTab from "../components/ReviewsTab.jsx";
 import OverviewTab from "../components/OverviewTab.jsx";
 import ComparisonTab from "../components/ComparisonTab.jsx"
 
@@ -96,7 +97,6 @@ function ViewDetails() {
 
             {/* header */}
             <div className="mx-auto max-w-7xl pb-10">
-
                 <div className="flex items-start justify-between gap-3 sm:gap-6">
                     <div className="min-w-0 flex-1">
                         <div className="flex items-start gap-2">
@@ -107,7 +107,6 @@ function ViewDetails() {
                             <h1 className="min-w-0 break-words text-3xl! sm:text-4xl!">
                                 {results.location.city}, {results.location.state}
                             </h1>
-
                         </div>
                     </div>
 
@@ -169,7 +168,7 @@ function ViewDetails() {
                             <> Population: {Math.round(results.location.population).toLocaleString()}</>
                         )}
                     </p>
-                </p>
+                )}
 
                 {(favoritesError || mutationError) && (
                     <p role="alert" className="mt-2 pl-8 text-sm text-danger!">
@@ -178,7 +177,7 @@ function ViewDetails() {
                 )}
             </div>
 
-
+            { /* tabs */ }
             <div className="mx-auto max-w-7xl mb-6 pl-8 flex gap-4 border-b border-border">
                 <button type="button" onClick={() => setActiveTab("overview")}
                         className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
@@ -202,9 +201,18 @@ function ViewDetails() {
 
 
 
+
+                    Comparison
+                </button>
+                <button type="button" onClick={() => setActiveTab("reviews")}
+                    aria-pressed={activeTab === "reviews"}
+                    className={`cursor-pointer px-1 pb-1 text-sm font-medium ${activeTab === "reviews" ? "border-b-2 !border-primary text-text-primary" : "text-text-secondary"}`}>
+                    Reviews
+                </button>
             </div>
 
             <div className="mx-auto max-w-7xl">
+                {activeTab === "reviews" && <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />}
                 {activeTab === "overview" && <OverviewTab results={results} />}
 
                 {activeTab === "comparison" && (
