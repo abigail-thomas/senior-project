@@ -237,6 +237,7 @@ map the cities to metros for the drawing the heat maps
 def city_metro_map(request):
     # the city to look up comes from the end of the URL: /api/map/city/?place_id=1278300
     place_id = request.GET.get("place_id")
+    metro_id = request.GET.get("metro_id")
 
     # get the user's personal info
     user_profile = UserProfile.objects.filter(user=request.user).first()
@@ -248,14 +249,18 @@ def city_metro_map(request):
     # get salary
     salary = float(user_profile.salary)
 
-    # get the city the user searched
-    city = City.objects.filter(place_ID=place_id).first()
-
-    if city is None:
-        return Response({"error": "City not found"}, status=404)
-
-    # get the metro the city is in
-    metro = city.metro_area
+    city = None
+    if metro_id:
+        # browsing by metro
+        metro = City.objects.filter(metro_ID=metro_id).first()
+        if metro is None:
+            return Response({"error": "Metro not found"}, status=404)
+    else:
+        # looking up a city
+        city = City.objects.filter(place_ID=place_id).first()
+        if city is None:
+            return Response({"error": "City not found"}, status=404)
+        metro = city.metro_area
 
     if metro:
         # place_ID__isnull=False makes sure we only get real cities, not metro rows
@@ -269,7 +274,7 @@ def city_metro_map(request):
     # the looked-up city's score, for ranking
     city_score = None
     for c in cities_score:
-        if c["place_ID"] == city.place_ID:
+        if city and c["place_ID"] == city.place_ID:
             city_score = c["score"]
 
     # ranking for a top cities in metro component
@@ -308,7 +313,7 @@ def city_metro_map(request):
             "place_ID": city.place_ID,
             "name": city.name,
             "state": city.state,
-        },
+        } if city else None,
         "metro": {
             "geoid": metro.metro_ID,
             "name": metro.name,

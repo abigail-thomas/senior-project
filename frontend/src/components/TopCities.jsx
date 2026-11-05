@@ -67,7 +67,7 @@ function TopCities( {placeId} ) {
                 <Trophy className="translate-y-1 text-text-primary" />
                 <h3 className="mb-1">Nearby Cities for You</h3>
             </span>
-            <p className=" text-xs text-text-secondary">
+            <p className=" text-xs">
                 {data.city.name} ranks #{data.rank} out of {data.ranked_total} cities in this metropolitan area.
                 Here are the most affordable cities for you in the same metro.
             </p>

@@ -265,28 +265,59 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
                 areaType = "Metro Area";
             }
 
-            // the little box that follows the mouse
             if (score != null) {
                 const metro = mapData.metros[geoid];
+
+                // the little box that follows the mouse
                 layer.bindTooltip(
-                    `<strong>${name}</strong><br/>${areaType} · ${metro.count} cities<br/>Average score: ${score}`, {sticky: true}
+                    `<strong>${name}</strong><br/>${areaType} · ${metro.count} cities<br/>Average score: ${score}`,
+                    { sticky: true }
                 );
-                // clicking onto a metro gets user to the city level
+
+                // clicking a metro opens a small popup; its button flies in and shows the metro's cities
                 if (onMetroClick) {
-                    layer.on("click", (e) => {
-                        const map = e.target._map;
+                    layer.bindPopup(`
+                        <div style="font-family: inherit; min-width: 150px;">
+                            <p style="margin: 0 16px 0 0; font-size: 14px; font-weight: 600; color: #1E293B;">
+                                ${name}
+                            </p>
+                            <p style="margin: 2px 0 0; font-size: 12px; color: #64748B;">
+                                ${areaType} · ${metro.count} cities
+                            </p>
+                            <p style="margin: 2px 0 0; font-size: 12px; color: #64748B;">
+                                Average score: <strong style="color: ${scoreColor(score)};">${score}</strong>
+                            </p>
+                            <button type="button" class="view-cities-button"
+                               style="margin-top: 8px; padding: 0; border: 0; background: none; display: inline-flex; align-items: center; gap: 4px; font-family: inherit; font-size: 13px; font-weight: 600; color: #2563EB; cursor: pointer;"
+                               onmouseover="this.querySelector('svg').style.transform='translateX(3px)'"
+                               onmouseout="this.querySelector('svg').style.transform='translateX(0)'">
+                                View cities
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="transition: transform 0.2s ease;">
+                                    <path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    `);
 
-                        // when the fly-in animation finishes, tell the page which metro was picked
-                        map.once("moveend", () => onMetroClick(geoid));
+                    // when the popup opens, give its button the fly-in behavior
+                    layer.on("popupopen", (e) => {
+                        const button = e.popup.getElement().querySelector(".view-cities-button");
 
-                        // animate the map to fit this metro's outline
-                        map.flyToBounds(e.target.getBounds(), {duration: 0.8});
+                        button.onclick = () => {
+                            const map = layer._map;
+                            map.closePopup();
+
+                            // when the fly-in animation finishes, tell the page which metro was picked
+                            map.once("moveend", () => onMetroClick(geoid));
+
+                            // animate the map to fit this metro's outline
+                            map.flyToBounds(layer.getBounds(), { duration: 0.8 });
+                        };
                     });
                 }
-            }
-            // if no score
-            else {
-                layer.bindTooltip(`<strong>${name}</strong><br/>No score data`, {sticky: true});
+            } else {
+                // if no score
+                layer.bindTooltip(`<strong>${name}</strong><br/>No score data`, { sticky: true });
             }
         }
 
@@ -347,7 +378,7 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
     return (
         <div>
             {mapData.metro && (
-                <p className="mt-1 text-xs text-text-secondary mb-5">
+                <p className="mt-1 text-xs mb-5">
                     {mapData.metro.name} {mapData.metro.is_metro ? "Metro Area" : "Micro Area"}
                 </p>
             )}
