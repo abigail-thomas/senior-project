@@ -1,6 +1,6 @@
 import { formatHousehold } from "../utils/formatters";
 import { Landmark} from 'lucide-react';
-import {categories, monthly, amountFor} from "../utils/epi_categories.js";
+import {categories, amountFor} from "../utils/epi_categories.js";
 
 
 function CityBreakdown({ breakdown }) {

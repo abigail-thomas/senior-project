@@ -1,7 +1,9 @@
 
 import { useEffect, useState } from "react";
-import { getSavedBudgets, saveBudget } from "../utils/api";
-import { Star } from "lucide-react";
+import { getCityCosts, getProfile, getSavedBudgets, saveBudget } from "../utils/api";
+import { amountFor } from "../utils/epi_categories.js";
+import { costColor, formatHousehold } from "../utils/formatters";
+
 
 const storageKey = "customBudget";
 const emptyBudget = {
@@ -54,6 +56,15 @@ function BudgetPage() {
 	const [saveBudgetError, setSaveBudgetError] = useState("");
 	const [saveBudgetSuccess, setSaveBudgetSuccess] = useState("");
 	const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
+	// profileCity supplies the city place_ID; cityCosts stores the matching benchmark response.
+	const [profileCity, setProfileCity] = useState(null);
+	const [profileCityError, setProfileCityError] = useState("");
+	const [profileCityLoading, setProfileCityLoading] = useState(
+		Boolean(localStorage.getItem("authToken"))
+	);
+	const [cityCosts, setCityCosts] = useState(null);
+	const [cityCostsLoading, setCityCostsLoading] = useState(false);
+	const [cityCostsError, setCityCostsError] = useState("");
 
 	useEffect(() => {
 		localStorage.setItem(storageKey, JSON.stringify(budget));
@@ -86,6 +97,63 @@ function BudgetPage() {
 			active = false;
 		};
 	}, []);
+
+	// Load the profile city first; its place_ID is needed to request city benchmarks.
+	useEffect(() => {
+		const token = localStorage.getItem("authToken");
+		if (!token) return;
+
+		let active = true;
+
+		async function loadProfileCity() {
+			try {
+				const profile = await getProfile();
+				if (active) setProfileCity(profile.city);
+			} catch (error) {
+				if (active) setProfileCityError(error.message);
+			} finally {
+				if (active) setProfileCityLoading(false);
+			}
+		}
+
+
+		loadProfileCity();
+
+		return () => {
+			active = false;
+		};
+	}, []);
+
+	// Fetch the city's Census rent and household-specific county EPI breakdown.
+	useEffect(() => {
+		if (!profileCity?.place_ID) {
+			setCityCosts(null);
+			setCityCostsLoading(false);
+			return;
+		}
+
+		let active = true;
+
+		async function loadCityCost() {
+			setCityCosts(null);
+			setCityCostsLoading(true);
+			setCityCostsError("");
+			try {
+				const data = await getCityCosts(profileCity.place_ID);
+				if (active) setCityCosts(data);
+			} catch (error) {
+				if (active) setCityCostsError(error.message);
+			} finally {
+				if (active) setCityCostsLoading(false);
+			}
+		}
+
+		loadCityCost();
+
+		return () => {
+			active = false;
+		};
+	}, [profileCity?.place_ID]);
 
 	function handleChange(event) {
 		const { name, value } = event.target;
@@ -124,13 +192,81 @@ function BudgetPage() {
 	}
 
 	const yearlyIncome = Number(budget.yearlyIncome) || 0;
+	const breakdown = cityCosts?.breakdown;
+	// The breakdown keeps rent in city data and other costs in county EPI data;
+	// amountFor converts each annual value to a monthly estimate.
+	const rentEstimate = breakdown ? amountFor(breakdown, "housing") : null;
+	const foodEstimate = breakdown ? amountFor(breakdown, "food") : null;
+	const transportationEstimate = breakdown ? amountFor(breakdown, "transportation") : null;
+	const healthcareEstimate = breakdown ? amountFor(breakdown, "healthcare") : null;
+	const childcareEstimate = breakdown ? amountFor(breakdown, "childcare") : null;
+	const taxesEstimate = breakdown ? amountFor(breakdown, "taxes") : null;
+	const otherNecessitiesEstimate = breakdown ? amountFor(breakdown, "other_necessities") : null;
+	// Only show a benchmark total when every displayed category has an estimate.
+	const benchmarkTotal = rentEstimate != null &&
+		foodEstimate != null &&
+		transportationEstimate != null &&
+		healthcareEstimate != null &&
+		childcareEstimate != null &&
+		taxesEstimate != null &&
+		otherNecessitiesEstimate != null
+		? rentEstimate + foodEstimate + transportationEstimate + healthcareEstimate +
+			childcareEstimate + taxesEstimate + otherNecessitiesEstimate
+		: null;
+	// These totals compare only the seven categories shown below; utilities are not in the breakdown.
+	// Blank budget inputs count as zero here and are identified in the total's label.
+	const budgetInputTotal =
+		(Number(budget.housing) || 0) +
+		(Number(budget.groceries) || 0) +
+		(Number(budget.transportation) || 0) +
+		(Number(budget.healthcare) || 0) +
+		(Number(budget.childcare) || 0) +
+		(Number(budget.taxes) || 0) +
+		(Number(budget.otherExpenses) || 0);
+	const hasIncompleteBudgetInputs =
+		budget.housing === "" ||
+		budget.groceries === "" ||
+		budget.transportation === "" ||
+		budget.healthcare === "" ||
+		budget.childcare === "" ||
+		budget.taxes === "" ||
+		budget.otherExpenses === "";
+
+	const getMonthlyDifference = (inputValue, estimate) => {
+		if (estimate == null || inputValue === "" || inputValue == null) return null;
+		return Number(inputValue) - Number(estimate);
+	};
+
+
+	const rentEstimateDifference = getMonthlyDifference(budget.housing, rentEstimate);
+	const foodEstimateDifference = getMonthlyDifference(budget.groceries, foodEstimate);
+	const transportationEstimateDifference = getMonthlyDifference(budget.transportation, transportationEstimate);
+	const healthcareEstimateDifference = getMonthlyDifference(budget.healthcare, healthcareEstimate);
+	const childcareEstimateDifference = getMonthlyDifference(budget.childcare, childcareEstimate);
+	const taxesEstimateDifference = getMonthlyDifference(budget.taxes, taxesEstimate);
+	const otherNecessitiesEstimateDifference = getMonthlyDifference(budget.otherExpenses, otherNecessitiesEstimate);
+	const totalEstimateDifference = getMonthlyDifference(budgetInputTotal, benchmarkTotal);
+
+	const formatMonthlyDifference = (difference) => {
+		if (difference == null) return "—";
+		const sign = difference >= 0 ? "+" : "-";
+		const value = Math.abs(difference);
+		return `${sign}$${value.toLocaleString()} / month`;
+	};
+
+	const formatMonthlyBudget = (value) => value === ""
+		? "Not entered"
+		: `$${Number(value).toLocaleString()} / month`;
+
 	const percentageOfIncome = (field) => yearlyIncome > 0
 		? `${(((Number(budget[field]) || 0) * 12 / yearlyIncome) * 100).toFixed(1)}%`
 		: "—";
+
 	let remainingIncome = yearlyIncome;
 	expenseCategories.forEach(({ field }) => {
 		remainingIncome -= (Number(budget[field]) || 0) * 12;
 	});
+	
     let filledPercent = 0;
     const barStops = [];
     
@@ -149,6 +285,8 @@ function BudgetPage() {
 
 	barStops.push(`var(--color-borders) ${filledPercent}% 100%`);
     const barBackground = `linear-gradient(to right, ${barStops.join(", ")})`;
+
+	
 
 	return (
 		<main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
@@ -214,19 +352,19 @@ function BudgetPage() {
 						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[0].color }} />
 					</label>
 
-					<label className="grid gap-2 text-base font-medium text-text-primary">
+					{/* <label className="grid gap-2 text-base font-medium text-text-primary">
 						<span className="flex items-center gap-2">
 							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[1].color }} />
 							Utilities
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("utilities")}</span>
 						</span>
 						<input type="number" name="utilities" value={budget.utilities} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[1].color }} />
-					</label>
+					</label> */}
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
 						<span className="flex items-center gap-2">
 							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[2].color }} />
-							Food
+							Food & Groceries
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("groceries")}</span>
 						</span>
 						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[2].color }} />
@@ -235,7 +373,7 @@ function BudgetPage() {
 					<label className="grid gap-2 text-base font-medium text-text-primary">
 						<span className="flex items-center gap-2">
 							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[3].color }} />
-							Transportation
+							Gas & Auto
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("transportation")}</span>
 						</span>
 						<input type="number" name="transportation" value={budget.transportation} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[3].color }} />
@@ -248,15 +386,6 @@ function BudgetPage() {
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("healthcare")}</span>
 						</span>
 						<input type="number" name="healthcare" value={budget.healthcare} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[4].color }} />
-					</label>
-
-					<label className="grid gap-2 text-base font-medium text-text-primary">
-						<span className="flex items-center gap-2">
-							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[5].color }} />
-							Childcare
-							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("childcare")}</span>
-						</span>
-						<input type="number" name="childcare" value={budget.childcare} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[5].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -275,6 +404,15 @@ function BudgetPage() {
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("otherExpenses")}</span>
 						</span>
 						<input type="number" name="otherExpenses" value={budget.otherExpenses} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[7].color }} />
+					</label>
+
+					<label className="grid gap-2 text-base font-medium text-text-primary">
+						<span className="flex items-center gap-2">
+							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[5].color }} />
+							Childcare
+							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("childcare")}</span>
+						</span>
+						<input type="number" name="childcare" value={budget.childcare} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[5].color }} />
 					</label>
 
 					{isSaveDialogOpen && (
@@ -386,7 +524,7 @@ function BudgetPage() {
 												...saved.budget,
 											});
 										}}
-										className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary hover:border-secondary"
+										className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary transition duration-150 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 									>
 										{saved.name}
 									</button>
@@ -398,6 +536,132 @@ function BudgetPage() {
 				</aside>
 
 			</section>
+
+			<div className="mx-auto mt-6 max-w-6xl rounded-xl border border-secondary/40 bg-white p-4 shadow-sm">
+					<h3 className="mb-1 text-lg font-semibold text-text-primary">
+						Your saved city
+					</h3>
+
+					{profileCityLoading && (
+						<p className="text-sm text-text-secondary">Loading your city...</p>
+					)}
+
+					 {profileCityError && (
+						<p role="alert" className="text-sm text-danger">{profileCityError}</p>
+					)}
+
+					{!profileCityLoading && !profileCityError && (
+						<p className="text-sm text-text-secondary">
+							{profileCity
+								? `${profileCity.name}, ${profileCity.state}`
+							: localStorage.getItem("authToken")
+								? "No city is saved to your profile."
+								: "Sign in to see your saved city."}
+						</p>
+					)}
+
+					{cityCostsError && (
+						<p role="alert" className="text-sm text-danger">
+							{cityCostsError}
+						</p>
+					)}
+
+					{cityCostsLoading && (
+						<p role="status" className="mt-3 text-sm text-text-secondary">
+							Loading city benchmarks...
+						</p>
+					)}
+
+					{!cityCostsLoading && cityCosts && !cityCosts.breakdown && (
+						<p className="mt-3 text-sm text-text-secondary">
+							No EPI benchmark data is available for this city and household.
+						</p>
+					)}
+
+					{breakdown && (
+						<div className="mt-4 rounded-xl border border-secondary/40 bg-white p-5">
+							<h3 className="text-lg font-semibold text-text-primary">
+								What it costs to live here
+							</h3>
+							<p className="mb-4 text-sm text-text-secondary">
+								Monthly estimates for {formatHousehold(breakdown.household)}.
+								&nbsp;Rent is city-level; the remaining estimates are for {breakdown.county.name}.
+							</p>
+							<div className="overflow-x-auto">
+								<table className="w-full min-w-[36rem] border-collapse text-left">
+									<thead>
+										<tr className="border-b border-secondary/40 text-sm text-text-secondary">
+											<th scope="col" className="py-2 pr-4 font-medium">Category</th>
+											<th scope="col" className="py-2 px-4 font-medium">City / EPI estimate</th>
+											<th scope="col" className="py-2 pl-4 font-medium">Your monthly input</th>
+											<th scope="col" className="py-2 pl-4 font-medium">Compared to estimate</th>
+										</tr>
+									</thead>
+									<tbody>
+										{/* Each row pairs one monthly benchmark with the matching custom-budget field. */}
+										<tr className="border-b border-secondary/20">
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Rent</th>
+											<td className="py-3 px-4 text-text-primary">{rentEstimate == null ? "Unavailable" : `$${rentEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.housing)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(rentEstimateDifference)}`}>{formatMonthlyDifference(rentEstimateDifference)}</td>
+										</tr>
+										<tr className="border-b border-secondary/20">
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Food &amp; Groceries</th>
+											<td className="py-3 px-4 text-text-primary">{foodEstimate == null ? "Unavailable" : `$${foodEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.groceries)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(foodEstimateDifference)}`}>{formatMonthlyDifference(foodEstimateDifference)}</td>
+										</tr>
+										<tr className="border-b border-secondary/20">
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Transportation</th>
+											<td className="py-3 px-4 text-text-primary">{transportationEstimate == null ? "Unavailable" : `$${transportationEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.transportation)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(transportationEstimateDifference)}`}>{formatMonthlyDifference(transportationEstimateDifference)}</td>
+										</tr>
+										<tr className="border-b border-secondary/20">
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Healthcare</th>
+											<td className="py-3 px-4 text-text-primary">{healthcareEstimate == null ? "Unavailable" : `$${healthcareEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.healthcare)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(healthcareEstimateDifference)}`}>{formatMonthlyDifference(healthcareEstimateDifference)}</td>
+										</tr>
+										<tr className="border-b border-secondary/20">
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Childcare</th>
+											<td className="py-3 px-4 text-text-primary">{childcareEstimate == null ? "Unavailable" : `$${childcareEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.childcare)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(childcareEstimateDifference)}`}>{formatMonthlyDifference(childcareEstimateDifference)}</td>
+										</tr>
+										<tr className="border-b border-secondary/20">
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Taxes</th>
+											<td className="py-3 px-4 text-text-primary">{taxesEstimate == null ? "Unavailable" : `$${taxesEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.taxes)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(taxesEstimateDifference)}`}>{formatMonthlyDifference(taxesEstimateDifference)}</td>
+										</tr>
+										<tr>
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Other necessities</th>
+											<td className="py-3 px-4 text-text-primary">{otherNecessitiesEstimate == null ? "Unavailable" : `$${otherNecessitiesEstimate.toLocaleString()} / month`}</td>
+											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.otherExpenses)}</td>
+											<td className={`py-3 pl-4 text-text-secondary ${costColor(otherNecessitiesEstimateDifference)}`}>{formatMonthlyDifference(otherNecessitiesEstimateDifference)}</td>
+										</tr>
+									</tbody>
+									<tfoot>
+										<tr className="border-t-2 border-secondary/40">
+											<th scope="row" className="py-3 pr-4 font-semibold text-text-primary">Total</th>
+											<td className="py-3 pl-4 font-semibold text-text-primary">
+												{benchmarkTotal == null ? "Unavailable" : `$${benchmarkTotal.toLocaleString()} / month`}
+											</td>
+											<td className="py-3 px-4 font-semibold text-text-primary">
+												${budgetInputTotal.toLocaleString()} / month
+												{hasIncompleteBudgetInputs && (
+													<span className="ml-1 text-xs font-normal text-text-secondary">(entered fields only)</span>
+												)}
+											</td>
+											<td className={`py-3 pl-4 font-semibold text-text-primary ${costColor(totalEstimateDifference)}`}>{formatMonthlyDifference(totalEstimateDifference)}</td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					)}
+			</div>
 		</main>
 	);
 }
