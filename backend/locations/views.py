@@ -358,17 +358,47 @@ def metro_scores(request):
             scores_by_metro[geoid] = []
         scores_by_metro[geoid].append(c["score"])
 
+    metro_names = {}
+    for row in City.objects.filter(metro_ID__in=scores_by_metro.keys()).values("metro_ID", "name", "state"):
+        metro_names[row["metro_ID"]] = f"{row['name']}, {row['state']}"
+
+
     # summarize each metro
     metros = {}
     for geoid, scores in scores_by_metro.items():
         metros[geoid] = {
+            "name": metro_names.get(geoid),
             "avg": round(sum(scores) / len(scores)),
             "min": min(scores),
             "max": max(scores),
             "count": len(scores),
         }
 
+
+    # the same metros as a list, so we can rank them
+    remaining = []
+    for geoid, metro in metros.items():
+        remaining.append({
+            "geoid": geoid,
+            "name": metro["name"],
+            "avg": metro["avg"],
+            "count": metro["count"],
+        })
+
+    # rank them best first, same loop as city_metro_map
+    ranked_metros = []
+    while remaining:
+        best = remaining[0]
+        for m in remaining:
+            if m["avg"] > best["avg"]:
+                best = m
+
+        ranked_metros.append(best)
+        remaining.remove(best)
+
+
     return Response({
         "household": household,
         "metros": metros,
+        "ranked_metros": ranked_metros,
     })

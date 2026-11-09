@@ -1,4 +1,5 @@
 import HeatMap from "../components/HeatMap.jsx"
+import TopCitiesNational from "../components/TopCitiesNational.jsx";
 import {BuildingComplexPlus, MapPinned, MoveLeft, MoveRight} from "lucide-react";
 import {useState} from "react";
 
@@ -58,14 +59,8 @@ function Browse() {
                 )}
             </div>
 
-            <div className="col-span-1 rounded-xl border border-border bg-white p-6">
-                <span className="flex items-baseline gap-2">
-                <BuildingComplexPlus  className="translate-y-1 text-text-primary" />
-                <h3 className="mb-1">Cities for You</h3>
-                </span>
-                    <p className=" text-xs ">
-                        Here are our picks for you, based on your preferences, salary, and spending habits.
-                    </p>
+            <div className="col-span-1 ">
+                <TopCitiesNational  metroId={metroId}/>
             </div>
         </div>
     )
