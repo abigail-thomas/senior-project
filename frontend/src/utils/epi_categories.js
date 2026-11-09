@@ -1,5 +1,5 @@
 export const categories = [
-    { key: "housing", label: "Rent", color: "bg-housing" },
+    { key: "housing", label: "Rent/Housing", color: "bg-housing" },
     { key: "food", label: "Food & Groceries", color: "bg-food" },
     { key: "transportation", label: "Gas & Auto", color: "bg-transport" },
     { key: "healthcare", label: "Healthcare", color: "bg-health" },

@@ -61,10 +61,10 @@ class Command(BaseCommand):
         # result: {place_id: (median_rent, median_income)}
         census = {
             row["place_id"]:
-            (row["median_rent"], row["median_income"])
+            (row["median_rent"], row["housing_costs"], row["median_income"])
 
             for row in CensusCost.objects.filter(year=census_year).values(
-                "place_id", "median_rent", "median_income"
+                "place_id", "median_rent", "housing_costs", "median_income"
             )
         }
 
@@ -91,8 +91,12 @@ class Command(BaseCommand):
             fips = place["county_fips"]
 
             # look up this city's Census numbers (None, None if it has no Census row)
-            median_rent, median_income = census.get(place_id, (None, None))
-            if not median_rent:
+            median_rent, housing_costs, median_income = census.get(place_id, (None, None, None))
+            if median_rent:
+                monthly_housing = median_rent
+            elif housing_costs:
+                monthly_housing = housing_costs
+            else:
                 skipped["no_census_rent"] += 1
                 continue
 
@@ -114,7 +118,7 @@ class Command(BaseCommand):
                 epi_total, epi_housing = epi_row
 
                 # the formula: swap EPI housing for scaled Census rent
-                annual_rent = scaled_annual_rent(median_rent, epi_housing, base_housing)
+                annual_rent = scaled_annual_rent(monthly_housing, epi_housing, base_housing)
                 budget = adjusted_budget(epi_total, epi_housing, annual_rent)
                 if budget <= 0:
                     skipped["bad_budget"] += 1
