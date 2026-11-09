@@ -171,13 +171,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                                     className=" flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
                                     hover:bg-gray-50 hover:text-text-primary transition " >
                                     <User size={17} /> Profile </Link>
-                            {/* Settings */}
-                                <Link
-                                    to="/settings"
-                                    onClick={() => setIsDropdownOpen(false)}
-                                    className=" flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
-                                    hover:bg-gray-50 hover:text-text-primary transition " >
-                                    <Settings size={17} /> Settings </Link>
+
                             {/* Divider */} <div className="my-1 border-t border-gray-100" />
                             {/* Sign out */}
                                     <button onClick={handleSignOut}
@@ -207,7 +201,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
                 </button>
                 {isMobileOpen && (
-                    <div className="md:hidden absolute inset-x-0 top-full z-50 border-b bg-white shadow-lg px-4 pt-2 pb-4 space-y-1">
+                    <div className="md:hidden absolute inset-x-0 top-full z-5000 border-b bg-white shadow-lg px-4 pt-2 pb-4 space-y-1">
                         <Link to="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><House size={18} /> Home</Link>
 
                         {isAuthenticated ? (
@@ -215,7 +209,6 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                                 <Link to="/browse" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><MapPinned size={18} /> Browse</Link>
                                 <Link to="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><LayoutDashboard size={18} /> Dashboard</Link>
                                 <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><User size={18} /> Profile</Link>
-                                <Link to="/settings" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><Settings size={18} /> Settings</Link>
                                 <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50 hover:text-red-500"><LogOut size={18} /> Sign Out</button>
                             </>
                         ) : (

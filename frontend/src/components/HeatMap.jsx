@@ -6,7 +6,7 @@ import L from "leaflet"; // only used to calculate the map's zoom area
 // leaflet is an open-source JS library for building interactive maps btw
 import { MoveRight} from "lucide-react";
 import MapLegend from "./MapLegend.jsx";
-
+import Loader from "./Loader.jsx";
 
 const CITY_URL = "http://localhost:8000/api/map/city/";
 const METRO_URL = "http://localhost:8000/api/map/metro-scores/";
@@ -35,7 +35,7 @@ function LockToMetro({ bounds }) {
             animate: false,                  // jump there instantly so getZoom() below is correct
         });
         map.setMinZoom(map.getZoom());       // can't zoom out past the metro
-        map.setMaxZoom(map.getZoom() + 2);       // can't zoom in too far ( + 2 means it can go 2 zooms in past the default level)
+        map.setMaxZoom(map.getZoom() + 4);       // can't zoom in too far ( + 2 means it can go 2 zooms in past the default level)
         map.setMaxBounds(map.getBounds());   // can't drag outside the starting view
     }, [map]);
 
@@ -51,6 +51,9 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
     const [error, setError] = useState(null);
 
     const navigate = useNavigate(); // lets the popup button switch pages without a full reload
+
+    // for the loading animation -- add credit in the readme
+    let [loading, setLoading] = useState(true);
 
     // code that runs after the components appears on the page
     useEffect(() => {
@@ -169,10 +172,16 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
                     setError(err.message);
                 }
             }
+            finally {
+                if (!ignore) {
+                    setLoading(false);
+                }
+            }
         }
         // clear out the previous city's map
         setMapData(null);
         setShapes(null);
+        setLoading(true);
         setError(null);
 
         //
@@ -191,17 +200,25 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
         return null;
     }
 
-    // something failed while loading -> show the error message
+    // something failed while loading
     if (error) {
-        return <p>{error}</p>;
+        return (
+            <div className="flex items-center justify-center" style={{ height: height }}>
+                <p>{error}</p>
+            </div>
+        );
+        }
+
+    // loading
+    if (loading || !mapData || !shapes) {
+        return (
+            <div className="flex items-center justify-center" style={{ height: height }}>
+                <Loader />
+            </div>
+        );
     }
 
-    // still waiting on Django or the shape files
-    if (!mapData || !shapes) {
-        return <p>Loading map…</p>;
-    }
-
-    // loaded, but no shapes matched (ex: a state we haven't added a file for yet)
+    // loaded but no shapes matched
     if (shapes.features.length === 0) {
         return <p>Map shapes for this area aren't available yet.</p>;
     }
@@ -240,7 +257,7 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
         let fillOpacity = 0.65;
         if (shape.properties.GEOID === selectedId) {
             fillOpacity = 0.9;
-            borderWidth = 1.5;
+            borderWidth = 2;
         }
 
         return {

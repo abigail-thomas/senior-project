@@ -38,6 +38,10 @@ function HometownScore( {results} ) {
         if (here > home) {
             // city you searched is good for you
             if (here >= 70) {
+                if (here>=90) {
+                    return `
+                    Your income goes further in ${cityName} than it does at home and fits your preferences very well. Consider adding ${cityName} to your favorites.`;
+                }
                 return `
                     Your income goes further in ${cityName} than it does at home.`;
             }
