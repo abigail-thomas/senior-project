@@ -4,7 +4,7 @@ import { getCityCosts } from "../utils/api";
 import useFavorites from "../hooks/useFavorites";
 
 import Loader from "../components/Loader.jsx";
-import { MapPin, Star } from "lucide-react";
+import { MapPin, Heart } from "lucide-react";
 
 import ReviewsTab from "../components/ReviewsTab.jsx";
 import OverviewTab from "../components/OverviewTab.jsx";
@@ -127,9 +127,9 @@ function ViewDetails() {
                                 ? "Toggle favorite city"
                                 : "Sign in to save favorite cities"
                         }
-                        className="shrink-0 rounded-full p-3 text-warning transition hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        className="shrink-0 rounded-full p-3 text-[#EF4444] transition hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                     >
-                        <Star
+                        <Heart
                             size={25}
                             fill={isFavorite ? "currentColor" : "none"}
                             aria-hidden="true"

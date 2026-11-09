@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { MessageSquare, Trash2 } from "lucide-react";
+import { MessageSquare, Trash2, Star } from "lucide-react";
 import { reviewRequest } from "../utils/api";
+
+function Stars({ rating }) {
+    return <span className="inline-flex gap-1 text-amber-500" role="img" aria-label={`${rating} out of 5 stars`}>
+        {[1, 2, 3, 4, 5].map(n => <Star key={n} size={18} fill={n <= rating ? "currentColor" : "none"} aria-hidden="true" />)}
+    </span>;
+}
 
 export default function ReviewsTab({ placeId, cityName }) {
     const [data, setData] = useState({ results: [], count: 0, has_next: false });
+    const [rating, setRating] = useState(0);
+    const [ratingFilter, setRatingFilter] = useState("");
+    const [sort, setSort] = useState("newest");
     const [page, setPage] = useState(1);
     const [version, setVersion] = useState(0);
     const [body, setBody] = useState("");
@@ -20,7 +29,11 @@ export default function ReviewsTab({ placeId, cityName }) {
             setLoading(true);
             setError("");
             try {
-                setData(await reviewRequest(placeId, { page, signal: controller.signal }));
+                const result = await reviewRequest(placeId, { page, sort, ratingFilter, signal: controller.signal });
+                if (!controller.signal.aborted) {
+                    setData(result);
+                    setPage(result.page);
+                }
             } catch (e) {
                 if (!controller.signal.aborted) setError(e.message);
             } finally {
@@ -29,7 +42,7 @@ export default function ReviewsTab({ placeId, cityName }) {
         }
         load();
         return () => controller.abort();
-    }, [placeId, page, version, token]);
+    }, [placeId, page, version, token, sort, ratingFilter]);
 
     async function submit(event) {
         event.preventDefault();
@@ -37,8 +50,9 @@ export default function ReviewsTab({ placeId, cityName }) {
         setError("");
         setNotice("");
         try {
-            await reviewRequest(placeId, { method: "POST", body: body.trim() });
+            await reviewRequest(placeId, { method: "POST", body: body.trim(), rating });
             setBody("");
+            setRating(0);
             setPage(1);
             setVersion(v => v + 1);
             setNotice("Your review has been posted.");
@@ -63,21 +77,35 @@ export default function ReviewsTab({ placeId, cityName }) {
     return (
         <section className="space-y-6" aria-label={`Reviews of ${cityName}`}>
             <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                     <MessageSquare className="text-primary" aria-hidden="true" />
                     <h2 className="text-2xl!">Life in {cityName}</h2>
+                    {!loading && <span className="inline-flex items-center gap-2 rounded-full bg-bg px-3 py-2 text-sm">
+                        <Star size={18} className="text-amber-500" fill="currentColor" aria-hidden="true" />
+                        {data.average_rating == null ? "No ratings yet" : <><strong>{Number(data.average_rating).toFixed(1)} / 5</strong><span className="text-text-secondary">({data.rating_count} {data.rating_count === 1 ? "rating" : "ratings"})</span></>}
+                    </span>}
                 </div>
                 <p className="mt-2 text-text-secondary">Share your experience with housing, local costs, neighborhoods, and everyday life.</p>
                 {token ? (
                     <form onSubmit={submit} className="mt-6 space-y-3">
-                        <label htmlFor="city-review" className="block font-medium">Write a review</label>
+                        <fieldset disabled={pending}>
+                            <legend className="mb-2 font-medium">Your rating (required)</legend>
+                            <div className="flex items-center gap-2">
+                                {[1, 2, 3, 4, 5].map(n => <label key={n} className="cursor-pointer rounded-lg p-1 hover:bg-bg focus-within:outline-2 focus-within:outline-primary">
+                                    <input type="radio" name="rating" value={n} checked={rating === n} onChange={() => setRating(n)} required className="sr-only" aria-label={`${n} ${n === 1 ? "star" : "stars"}`} />
+                                    <Star size={28} className="text-amber-500" fill={n <= rating ? "currentColor" : "none"} aria-hidden="true" />
+                                </label>)}
+                                <span className="text-sm text-text-secondary">{rating ? `${rating} / 5` : "Select 1–5 stars"}</span>
+                            </div>
+                        </fieldset>
+                        <label htmlFor="city-review" className="block font-medium">Write a review (required)</label>
                         <textarea id="city-review" value={body} onChange={e => setBody(e.target.value)}
                             required maxLength={2000} rows={5} disabled={pending}
                             placeholder="What should someone know before moving here?"
                             className="w-full resize-y rounded-xl border border-border bg-bg p-4 focus:outline-2 focus:outline-primary" />
                         <div className="flex items-center justify-between gap-4">
                             <span className="text-sm text-text-secondary">{body.length}/2,000 characters · Posted publicly with your username</span>
-                            <button type="submit" disabled={pending || !body.trim()} className="btn shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
+                            <button type="submit" disabled={pending || !body.trim() || !rating} className="btn shrink-0 disabled:opacity-50 disabled:cursor-not-allowed">
                                 {pending ? "Saving..." : "Post review"}
                             </button>
                         </div>
@@ -89,9 +117,24 @@ export default function ReviewsTab({ placeId, cityName }) {
             <p role="status" className="text-success!">{notice}</p>
             {error && <div role="alert" className="text-danger!">{error} <button type="button" onClick={() => setVersion(v => v + 1)} className="underline cursor-pointer">Refresh reviews</button></div>}
             <div aria-busy={loading} className="space-y-4">
-                <h3 className="text-xl!">Community reviews {!loading && `(${data.count})`}</h3>
+                <div className="flex flex-wrap items-center justify-between gap-4">
+                    <h3 className="text-xl!">Community reviews {!loading && `(${data.count})`}</h3>
+                    <div className="flex flex-wrap gap-3">
+                        <label className="text-sm">Rating
+                            <select value={ratingFilter} disabled={pending} onChange={e => { setRatingFilter(e.target.value); setPage(1); }} className="ml-2 rounded-lg border border-border bg-white p-2">
+                                <option value="">All ratings</option>
+                                {[5, 4, 3, 2, 1].map(n => <option key={n} value={n}>{n} {n === 1 ? "star" : "stars"}</option>)}
+                            </select>
+                        </label>
+                        <label className="text-sm">Sort by
+                            <select value={sort} disabled={pending} onChange={e => { setSort(e.target.value); setPage(1); }} className="ml-2 rounded-lg border border-border bg-white p-2">
+                                <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+                            </select>
+                        </label>
+                    </div>
+                </div>
                 {loading ? <p role="status">Loading reviews...</p> : error && !data.results.length ? null : data.results.length === 0 ? (
-                    <p className="rounded-2xl border border-border bg-white p-8 text-text-secondary">No reviews yet. Be the first to share your experience in {cityName}.</p>
+                    <p className="rounded-2xl border border-border bg-white p-8 text-text-secondary">{ratingFilter ? "No reviews match this rating." : `No reviews yet. Be the first to share your experience in ${cityName}.`}</p>
                 ) : data.results.map(review => (
                     <article key={review.id} className="rounded-2xl border border-border bg-white p-6">
                         <div className="flex items-start justify-between gap-4">
@@ -100,12 +143,13 @@ export default function ReviewsTab({ placeId, cityName }) {
                             </div>
                             {review.is_owner && <button type="button" disabled={pending} onClick={() => remove(review.id)} aria-label="Delete your review" className="flex items-center gap-1 text-sm text-danger! cursor-pointer disabled:opacity-50"><Trash2 size={16} aria-hidden="true" /> Delete</button>}
                         </div>
+                        <div className="mt-3">{review.rating == null ? <span className="text-sm text-text-secondary">Not rated</span> : <Stars rating={review.rating} />}</div>
                         <p className="mt-4 whitespace-pre-wrap break-words">{review.body}</p>
                     </article>
                 ))}
-                {!loading && (page > 1 || data.has_next) && <div className="flex items-center justify-center gap-4">
+                {!loading && !error && data.count > 0 && <div className="flex items-center justify-center gap-4">
                     <button type="button" disabled={page === 1 || pending} onClick={() => setPage(p => p - 1)} className="btn disabled:opacity-50">Previous</button>
-                    <span>Page {page}</span>
+                    <span role="status" className="text-sm text-text-secondary">Showing {data.range_start}–{data.range_end} of {data.count} reviews</span>
                     <button type="button" disabled={!data.has_next || pending} onClick={() => setPage(p => p + 1)} className="btn disabled:opacity-50">Next</button>
                 </div>}
             </div>

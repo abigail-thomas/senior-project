@@ -1,3 +1,4 @@
+from django.db.models import Avg, Count, F
 from django.shortcuts import get_object_or_404
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
@@ -11,6 +12,7 @@ def serialize_review(review, user):
         "id": review.pk,
         "username": review.author.username,
         "body": review.body,
+        "rating": review.rating,
         "created_at": review.created_at.isoformat(),
         "is_owner": user.is_authenticated and review.author_id == user.pk,
     }
@@ -25,19 +27,43 @@ def city_reviews(request, place_id):
         body = request.data.get("body")
         if not isinstance(body, str) or not body.strip() or len(body.strip()) > 2000:
             return Response({"error": "Write a review between 1 and 2,000 characters."}, status=400)
-        review = CityReview.objects.create(city=city, author=request.user, body=body.strip())
+        rating = request.data.get("rating")
+        if type(rating) is not int or not 1 <= rating <= 5:
+            return Response({"error": "Choose a whole-star rating from 1 to 5."}, status=400)
+        review = CityReview.objects.create(city=city, author=request.user, body=body.strip(), rating=rating)
         return Response(serialize_review(review, request.user), status=201)
     try:
         page = max(1, int(request.query_params.get("page", 1)))
     except (TypeError, ValueError):
         return Response({"error": "Invalid page number."}, status=400)
     reviews = city.reviews.select_related("author")
+    summary = reviews.aggregate(average_rating=Avg("rating"), rating_count=Count("rating"))
+    rating_filter = request.query_params.get("rating", "")
+    if rating_filter:
+        if rating_filter not in {"1", "2", "3", "4", "5"}:
+            return Response({"error": "Invalid rating filter."}, status=400)
+        reviews = reviews.filter(rating=int(rating_filter))
+    sort = request.query_params.get("sort", "newest")
+    ordering = {
+        "newest": ["-created_at", "-id"],
+        "oldest": ["created_at", "id"],
+        "highest": [F("rating").desc(nulls_last=True), "-created_at", "-id"],
+        "lowest": [F("rating").asc(nulls_last=True), "-created_at", "-id"],
+    }
+    if sort not in ordering:
+        return Response({"error": "Invalid review sort."}, status=400)
+    reviews = reviews.order_by(*ordering[sort])
     count = reviews.count()
+    page = min(page, max(1, (count + 9) // 10))
     start = (page - 1) * 10
     return Response({
         "results": [serialize_review(r, request.user) for r in reviews[start:start + 10]],
         "count": count,
+        "page": page,
+        "range_start": start + 1 if count else 0,
+        "range_end": min(start + 10, count),
         "has_next": start + 10 < count,
+        **summary,
     })
 
 

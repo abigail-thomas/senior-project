@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { MoveRight, Star } from 'lucide-react';
+import { MoveRight, Heart } from 'lucide-react';
 import { formatRPP, formatDollar, formatPercent } from '../utils/formatters';
 
 function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, favoriteTitle }) {
@@ -14,8 +14,8 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                     aria-pressed={isFavorite}
                     aria-label={`${isFavorite ? 'Remove' : 'Add'} ${results.location.city} ${isFavorite ? 'from' : 'to'} favorites`}
                     title={favoriteTitle}
-                    className="rounded-full p-3 text-warning transition hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
-                    <Star size={25} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
+                    className="rounded-full p-3 text-[#EF4444] transition hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                    <Heart size={25} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
                 </button>
             </div>
 

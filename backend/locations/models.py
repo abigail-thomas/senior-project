@@ -177,8 +177,10 @@ python manage.py migrate
 class CityReview(models.Model):
     city = models.ForeignKey(City, on_delete=models.CASCADE, related_name="reviews")
     author = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="city_reviews")
+    rating = models.PositiveSmallIntegerField(null=True, blank=True, choices=[(n, str(n)) for n in range(1, 6)])
     body = models.TextField(max_length=2000)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         ordering = ["-created_at", "-id"]
+        constraints = [models.CheckConstraint(condition=models.Q(rating__isnull=True) | models.Q(rating__gte=1, rating__lte=5), name="city_review_rating_range")]
