@@ -88,10 +88,10 @@ function OverviewTab() {
         <div className="">
 
 
-            <div className="mx-auto grid max-w-7xl gap-4 xl:grid-cols-3">
+            <div className="mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 sm:grid-cols-2">
 
                 {/* main column */}
-                <div className="grid gap-4 xl:col-span-2">
+                <div className="grid min-w-0 gap-4 lg:col-span-2">
 
                     <CityBreakdown breakdown={results.breakdown} />
 
@@ -126,7 +126,7 @@ function OverviewTab() {
                                 </span>
                             </div>
 
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                            <div className="flex items-baseline justify-between  pb-2">
                                 <span className="text-sm text-text-secondary">
                                     Median home value
                                 </span>
@@ -137,7 +137,7 @@ function OverviewTab() {
                                 </span>
                             </div>
 
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
+                            <div className="flex items-baseline justify-between pb-2">
                                 <span className="text-sm text-text-secondary">
                                     Rent as % of income
                                 </span>
@@ -161,7 +161,7 @@ function OverviewTab() {
                 </div>
 
                 {/* sidebar */}
-                <div className="grid  gap-4">
+                <div className="grid gap-4">
 
                     <div className="rounded-xl border border-border bg-white px-6 pt-6 ">
                         <span className="flex items-baseline gap-2">

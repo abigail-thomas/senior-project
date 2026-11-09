@@ -1,8 +1,9 @@
-import { BarChart3, Banknote, Building2 } from "lucide-react";
+import { BarChart3, BanknoteArrowUp, Building2, MapPinCheck, UserStar } from "lucide-react";
 
 function Features() {
     return (
-        <div id="features" className=" mx-auto max-w-6xl py-20">
+        <div className="bg-white border-t border-border py-10">
+            <div id="features" className=" mx-auto max-w-6xl py-20">
 
                 <h2 className="">Features</h2>
                 <p className="mt-2">
@@ -10,25 +11,27 @@ function Features() {
                 </p>
 
 
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-                <div className="card scale border p-6 cursor-default">
-                    <Building2 className="h-6 w-6 icon " />
-                    <h3 className="mt-4">Every U.S. City and Town</h3>
-                    <p className="mt-2 text-sm">Over 32,000 places, including the small towns and unincorporated communities most tools leave out.</p>
-                </div>
-                <div className="card scale border p-6 cursor-default">
-                    <Banknote className="h-6 w-6 icon " />
-                    <h3 className="mt-4">Housing & Income</h3>
-                    <p className="mt-2 text-sm">Median rent, monthly housing costs, home values, and household income pulled straight from official Census data.</p>
-                </div>
-                <div className="card scale border p-6 cursor-default">
-                    <BarChart3 className="h-6 w-6 icon " />
-                    <h3 className="mt-4">Know What You Can Afford</h3>
-                    <p className="mt-2 text-sm">See what share of local income goes to rent, so you can tell whether a city is cheap or just low-paying.</p>
-                </div>
+                <div className="mt-8 grid gap-6 md:grid-cols-3">
+                    <div className="card scale border p-6 cursor-defaul">
+                        <MapPinCheck className="h-6 w-6 icon " />
+                        <h3 className="mt-4">Complete U.S. Coverage</h3>
+                        <p className="mt-2 text-sm">Over 32,000 places, including the small towns and unincorporated communities most tools leave out.</p>
+                    </div>
+                    <div className="card scale border p-6 cursor-default">
+                        <UserStar className="h-6 w-6 icon " />
+                        <h3 className="mt-4">Personalized Data</h3>
+                        <p className="mt-2 text-sm">See how your annual salary fits different cities based on your household size, spending habits, and more.</p>
+                    </div>
+                    <div className="card scale border p-6 cursor-default">
+                        <BanknoteArrowUp className="h-6 w-6 icon " />
+                        <h3 className="mt-4">Built-in Budgeting</h3>
+                        <p className="mt-2 text-sm">See recommended budgets per city, as well as helpful saving & expenses tracking.</p>
+                    </div>
 
+                </div>
             </div>
         </div>
+
     );
 }
 
