@@ -104,11 +104,7 @@ function ViewDetails() {
                             </h1>
                         </div>
 
-                        <p className="mt-2 pl-8 text-sm text-text-secondary">
-                            {results.breakdown?.county?.name}
-                            {results.location.metro &&
-                                ` - ${results.location.metro} metro`}
-                        </p>
+
                     </div>
 
                     <div className="flex justify-center items-center gap-2">

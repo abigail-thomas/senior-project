@@ -57,7 +57,7 @@ function HometownCompare({ results }) {
                     to="/budget"
                     className="group mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary whitespace-nowrap"
                 >
-                    Start a budget
+                    Start Budgeting
                     <MoveRight className="h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                 </Link>
 
