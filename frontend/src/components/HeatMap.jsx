@@ -44,7 +44,7 @@ function LockToMetro({ bounds }) {
 
 //  pass in level, ids, and the click so we can move from metro level to city level reusing code instead of two whole components
 // set the size so the maps stay the same size even on different pages
-function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "450px" }) {
+function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "450px", showMetroName = true }) {
 
     const [mapData, setMapData] = useState(null);
     const [shapes, setShapes] = useState(null);
@@ -325,7 +325,7 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
                             map.closePopup();
 
                             // when the fly-in animation finishes, tell the page which metro was picked
-                            map.once("moveend", () => onMetroClick(geoid));
+                            map.once("moveend", () => onMetroClick(geoid, name));
 
                             // animate the map to fit this metro's outline
                             map.flyToBounds(layer.getBounds(), { duration: 0.8 });
@@ -394,8 +394,8 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "45
 
     return (
         <div>
-            {mapData.metro && (
-                <p className="mt-1 text-xs mb-5">
+            {showMetroName && mapData.metro && (
+                <p className="mt-1 text-xs !mb-5">
                     {mapData.metro.name} {mapData.metro.is_metro ? "Metro Area" : "Micro Area"}
                 </p>
             )}
