@@ -79,7 +79,7 @@ function TopCities( {placeId} ) {
                 ${
                     data.top_cities[0].score < 50 ? `text-danger` : 
                     data.top_cities[0].score > 69 ? `text-success` :
-                    `text-amber`
+                    `text-warning`
                 }`}>{data.top_cities[0].score}
 
                     <button

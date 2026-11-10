@@ -12,7 +12,7 @@ import ViewDetails from "./pages/ViewDetails.jsx";
 import Footer from './components/Footer.jsx'
 import BudgetPage from './pages/BudgetPage.jsx'
 import Browse from './pages/Browse.jsx'
-
+import CompareCities from './pages/CompareCities.jsx'
 
 function App() {
   const [isAuthenticated, setIsAuthenticated] = useState(
@@ -39,8 +39,9 @@ function App() {
           <Route path="/budget" element={isAuthenticated ? <BudgetPage  /> : <AuthPage setIsAuthenticated={setIsAuthenticated} />} />
           <Route path="/browse" element={isAuthenticated ? <Browse  /> : <AuthPage setIsAuthenticated={setIsAuthenticated} />} />
           <Route path="/dashboard" element={isAuthenticated ? <DashboardPage username={displayName} /> : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />} />
+          <Route path="/compare" element={isAuthenticated ? <CompareCities  /> : <AuthPage setIsAuthenticated={setIsAuthenticated}  />} />
 
-        <Route
+          <Route
             path="/auth"
             element={
                 <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />

@@ -99,7 +99,7 @@ function ViewDetails() {
                                 className="mt-1.5 h-6 w-6 shrink-0"
                                 aria-hidden="true"
                             />
-                            <h1 className="min-w-0 break-words text-3xl! sm:text-4xl!">
+                            <h1 className="min-w-0 break-words text-3xl!">
                                 {results.location.city}, {results.location.state}
                             </h1>
                         </div>

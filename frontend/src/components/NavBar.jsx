@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { Component, User, Settings, LogOut, ChevronDown, Menu, X, House, LayoutDashboard , MapPinned} from "lucide-react";
+import { Component, User, Settings, LogOut, ChevronDown, Menu, X, House, LayoutDashboard , MapPinned, Scale} from "lucide-react";
 
 function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) {
     const navigate = useNavigate();
@@ -127,6 +127,14 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                             Dashboard
                         </a>
                     )}
+                    {isAuthenticated && (
+                        <a
+                            className="link"
+                            href="/compare"
+                        >
+                            Compare Cities
+                        </a>
+                    )}
 
                     {isAuthenticated && (
                         <a
@@ -208,6 +216,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                             <>
                                 <Link to="/browse" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><MapPinned size={18} /> Browse</Link>
                                 <Link to="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><LayoutDashboard size={18} /> Dashboard</Link>
+                                <Link to="/compare" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><Scale size={18} /> Compare Cities</Link>
                                 <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50"><User size={18} /> Profile</Link>
                                 <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-md px-3 py-2.5 text-text-secondary hover:bg-gray-50 hover:text-red-500"><LogOut size={18} /> Sign Out</button>
                             </>
