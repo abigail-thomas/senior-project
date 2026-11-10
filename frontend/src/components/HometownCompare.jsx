@@ -54,10 +54,10 @@ function HometownCompare({ results }) {
 
 
                 <Link
-                    to="/budget"
+                    to="/compare"
                     className="group mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary whitespace-nowrap"
                 >
-                    Start Budgeting
+                    Compare Other Cities
                     <MoveRight className="h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                 </Link>
 
@@ -84,7 +84,7 @@ function HometownCompare({ results }) {
                         className={`grid grid-cols-4  gap-4 border-b border-border pb-2 text-sm`}
                     >
                         <span className="flex items-center gap-2 text-text-secondary">
-                            <span className={`inline-block h-2 w-2 rounded-xl ${row.color}`}/>
+                            <span className={`inline-block h-2 w-2 rounded-xl shrink-0  ${row.color}`}/>
                             {row.label}
                         </span>
 

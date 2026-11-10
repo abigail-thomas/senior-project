@@ -86,7 +86,7 @@ function TopCities( {placeId} ) {
                         onClick={() => navigate(`/city/${data.cities_score[0].place_ID}`)}
                         type="button"
                         className="  hover:cursor-pointer ">
-                        <ExternalLink className="w-4 h-4 text-primary" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                 </span>
             </div>
@@ -105,7 +105,7 @@ function TopCities( {placeId} ) {
                         onClick={() => navigate(`/city/${data.cities_score[1].place_ID}`)}
                         type="button"
                         className="  hover:cursor-pointer ">
-                        <ExternalLink className="w-4 h-4 text-primary" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                 </span>
             </div>
@@ -125,7 +125,7 @@ function TopCities( {placeId} ) {
                             onClick={() => navigate(`/city/${data.cities_score[2].place_ID}`)}
                             type="button"
                             className="  hover:cursor-pointer ">
-                        <ExternalLink className="w-4 h-4 text-primary" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                 </span>
 
@@ -146,7 +146,7 @@ function TopCities( {placeId} ) {
                             onClick={() => navigate(`/city/${data.cities_score[3].place_ID}`)}
                             type="button"
                             className="  hover:cursor-pointer ">
-                        <ExternalLink className="w-4 h-4 text-primary" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                 </span>
                 </div>
@@ -166,7 +166,7 @@ function TopCities( {placeId} ) {
                             onClick={() => navigate(`/city/${data.cities_score[4].place_ID}`)}
                             type="button"
                             className="  hover:cursor-pointer ">
-                        <ExternalLink className="w-4 h-4 text-primary" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                     </button>
                 </span>
                 </div>

@@ -29,7 +29,7 @@ function CompareCities(){
 
         try {
             const data = await getCityCosts(placeId);
-            setResults(data);
+            //setResults(data);
             console.log("data:", data);
 
             // add to the results
@@ -70,8 +70,8 @@ function CompareCities(){
         } else {
             cards.push(
                 <div key={id} className="rounded-xl border border-border bg-white p-6">
-                    <h4 className="text-medium">{city.location.city}, {city.location.state}</h4>
-                    <span className={`text-medium
+                    <h4 className="text-medium font-semibold">{city.location.city}, {city.location.state}</h4>
+                    <span className={`text-[45px] font-bold border-b border-border
                     ${
                         city.personalScore < 50 ? `text-danger` :
                         city.personalScore >= 70 ? `text-success` :
@@ -107,21 +107,20 @@ function CompareCities(){
 
 
             </div>
-            <div className="grid xl:grid-cols-4 md:grid-cols-2 grid-rows-4 gap-4">
                 { cityIds.length > 0 && (
-                    <div className="md:col-span-1 border border-border rounded-xl bg-white">
-                        <h4 className="text-medium">
+                    <div className="grid xl:grid-cols-4 md:grid-cols-2  gap-4">
                             {cards}
-                        </h4>
 
                     </div>
                 )}
 
-            </div>
 
                 <button type="button" className="btn" onClick={() => addCity("1238250")}>
                     Test: add Lakeland
                 </button>
+            <button type="button" className="btn" onClick={() => addCity("1242575")}>
+                Test: add Maitland
+            </button>
         </div>
     )
 }

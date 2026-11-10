@@ -10,4 +10,5 @@ urlpatterns = [
     path("cities/", views.cities, name="cities"),
     path("map/city/", views.city_metro_map, name="city_metro_map"),
     path("map/metro-scores/", views.metro_scores, name="metro_scores"),
+    path("map/top-cities/", views.top_cities, name="top_cities"),
 ]

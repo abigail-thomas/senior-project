@@ -5,7 +5,7 @@ function Loader({ city }) {
         <div className="flex flex-col items-center gap-4 py-16">
             <FourSquare color="#14B8A6" size="small" text="" textColor="" />
             <p className="text-sm">
-                {city ? `Searching for ${city.name}, ${city.state}…` : "Searching cities…"}
+                {city ? `Searching for ${city.name}, ${city.state}…` : "Loading cities…"}
             </p>
         </div>
     );

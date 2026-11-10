@@ -3,67 +3,73 @@ import { useEffect, useState } from "react";
 import {Trophy, ExternalLink, MoveRight, BuildingComplexPlus} from "lucide-react";
 import {Link, useNavigate} from "react-router-dom";
 
+import Loader from "./Loader.jsx"
 
-const CITY_URL = "http://localhost:8000/api/map/city/";
-const METRO_URL = "http://localhost:8000/api/map/metro-scores/";
+//const CITY_URL = "http://localhost:8000/api/map/city/";
+//const METRO_URL = "http://localhost:8000/api/map/metro-scores/";
+// combined it
+const TOP_URL = "http://localhost:8000/api/map/top-cities/";
+
+
 
 function TopCitiesNational( {metroId, onMetroClick} ) {
     const [places, setPlaces] = useState(null);
     const [error, setError] = useState(null);
+
+    // smallest population to include 10k+ by default
+    const [minPopulation, setMinPopulation] = useState(10000);
 
     useEffect(() => {
         let ignore = false;
         const token = localStorage.getItem("authToken");
 
         async function loadList() {
+            /* what the data returns:
+            * national view/ all metros view:
+            * houshold type
+            * metros unsorted
+            *   - id, name, avg score, min score, max score, number of cities in metro
+            * ranked metros by score
+            *   - avg score, number of cities, id, name
+            * }
+            * city view
+            * scored cities list
+            *   - metro id, city name, city id, score, state
+            * household type
+            * name of city (null tho bc nothing is clicked on)
+            * metro
+            *   - metro id (again), is_metro, name of metro
+            * rank (null also bc no city selected)
+            * total ranked cities in metro
+            * state codes (example 12 for FL)
+            * then top ten cities in metro ranked by score
+            */
+            // we want to be able to filter by population prob as well so i'll add that in the view
+            // sort/filter  connected to the map, if at national view u see metros
+            // Map at national view - list: top 10 cities in the whole U.S.
+            // Map zoomed into Orlando - list: top 10 cities in the Orlando metro
+            // i'll start w score sorting tho bc thats gonna be the easiest
+
             try {
-                const list = [];
-
+                // nationally or just the open metro, plus the size filter if one is chosen
+                let url = `${TOP_URL}?min_population=${minPopulation}`;
                 if (metroId) {
-                    // metro view: the cities in this metro (the backend already ranks them)
-                    const response = await fetch(`${CITY_URL}?metro_id=${metroId}`, {
-                        headers: { Authorization: `Token ${token}` },
-                    });
-                    if (!response.ok) {
-                        throw new Error(`Couldn't load cities (${response.status})`);
-                    }
-                    const data = await response.json();
-
-                    for (let i = 0; i < data.cities_score.length; i++) {
-                        const city = data.cities_score[i];
-                        list.push({
-                            id: city.place_ID,
-                            name: city.name,
-                            score: city.score,
-                            href: `/city/${city.place_ID}`, // opens its details page
-                        });
-                    }
-                } else {
-                    // U.S. view: every metro (the backend already ranks them)
-                    const response = await fetch(METRO_URL, {
-                        headers: { Authorization: `Token ${token}` },
-                    });
-                    if (!response.ok) {
-                        throw new Error(`Couldn't load metros (${response.status})`);
-                    }
-                    const data = await response.json();
-                    console.log("rank data:", data);
-
-
-                    for (let i = 0; i < data.ranked_metros.length; i++) {
-                        const metro = data.ranked_metros[i];
-                        list.push({
-                            id: metro.geoid,
-                            name: metro.name,
-                            score: metro.avg,
-                            detail: `${metro.count} cities`,
-                            onClick: () => onMetroClick(metro.geoid, metro.name), // opens it on the map
-                        });
-                    }
+                    url = `${TOP_URL}?metro_id=${metroId}`;
                 }
 
+                const response = await fetch(url, {
+                    headers: { Authorization: `Token ${token}` },
+                });
+                if (!response.ok) {
+                    throw new Error(`Couldn't load cities (${response.status})`);
+                }
+                const data = await response.json();
+
+                console.log(data)
+
+                // the backend already picked the top 10, best first
                 if (!ignore) {
-                    setPlaces(list);
+                    setPlaces(data.top_cities);
                 }
             } catch (err) {
                 if (!ignore) {
@@ -81,10 +87,14 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
         return () => {
             ignore = true;
         };
-    }, [metroId]);
+    }, [metroId, minPopulation]);
 
 
-
+    // the top 10 (empty while loading)
+    let topTen = [];
+    if (places) {
+        topTen = places;
+    }
 
 
     return (
@@ -99,6 +109,58 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     : "The metro areas where your income goes furthest, based on your salary and household."}
             </p>
 
+            {/* city size filter: 10,000+ to start, users can switch to any size */}
+            <div className="mt-4 flex flex-wrap gap-2">
+                <button type="button" onClick={() => setMinPopulation(10000)}
+                        className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium ${minPopulation === 10000 ? "border-primary bg-primary text-white" : "border-border text-text-secondary hover:bg-bg"}`}>
+                    10,000+ residents
+                </button>
+                <button type="button" onClick={() => setMinPopulation(0)}
+                        className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium ${minPopulation === 0 ? "border-primary bg-primary text-white" : "border-border text-text-secondary hover:bg-bg"}`}>
+                    Any size
+                </button>
+            </div>
+
+            {/* something went wrong */}
+            {error && <p className="py-4 text-center text-xs text-danger">{error}</p>}
+
+            {/* still loading */}
+            {!error && !places && (
+                <div className="flex justify-center py-8">
+                    <Loader />
+                </div>
+            )}
+
+            {/* nothing this size here */}
+            {places && places.length === 0 && (
+                <p className="py-4 text-center text-xs text-text-secondary">
+                    No cities this size here. Try “Any size.”
+                </p>
+            )}
+
+
+
+
+            {/* row 1 */}
+            {topTen[0] && (
+                <Link to={`/city/${topTen[0].place_ID}`}
+                      className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                        <span className="min-w-0">
+                            <span className="block truncate">1. {topTen[0].name}, {topTen[0].state}</span>
+                            <span className="block truncate text-xs text-text-secondary">
+                                {topTen[0].metro_name ? `${topTen[0].metro_name} area` : "Outside a metro area"}
+                            </span>
+                        </span>
+                    <span className="flex shrink-0 items-center gap-2">
+                            <span className={`font-medium ${
+                                topTen[0].score < 50 ? "text-danger" :
+                                    topTen[0].score >= 70 ? "text-success" :
+                                        "text-warning"
+                            }`}>{topTen[0].score}</span>
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                        </span>
+                </Link>
+            )}
         </div>
     )
 }

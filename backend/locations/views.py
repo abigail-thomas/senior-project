@@ -207,6 +207,13 @@ def score_cities(places, household, salary):
         budget_amount = budget_row.adjusted_budget
         budgets[city_id] = budget_amount
 
+    populations = {}
+    for census_row in CensusCost.objects.filter(
+        place__in=places,
+        year=scoring.CENSUS_YEAR,
+    ).values("place_id", "population"):
+        populations[census_row["place_id"]] = census_row["population"]
+
     # calculate and store the user's score for each city
     cities = []
     city_score = None # for ranking later
@@ -221,9 +228,12 @@ def score_cities(places, household, salary):
             "place_ID": place["place_ID"],
             "name": place["name"],
             "state": place["state"],
-             # which metro it's in, for metro averages
+            # which metro it's in, for metro averages
             "metro_geoid": place["metro_area__metro_ID"],
             "score": score,
+            # the exact ratio (not capped at 100), for ranking cities that tie at 100
+            "coverage": round(salary / budget, 3),
+            "population": populations.get(place["id"]),
         })
 
     return cities
@@ -299,7 +309,7 @@ def city_metro_map(request):
         sorted_cities.append(best)
         remaining.remove(best)
 
-    top_cities = sorted_cities[:5] # just top 3 -> maybe change to top 5 or 10 idk
+    top_cities = sorted_cities[:10] # top 10
 
     state_codes = []
     for c in cities_score:
@@ -401,4 +411,97 @@ def metro_scores(request):
         "household": household,
         "metros": metros,
         "ranked_metros": ranked_metros,
+    })
+
+'''
+the top cities for the user, for the browse page's list
+nationally:    /api/map/top-cities/
+in one metro:  /api/map/top-cities/?metro_id=36740
+'''
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def top_cities(request):
+    metro_id = request.GET.get("metro_id")
+
+    # w/o this, the top cities are all just gonna be tiny obscure places
+    # so users can filter by population and see any size if they want
+    # default will be 10K+ population tho
+    min_population = request.GET.get("min_population")
+    if min_population:
+        min_population = int(min_population)
+
+
+    # get the user's personal info
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    if user_profile is None or not user_profile.salary:
+        return Response({"error": "Profile with salary required."}, status=400) # bad request
+
+    # get household size
+    household = scoring.household_code(user_profile.adults, user_profile.children)
+    # get salary
+    salary = float(user_profile.salary)
+
+    # which cities to rank: one metro's, or every city in the country
+    metro = None
+    if metro_id:
+        metro = City.objects.filter(metro_ID=metro_id).first()
+        if metro is None:
+            return Response({"error": "Metro not found"}, status=404)
+        places = City.objects.filter(metro_area=metro, place_ID__isnull=False)
+    else:
+        # place_ID__isnull=False makes sure we only get real cities, not metro rows
+        places = City.objects.filter(place_ID__isnull=False)
+
+    # score them with the shared helper
+    cities = score_cities(places, household, salary)
+    # apply the size filter, if one was chosen
+    # (places with no population data are skipped, since their size is unknown)
+    if min_population:
+        big_enough = []
+        for c in cities:
+            if c["population"] and c["population"] >= min_population:
+                big_enough.append(c)
+        cities = big_enough
+
+    # find the top 10: pick the best one left, take it out, repeat 10 times
+    # (only 10 passes, so it stays fast even with every city in the country)
+    limit = 10
+    remaining = list(cities)
+    top = []
+
+    while remaining and len(top) < limit:
+        # find the position of the best city left (highest coverage ratio)
+        best_index = 0
+        for i in range(1, len(remaining)):
+            if remaining[i]["coverage"] > remaining[best_index]["coverage"]:
+                best_index = i
+
+        # move it from remaining into top
+        top.append(remaining[best_index])
+        remaining.pop(best_index)
+
+    # each top city's metro name, so the list can show where it is
+    # (one query for just these 10 cities' metros)
+    metro_ids = []
+    for c in top:
+        if c["metro_geoid"] and c["metro_geoid"] not in metro_ids:
+            metro_ids.append(c["metro_geoid"])
+
+    metro_names = {}
+    for row in City.objects.filter(metro_ID__in=metro_ids).values("metro_ID", "name"):
+        metro_names[row["metro_ID"]] = row["name"]
+
+    for c in top:
+        c["metro_name"] = metro_names.get(c["metro_geoid"])
+
+
+    return Response({
+        "household": household,
+        "metro": {
+            "geoid": metro.metro_ID,
+            "name": metro.name,
+        } if metro else None,
+        "total": len(cities),   # how many cities were ranked, ex: "top 10 of 94"
+        "top_cities": top,
     })

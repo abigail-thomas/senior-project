@@ -52,20 +52,23 @@ function BarChart({ results }) {
                     <span className="text-xs text-text-secondary">You</span>
                 </div>
 
-                <div className="flex flex-col items-center gap-2">
+                {median && (
+                    <div className="flex flex-col items-center gap-2">
                     <span className="text-sm font-medium">
                         {formatDollar(median)}
                     </span>
 
-                    <div
-                        className="w-16 shrink-0 rounded-t bg-secondary"
-                        style={{ height: `${(median / max) * BAR_HEIGHT}px` }}
-                    />
+                        <div
+                            className="w-16 shrink-0 rounded-t bg-secondary"
+                            style={{ height: `${(median / max) * BAR_HEIGHT}px` }}
+                        />
 
-                    <span className="text-xs text-text-secondary">
+                        <span className="text-xs text-text-secondary">
                         Local median
                     </span>
-                </div>
+                    </div>
+
+                )}
 
                 <div className="flex flex-col items-center gap-2">
                     <span className="text-sm font-medium">

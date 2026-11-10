@@ -103,6 +103,7 @@ function ComparisonTab() {
                     <HometownScore results={results}/>
 
                 </div>
+
                     <BarChart results={results} />
 
                     <TopCities placeId={placeId} />
