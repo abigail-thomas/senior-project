@@ -41,6 +41,7 @@ export default function ReviewsTab({ placeId, cityName }) {
     const [notice, setNotice] = useState("");
     const [reviewToDelete, setReviewToDelete] = useState(null);
     const [deleteError, setDeleteError] = useState("");
+    const [deleteBeforePosting, setDeleteBeforePosting] = useState(false);
 
     const token = localStorage.getItem("authToken");
 
@@ -97,7 +98,13 @@ export default function ReviewsTab({ placeId, cityName }) {
             setVersion(v => v + 1);
             setNotice("Your review has been posted.");
         } catch (e) {
-            setError(e.message);
+            if (e.existingReview) {
+                setDeleteError("");
+                setDeleteBeforePosting(true);
+                setReviewToDelete(e.existingReview);
+            } else {
+                setError(e.message);
+            }
         } finally {
             setPending(false);
         }
@@ -118,12 +125,12 @@ export default function ReviewsTab({ placeId, cityName }) {
                 reviewId: id,
             });
 
-            if (data.results.length === 1 && page > 1) {
-                setPage(p => p - 1);
-            }
-
             setVersion(v => v + 1);
-            setNotice("Your review has been deleted.");
+            setNotice(
+                deleteBeforePosting
+                    ? "Your previous review was deleted. You can now post your new review."
+                    : "Your review has been deleted."
+            );
             setReviewToDelete(null);
         } catch (e) {
             setDeleteError(e.message);
@@ -140,6 +147,7 @@ export default function ReviewsTab({ placeId, cityName }) {
             {reviewToDelete && (
                 <DeleteReviewModal
                     review={reviewToDelete}
+                    cityName={deleteBeforePosting ? cityName : undefined}
                     pending={pending}
                     error={deleteError}
                     onClose={() => {
@@ -384,6 +392,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                                             disabled={pending}
                                             onClick={() => {
                                                 setDeleteError("");
+                                                setDeleteBeforePosting(false);
                                                 setReviewToDelete(review);
                                             }}
                                             aria-label="Delete your review"

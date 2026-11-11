@@ -64,6 +64,10 @@ export async function reviewRequest(placeId, { page = 1, sort = "newest", rating
     });
     if (res.status === 204) return;
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+    if (!res.ok) {
+        const error = new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+        if (res.status === 409) error.existingReview = data.existing_review;
+        throw error;
+    }
     return data;
 }

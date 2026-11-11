@@ -30,7 +30,16 @@ def city_reviews(request, place_id):
         rating = request.data.get("rating")
         if type(rating) is not int or not 1 <= rating <= 5:
             return Response({"error": "Choose a whole-star rating from 1 to 5."}, status=400)
-        review = CityReview.objects.create(city=city, author=request.user, body=body.strip(), rating=rating)
+        review, created = CityReview.objects.get_or_create(
+            city=city,
+            author=request.user,
+            defaults={"body": body.strip(), "rating": rating},
+        )
+        if not created:
+            return Response({
+                "error": "Delete your previous review before posting another review for this city.",
+                "existing_review": serialize_review(review, request.user),
+            }, status=409)
         return Response(serialize_review(review, request.user), status=201)
     try:
         page = max(1, int(request.query_params.get("page", 1)))
