@@ -18,6 +18,61 @@ const emptyBudget = {
 	otherExpenses: "",
 };
 
+const budgetPresets = [
+	{
+		name: "Low Spendning example",
+		description: "",
+		percentages: {
+			housing: 25,
+			groceries: 10,
+			transportation: 10,
+			healthcare: 5,
+			childcare: 0,
+			taxes: 15,
+			otherExpenses: 5,
+		},
+	},
+	{
+		name: "High Spending example",
+		description: "",
+		percentages: {
+			housing: 30,
+			groceries: 15,
+			transportation: 15,
+			healthcare: 10,
+			childcare: 8.33,
+			taxes: 15,
+			otherExpenses: 5,
+		},
+	},
+	{
+		name: "Family example",
+		description: "",
+		percentages: {
+			housing: 30,
+			groceries: 10.9,
+			transportation: 7.6,
+			healthcare: 6.55,
+			childcare: 10.9,
+			taxes: 17.45,
+			otherExpenses: 7.64,
+		},
+	},
+];
+
+function getPresetBudget(preset, annualSalary) {
+	return {
+		...emptyBudget,
+		yearlyIncome: String(annualSalary),
+		...Object.fromEntries(
+			Object.entries(preset.percentages).map(([field, percentage]) => [
+				field,
+				String(Math.round((annualSalary * percentage) / 1200)),
+			])
+		),
+	};
+}
+
 
 
 
@@ -58,6 +113,7 @@ function BudgetPage() {
 	const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
 	// profileCity supplies the city place_ID; cityCosts stores the matching benchmark response.
 	const [profileCity, setProfileCity] = useState(null);
+	const [profileSalary, setProfileSalary] = useState(null);
 	const [profileCityError, setProfileCityError] = useState("");
 	const [profileCityLoading, setProfileCityLoading] = useState(
 		Boolean(localStorage.getItem("authToken"))
@@ -108,7 +164,10 @@ function BudgetPage() {
 		async function loadProfileCity() {
 			try {
 				const profile = await getProfile();
-				if (active) setProfileCity(profile.city);
+				if (active) {
+					setProfileCity(profile.city);
+					setProfileSalary(profile.salary);
+				}
 			} catch (error) {
 				if (active) setProfileCityError(error.message);
 			} finally {
@@ -192,6 +251,11 @@ function BudgetPage() {
 	}
 
 	const yearlyIncome = Number(budget.yearlyIncome) || 0;
+	const profileSalaryNumber = Number(profileSalary);
+	const hasProfileSalary = profileSalary !== null &&
+		profileSalary !== "" &&
+		Number.isFinite(profileSalaryNumber) &&
+		profileSalaryNumber >= 0;
 	const breakdown = cityCosts?.breakdown;
 	// The breakdown keeps rent in city data and other costs in county EPI data;
 	// amountFor converts each annual value to a monthly estimate.
@@ -487,6 +551,43 @@ function BudgetPage() {
 					<h3 className="mb-4 border-b border-secondary/40 pb-3 text-center text-lg font-semibold text-text-primary">
 						Saved budgets
 					</h3>
+					<div className="mb-5">
+						<h4 className="mb-1 text-sm font-semibold text-text-primary">Preset budgets</h4>
+						<p className="mb-2 text-xs text-text-secondary">
+							Examples only. Monthly amounts use percentages of your saved annual salary, before deductions. Loading one replaces the form values.
+						</p>
+						{profileCityLoading && (
+							<p role="status" className="text-sm text-text-secondary">Loading your profile salary...</p>
+						)}
+						{!profileCityLoading && !hasProfileSalary && (
+							<p className="text-sm text-text-secondary">
+								{profileCityError
+									? "Couldn't load your profile. Try refreshing to use salary-based presets."
+									: localStorage.getItem("authToken")
+										? "No salary is available in your profile. Add one to use these presets."
+									: "Sign in to use presets based on your profile salary."}
+							</p>
+						)}
+						{!profileCityLoading && hasProfileSalary && (
+							<ul className="grid gap-4">
+								{budgetPresets.map((preset) => (
+									<li key={preset.name}>
+										<button
+											type="button"
+											onClick={() => setBudget(getPresetBudget(preset, profileSalaryNumber))}
+											className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary transition duration-150 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+										>
+											<span className="block font-medium">{preset.name}</span>
+											<span className="mt-1 block text-xs text-text-secondary">{preset.description}</span>
+										</button>
+									</li>
+								))}
+							</ul>
+						)}
+					</div>
+					<div className="mb-3 border-t border-secondary/40 pt-3">
+						<h4 className="text-sm font-semibold text-text-primary">Custom user budgets</h4>
+					</div>
 					{savedBudgetsLoading && (
 						<p role="status" className="text-sm text-text-secondary">
 							Loading saved budgets...
@@ -513,7 +614,7 @@ function BudgetPage() {
 						)}
 					
 					{!savedBudgetsLoading && !savedBudgetsError && savedBudgets.length > 0 && (
-						<ul className="grid gap-2">
+						<ul className="grid gap-4">
 							{savedBudgets.map((saved) => (
 								<li key={saved.id}>
 									<button
