@@ -51,20 +51,24 @@ export async function getProfile() {
 }
 
 
-export async function reviewRequest(placeId, { page = 1, method = "GET", body, reviewId, signal } = {}) {
+export async function reviewRequest(placeId, { page = 1, sort = "newest", ratingFilter = "", rating, method = "GET", body, reviewId, signal } = {}) {
     const token = localStorage.getItem("authToken");
-    const suffix = reviewId == null ? `?page=${page}` : `${reviewId}/`;
+    const suffix = reviewId == null ? `?${new URLSearchParams({ page, sort, rating: ratingFilter })}` : `${reviewId}/`;
     const res = await fetch(`${BASE_URL}/api/cities/${encodeURIComponent(placeId)}/reviews/${suffix}`, {
         method, signal,
         headers: {
             ...(token ? { Authorization: `Token ${token}` } : {}),
             ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
         },
-        ...(body !== undefined ? { body: JSON.stringify({ body }) } : {}),
+        ...(body !== undefined ? { body: JSON.stringify({ body, rating }) } : {}),
     });
     if (res.status === 204) return;
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+    if (!res.ok) {
+        const error = new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+        if (res.status === 409) error.existingReview = data.existing_review;
+        throw error;
+    }
     return data;
 }
 

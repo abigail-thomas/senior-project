@@ -22,7 +22,7 @@ const spendingFields = [
 ];
 
 const inputClass =
-    "w-full min-w-0 rounded-xl border bg-bg px-3 py-2.5 text-base text-text-primary focus:border-primary focus:ring-2 focus:ring-primary/15";
+    "w-full min-w-0 rounded-xl border bg-bg px-3 py-2.5 text-base text-text-primary ";
 
 const labelClass =
     "grid min-w-0 gap-2 text-sm font-medium text-text-primary";
@@ -341,7 +341,7 @@ function ProfilePage({ setDisplayName }) {
         <main className="bg-bg px-4 py-8 sm:px-6 sm:py-12">
             <div className="mx-auto max-w-5xl">
                 <header className="mb-8">
-                    <p className="mb-2 text-xs! font-semibold uppercase tracking-widest text-secondary!">
+                    <p className="mb-2 text-xs! font-semibold uppercase tracking-widest text-primary!">
                         Your account
                     </p>
 
@@ -521,7 +521,7 @@ function ProfilePage({ setDisplayName }) {
                                                                         `${city.name}, ${city.state}`
                                                                     );
                                                                 }}
-                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary hover:bg-bg focus-visible:bg-primary/10"
+                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary hover:bg-bg "
                                                             >
                                                                 {city.name}, {city.state}
                                                             </button>
@@ -593,7 +593,7 @@ function ProfilePage({ setDisplayName }) {
                                                         onClick={() =>
                                                             updateField(name, number)
                                                         }
-                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition  ${
                                                             form[name] === number
                                                                 ? "border-primary bg-primary text-white"
                                                                 : "bg-card text-text-primary hover:border-primary hover:bg-primary/5"
@@ -699,7 +699,7 @@ function ProfilePage({ setDisplayName }) {
                                     setShowPasswords(value => !value)
                                 }
                                 aria-pressed={showPasswords}
-                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary "
                             >
                                 {showPasswords ? (
                                     <EyeOff size={17} aria-hidden="true" />

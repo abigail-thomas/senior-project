@@ -2,11 +2,11 @@
  this compares the city breakdown for epi
   budget but with hometown and recommended
 */
-import {ArrowLeftRight} from "lucide-react";
+import {ArrowLeftRight, MoveRight} from "lucide-react";
 import { formatDollar, scoreColor, costColor, formatDifference } from "../utils/formatters";
 import { categories, amountFor } from "../utils/epi_categories.js";
 
-
+import { Link } from "react-router-dom";
 
 function HometownCompare({ results }) {
     const hometown = results.hometown;
@@ -41,7 +41,7 @@ function HometownCompare({ results }) {
 
         <div className="">
 
-            <div className="lg:flex justify-between items-start pb-4 ">
+            <div className="flex justify-between items-start pb-4 ">
                 <div>
                     <span className="flex items-baseline gap-2">
                         <ArrowLeftRight className="translate-y-1 text-text-primary"/>
@@ -51,9 +51,15 @@ function HometownCompare({ results }) {
                         Monthly costs comparison for same household size
                     </p>
                 </div>
-                <button className="btn mt-2 inline-block">
-                    <a href="/budget">Begin Budgeting</a>
-                </button>
+
+
+                <Link
+                    to="/budget"
+                    className="group mt-1 inline-flex items-center gap-1 text-sm font-medium text-primary whitespace-nowrap"
+                >
+                    Start Budgeting
+                    <MoveRight className="h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+                </Link>
 
 
 

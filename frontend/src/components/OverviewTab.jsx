@@ -112,7 +112,7 @@ function OverviewTab() {
                                 <span className="text-sm text-text-secondary">
                                     Median rent
                                 </span>
-                                <span className="font-medium text-text-primary">
+                                <span className="font-medium text-text-primary!">
                                     {formatDollar(results.housing.medianRent)}
                                 </span>
                             </div>
@@ -121,7 +121,7 @@ function OverviewTab() {
                                 <span className="text-sm text-text-secondary">
                                     Median income
                                 </span>
-                                <span className="font-medium text-text-primary">
+                                <span className="font-medium !text-text-primary">
                                     {formatDollar(results.housing.medianIncome)}
                                 </span>
                             </div>
@@ -130,7 +130,7 @@ function OverviewTab() {
                                 <span className="text-sm text-text-secondary">
                                     Median home value
                                 </span>
-                                <span className="font-medium text-text-primary">
+                                <span className="font-medium !text-text-primary">
                                     {formatDollar(
                                         results.housing.medianHomeValue
                                     )}
@@ -142,7 +142,7 @@ function OverviewTab() {
                                     Rent as % of income
                                 </span>
                                 <span
-                                    className={`font-medium ${
+                                    className={`font-medium text-text-primary!${
                                         formatPercent(
                                             results.housing.rentPercentIncome
                                         ).color
@@ -254,6 +254,23 @@ function OverviewTab() {
                         </div>
                     </div>
                     )}
+
+                    { !results.priceParities.allItems && (
+
+                        <div className="rounded-xl border border-border bg-white p-6">
+                        <span className="flex items-baseline gap-2">
+                            <BuildingComplex className="translate-y-1 text-text-primary" />
+                            <h3>N/A</h3>
+                        </span>
+
+                            <p className="mt-3 text-xs text-text-secondary">
+                                Metropolitan data not available for micro areas.
+                            </p>
+                        </div>
+                    )}
+
+
+
                 </div>
             </div>
         </div>
