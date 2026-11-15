@@ -162,6 +162,7 @@ def cost_of_living(request):
                 "housing_costs": housing_costs,
                 "median_home_value": median_home_value,
                 "rent_as_percent_income": rent_as_percent_income,
+                "population": census.population,
             },
             "county": {
                 "county_fips": place.county_fips,
@@ -189,41 +190,8 @@ def cities(request):
     )
     return JsonResponse(list(queries), safe=False)
 
-'''
-map the cities to metros for the drawing the heat maps
-'''
-@api_view(["GET"])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
-def city_metro_map(request):
-    # the city to look up comes from the end of the URL: /api/map/city/?place_id=1278300
-    place_id = request.GET.get("place_id")
-
-    # get the user's personal info
-    user_profile = UserProfile.objects.filter(user=request.user).first()
-    if user_profile is None:
-        return Response({"error":"No account found."}, status=400) # bad request
-
-    # get household size
-    household = scoring.household_code(user_profile.adults, user_profile.children)
-    # get salary
-    salary = float(user_profile.salary)
-
-    # get the city the user searched
-    city = City.objects.filter(place_ID=place_id).first()
-
-    if city is None:
-        return Response({"error": "City not found"}, status=404)
-
-    # get the metro the city is in
-    metro = city.metro_area
-
-    if metro:
-        # place_ID__isnull=False makes sure we only get real cities, not metro rows
-        places = City.objects.filter(metro_area=metro, place_ID__isnull=False)
-    else:
-        places = City.objects.filter(id=city.id)
-
+# using this for both the mapping cities to metro score and for the metro avg score functino
+def score_cities(places, household, salary):
     # get this user's household budget for every city in the metro
     budget_rows = PlaceHeatMaps.objects.filter(
         place__in=places,
@@ -240,25 +208,74 @@ def city_metro_map(request):
         budgets[city_id] = budget_amount
 
     # calculate and store the user's score for each city
-    # so i shoulda named this scored_cities but oh well
-    cities_score = []
+    cities = []
     city_score = None # for ranking later
-    for place in places.values("id", "place_ID", "name", "state"):
+    for place in places.values("id", "place_ID", "name","metro_area__metro_ID", "state"):
         budget = budgets.get(place["id"])
         if not budget:
             continue # leave out places w no epi data
 
-        score = min(round(salary / budget * 50), 100) if budget else None
+        score = min(round(salary / budget * 50), 100)
 
-        cities_score.append({
+        cities.append({
             "place_ID": place["place_ID"],
             "name": place["name"],
             "state": place["state"],
+             # which metro it's in, for metro averages
+            "metro_geoid": place["metro_area__metro_ID"],
             "score": score,
         })
 
-        if place["place_ID"] == city.place_ID:
-            city_score = score
+    return cities
+
+'''
+map the cities to metros for the drawing the heat maps
+'''
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def city_metro_map(request):
+    # the city to look up comes from the end of the URL: /api/map/city/?place_id=1278300
+    place_id = request.GET.get("place_id")
+    metro_id = request.GET.get("metro_id")
+
+    # get the user's personal info
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    if user_profile is None:
+        return Response({"error":"No account found."}, status=400) # bad request
+
+    # get household size
+    household = scoring.household_code(user_profile.adults, user_profile.children)
+    # get salary
+    salary = float(user_profile.salary)
+
+    city = None
+    if metro_id:
+        # browsing by metro
+        metro = City.objects.filter(metro_ID=metro_id).first()
+        if metro is None:
+            return Response({"error": "Metro not found"}, status=404)
+    else:
+        # looking up a city
+        city = City.objects.filter(place_ID=place_id).first()
+        if city is None:
+            return Response({"error": "City not found"}, status=404)
+        metro = city.metro_area
+
+    if metro:
+        # place_ID__isnull=False makes sure we only get real cities, not metro rows
+        places = City.objects.filter(metro_area=metro, place_ID__isnull=False)
+    else:
+        places = City.objects.filter(id=city.id)
+
+    # score every city in the metro with the shared helper
+    cities_score = score_cities(places, household, salary)
+
+    # the looked-up city's score, for ranking
+    city_score = None
+    for c in cities_score:
+        if city and c["place_ID"] == city.place_ID:
+            city_score = c["score"]
 
     # ranking for a top cities in metro component
     rank = None
@@ -296,7 +313,7 @@ def city_metro_map(request):
             "place_ID": city.place_ID,
             "name": city.name,
             "state": city.state,
-        },
+        } if city else None,
         "metro": {
             "geoid": metro.metro_ID,
             "name": metro.name,
@@ -308,4 +325,80 @@ def city_metro_map(request):
         "rank": rank,
         "ranked_total": len(cities_score),
         "top_cities": top_cities,
+    })
+
+
+'''
+getting an average score for a metro/micro area for heat map overview
+
+'''
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def metro_scores(request):
+    # get the user's personal info
+    user_profile = UserProfile.objects.filter(user=request.user).first()
+    if user_profile is None:
+        return Response({"error":"No account found."}, status=400) # bad request
+
+    # get household size
+    household = scoring.household_code(user_profile.adults, user_profile.children)
+    # get salary
+    salary = float(user_profile.salary)
+
+    # every city that belongs to a metro or micro area, scored with the function above
+    places = City.objects.filter(metro_area__isnull=False, place_ID__isnull=False)
+    cities = score_cities(places, household, salary)
+
+    # group the scores by metro
+    scores_by_metro = {}
+    for c in cities:
+        geoid = c["metro_geoid"]
+        if geoid not in scores_by_metro:
+            scores_by_metro[geoid] = []
+        scores_by_metro[geoid].append(c["score"])
+
+    metro_names = {}
+    for row in City.objects.filter(metro_ID__in=scores_by_metro.keys()).values("metro_ID", "name", "state"):
+        metro_names[row["metro_ID"]] = f"{row['name']}, {row['state']}"
+
+
+    # summarize each metro
+    metros = {}
+    for geoid, scores in scores_by_metro.items():
+        metros[geoid] = {
+            "name": metro_names.get(geoid),
+            "avg": round(sum(scores) / len(scores)),
+            "min": min(scores),
+            "max": max(scores),
+            "count": len(scores),
+        }
+
+
+    # the same metros as a list, so we can rank them
+    remaining = []
+    for geoid, metro in metros.items():
+        remaining.append({
+            "geoid": geoid,
+            "name": metro["name"],
+            "avg": metro["avg"],
+            "count": metro["count"],
+        })
+
+    # rank them best first, same loop as city_metro_map
+    ranked_metros = []
+    while remaining:
+        best = remaining[0]
+        for m in remaining:
+            if m["avg"] > best["avg"]:
+                best = m
+
+        ranked_metros.append(best)
+        remaining.remove(best)
+
+
+    return Response({
+        "household": household,
+        "metros": metros,
+        "ranked_metros": ranked_metros,
     })

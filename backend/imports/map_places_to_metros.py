@@ -31,7 +31,7 @@ CBSA_RECODES = {
 # ex: the Villages spans multiple counties, match it to where it has the greatest population
 best_match = {}
 place_to_cbsa = {}
-
+place_population = {}
 # use latin bc theres accents on some cities
 with open(MAP, newline="", encoding="latin-1") as mapping_file:
     reader = csv.DictReader(mapping_file)
@@ -44,17 +44,18 @@ with open(MAP, newline="", encoding="latin-1") as mapping_file:
 
     '''
     for row in reader:
+
         # skip micro areas, they dont have RPP scores
         # if row["cbsatype20"] != "Metro":
         #     continue
-        # ^^ i brought back micros bc the heat map will be super empty in the midwest w/o them
-
-
+        # ^^ ai brought back micros bc the heat map will be super empty in the midwest w/o them
 
         place_id = row["state"] + row["place"] # building the place ID
         cbsa = row["cbsa20"].strip()
         cbsa = CBSA_RECODES.get(cbsa, cbsa)   # swap stale codes for current ones
         allocation = float(row["afact"]) # place size category-to-metro division code allocation factor
+
+        place_population[place_id] = int(row["pop20"])
 
         # skip places that aren't in any CBSA
         if cbsa == "99999":
@@ -80,6 +81,12 @@ with transaction.atomic():
 
     for place in City.objects.filter(place_ID__isnull=False):
 
+        population = place_population.get(place.place_ID)
+
+        if population is not None:
+            place.population = population
+            place.population_year = 2020
+
         # if the place_ID is in a metro area
         cbsa = place_to_cbsa.get(place.place_ID)
         metro = cbsa_lookup.get(cbsa) if cbsa else None
@@ -93,7 +100,7 @@ with transaction.atomic():
             if cbsa:
                 missing_codes[cbsa] = missing_codes.get(cbsa, 0) + 1
 
-        place.save()
+        place.save() # saves changes to db
 
 print(f"{mapped_to_metro} places mapped to a metro")
 print(f"{sum(missing_codes.values())} places with a 2020 CBSA code we don't have")

@@ -70,6 +70,11 @@ h2 {
 h3 {
     @apply text-text-primary font-semibold text-2xl;
 }
+
+h4 {
+    @apply text-text-primary text-xl;
+
+}
 p {
     @apply text-text-secondary;
 }
