@@ -2,7 +2,7 @@ from django.db.models import Avg, Count, F
 from django.shortcuts import get_object_or_404
 from rest_framework.authentication import TokenAuthentication
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
-from rest_framework.permissions import IsAuthenticatedOrReadOnly
+from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
 from .models import City, CityReview
 
@@ -85,3 +85,21 @@ def delete_review(request, place_id, review_id):
         return Response({"error": "You can only delete your own reviews."}, status=403)
     review.delete()
     return Response(status=204)
+
+
+@api_view(["GET"])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def my_reviews(request):
+    reviews = CityReview.objects.filter(author=request.user).select_related("city", "author")
+    return Response([
+        {
+            **serialize_review(review, request.user),
+            "city": {
+                "place_ID": review.city.place_ID,
+                "name": review.city.name,
+                "state": review.city.state,
+            },
+        }
+        for review in reviews
+    ])

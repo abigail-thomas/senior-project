@@ -51,6 +51,16 @@ export async function getProfile() {
 }
 
 
+export async function getMyReviews(signal) {
+    const token = localStorage.getItem("authToken");
+    const res = await fetch(`${BASE_URL}/api/reviews/mine/`, {
+        signal,
+        headers: token ? { Authorization: `Token ${token}` } : {},
+    });
+    if (!res.ok) throw new Error("Couldn't load your reviews. Refresh to try again.");
+    return res.json();
+}
+
 export async function reviewRequest(placeId, { page = 1, sort = "newest", ratingFilter = "", rating, method = "GET", body, reviewId, signal } = {}) {
     const token = localStorage.getItem("authToken");
     const suffix = reviewId == null ? `?${new URLSearchParams({ page, sort, rating: ratingFilter })}` : `${reviewId}/`;

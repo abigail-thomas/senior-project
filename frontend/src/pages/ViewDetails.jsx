@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { getCityCosts } from "../utils/api";
 import useFavorites from "../hooks/useFavorites";
 
@@ -17,10 +17,17 @@ function ViewDetails() {
     const [results, setResults] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    // default tab starts on overview
-    // may need to change this later like if a user comes from dashboard
-    // and wants to compare, they'd want to be directed right to compare tab maybe
-    const [activeTab, setActiveTab] = useState("overview");
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    function setActiveTab(tab) {
+        const nextParams = new URLSearchParams(searchParams);
+        if (tab === "overview") {
+            nextParams.delete("tab");
+        } else {
+            nextParams.set("tab", tab);
+        }
+        setSearchParams(nextParams, { replace: true });
+    }
 
     const {
         favorites,
@@ -48,6 +55,11 @@ function ViewDetails() {
 
     const hometownID = results?.hometown?.place_ID ?? null;
     const searchedCityID = results?.location?.placeId ?? null;
+    const canCompare = hometownID && searchedCityID && hometownID !== searchedCityID;
+    const requestedTab = searchParams.get("tab");
+    const activeTab = requestedTab === "reviews" || (requestedTab === "comparison" && canCompare)
+        ? requestedTab
+        : "overview";
 
     console.log("Results:", results);
 
@@ -186,7 +198,7 @@ function ViewDetails() {
                     Overview
                 </button>
 
-                {hometownID && searchedCityID && hometownID !== searchedCityID && (
+                {canCompare && (
                     <button type="button" onClick={() => setActiveTab("comparison")}
                             className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
                             ${activeTab === "comparison"
