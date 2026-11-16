@@ -31,9 +31,7 @@ function Browse() {
                     <h2 className="">Browse Cities</h2>
                     <p className="mt-3">Personalized heat mapping to help you find the right city.</p>
                 </div>
-                <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition hover:border-secondary hover:text-secondary">
-                    <UserRound size={18} aria-hidden="true" /> Edit profile
-                </Link>
+
             </header>
             <div className="pb-10">
             </div>
