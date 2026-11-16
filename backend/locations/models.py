@@ -191,4 +191,10 @@ class CityReview(models.Model):
 
     class Meta:
         ordering = ["-created_at", "-id"]
-        constraints = [models.CheckConstraint(condition=models.Q(rating__isnull=True) | models.Q(rating__gte=1, rating__lte=5), name="city_review_rating_range")]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(rating__isnull=True) | models.Q(rating__gte=1, rating__lte=5),
+                name="city_review_rating_range",
+            ),
+            models.UniqueConstraint(fields=["city", "author"], name="unique_city_review_per_author"),
+        ]

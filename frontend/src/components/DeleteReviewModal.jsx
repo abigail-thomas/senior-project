@@ -3,6 +3,7 @@ import { Trash2, X } from "lucide-react";
 
 export default function DeleteReviewModal({
     review,
+    cityName,
     pending,
     error,
     onClose,
@@ -73,18 +74,26 @@ export default function DeleteReviewModal({
                     className="h-5 w-5 shrink-0 text-danger"
                     aria-hidden="true"
                 />
-                <h3 id="delete-review-title">Delete this review?</h3>
+                <h3 id="delete-review-title">
+                    {cityName ? "Delete your previous review?" : "Delete this review?"}
+                </h3>
             </div>
 
             <p
                 id="delete-review-description"
                 className="text-sm text-text-secondary"
             >
-                Your review and its rating will be permanently removed.
-                This cannot be undone.
+                {cityName
+                    ? `To post another review for ${cityName}, delete your previous review first. Your new draft will stay in the form.`
+                    : "Your review and its rating will be permanently removed. This cannot be undone."}
             </p>
 
             <p className="mt-4 max-h-32 overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-bg p-3 text-sm">
+                {cityName && (
+                    <strong className="mb-1 block">
+                        {review.rating == null ? "Not rated" : `${review.rating} / 5 stars`}
+                    </strong>
+                )}
                 {review.body}
             </p>
 

@@ -1,8 +1,83 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { MessageSquare, Trash2, Star } from "lucide-react";
+import { ChevronDown, MessageSquare, Trash2, Star } from "lucide-react";
 import DeleteReviewModal from "./DeleteReviewModal.jsx";
 import { reviewRequest } from "../utils/api";
+
+const ratingOptions = [
+    { value: "", label: "All ratings" },
+    ...[5, 4, 3, 2, 1].map(n => ({ value: String(n), label: `${n} ${n === 1 ? "star" : "stars"}` })),
+];
+
+const sortOptions = [
+    { value: "newest", label: "Newest first" },
+    { value: "oldest", label: "Oldest first" },
+];
+
+function ReviewDropdown({ label, value, options, onChange, disabled }) {
+    const id = useId();
+    const trigger = useRef(null);
+    const [open, setOpen] = useState(false);
+    const expanded = open && !disabled;
+    const selected = options.find(option => option.value === value);
+    const widestLabel = options.reduce((widest, option) =>
+        option.label.length > widest.length ? option.label : widest, "");
+
+    function closeAndFocus() {
+        trigger.current.focus();
+        setOpen(false);
+    }
+
+    return (
+        <div className="relative inline-flex items-center gap-2 text-sm"
+            onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+            }}
+            onKeyDown={event => {
+                if (event.key === "Escape" && expanded) {
+                    event.preventDefault();
+                    closeAndFocus();
+                }
+            }}>
+            <span id={`${id}-label`}>{label}</span>
+            <div className="relative">
+                <button ref={trigger} type="button" disabled={disabled}
+                    aria-labelledby={`${id}-label ${id}-value`}
+                    aria-expanded={expanded}
+                    aria-controls={expanded ? `${id}-options` : undefined}
+                    onClick={() => {
+                        trigger.current.focus();
+                        setOpen(!open);
+                    }}
+                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl bg-white px-2 text-text-primary shadow-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
+                    <span className="grid text-left">
+                        <span aria-hidden="true" className="invisible col-start-1 row-start-1">{widestLabel}</span>
+                        <span id={`${id}-value`} className="col-start-1 row-start-1">{selected.label}</span>
+                    </span>
+                    <ChevronDown size={14} aria-hidden="true" />
+                </button>
+                {expanded && (
+                    <ul id={`${id}-options`} aria-labelledby={`${id}-label`}
+                        className="absolute right-0 top-full z-20 mt-2 w-full overflow-hidden rounded-xl bg-white py-1 shadow-lg">
+                        {options.map(option => (
+                            <li key={option.value}>
+                                <button type="button"
+                                    aria-pressed={option.value === value}
+                                    onClick={() => {
+                                        closeAndFocus();
+                                        onChange(option.value);
+                                    }}
+                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none aria-pressed:bg-gray-100">
+                                    {option.label}
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
+        </div>
+    );
+}
 
 function Stars({ rating }) {
     return (
@@ -41,6 +116,7 @@ export default function ReviewsTab({ placeId, cityName }) {
     const [notice, setNotice] = useState("");
     const [reviewToDelete, setReviewToDelete] = useState(null);
     const [deleteError, setDeleteError] = useState("");
+    const [deleteBeforePosting, setDeleteBeforePosting] = useState(false);
 
     const token = localStorage.getItem("authToken");
 
@@ -97,7 +173,13 @@ export default function ReviewsTab({ placeId, cityName }) {
             setVersion(v => v + 1);
             setNotice("Your review has been posted.");
         } catch (e) {
-            setError(e.message);
+            if (e.existingReview) {
+                setDeleteError("");
+                setDeleteBeforePosting(true);
+                setReviewToDelete(e.existingReview);
+            } else {
+                setError(e.message);
+            }
         } finally {
             setPending(false);
         }
@@ -118,12 +200,12 @@ export default function ReviewsTab({ placeId, cityName }) {
                 reviewId: id,
             });
 
-            if (data.results.length === 1 && page > 1) {
-                setPage(p => p - 1);
-            }
-
             setVersion(v => v + 1);
-            setNotice("Your review has been deleted.");
+            setNotice(
+                deleteBeforePosting
+                    ? "Your previous review was deleted. You can now post your new review."
+                    : "Your review has been deleted."
+            );
             setReviewToDelete(null);
         } catch (e) {
             setDeleteError(e.message);
@@ -140,6 +222,7 @@ export default function ReviewsTab({ placeId, cityName }) {
             {reviewToDelete && (
                 <DeleteReviewModal
                     review={reviewToDelete}
+                    cityName={deleteBeforePosting ? cityName : undefined}
                     pending={pending}
                     error={deleteError}
                     onClose={() => {
@@ -306,41 +389,26 @@ export default function ReviewsTab({ placeId, cityName }) {
                     </h3>
 
                     <div className="flex flex-wrap gap-3">
-                        <label className="text-sm">
-                            Rating
-                            <select
-                                value={ratingFilter}
-                                disabled={pending}
-                                onChange={e => {
-                                    setRatingFilter(e.target.value);
-                                    setPage(1);
-                                }}
-                                className="ml-2 rounded-lg border border-border bg-white p-2"
-                            >
-                                <option value="">All ratings</option>
-                                {[5, 4, 3, 2, 1].map(n => (
-                                    <option key={n} value={n}>
-                                        {n} {n === 1 ? "star" : "stars"}
-                                    </option>
-                                ))}
-                            </select>
-                        </label>
-
-                        <label className="text-sm">
-                            Sort by
-                            <select
-                                value={sort}
-                                disabled={pending}
-                                onChange={e => {
-                                    setSort(e.target.value);
-                                    setPage(1);
-                                }}
-                                className="ml-2 rounded-lg border border-border bg-white p-2"
-                            >
-                                <option value="newest">Newest first</option>
-                                <option value="oldest">Oldest first</option>
-                            </select>
-                        </label>
+                        <ReviewDropdown
+                            label="Rating"
+                            value={ratingFilter}
+                            options={ratingOptions}
+                            disabled={pending}
+                            onChange={value => {
+                                setRatingFilter(value);
+                                setPage(1);
+                            }}
+                        />
+                        <ReviewDropdown
+                            label="Sort by"
+                            value={sort}
+                            options={sortOptions}
+                            disabled={pending}
+                            onChange={value => {
+                                setSort(value);
+                                setPage(1);
+                            }}
+                        />
                     </div>
                 </div>
 
@@ -384,6 +452,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                                             disabled={pending}
                                             onClick={() => {
                                                 setDeleteError("");
+                                                setDeleteBeforePosting(false);
                                                 setReviewToDelete(review);
                                             }}
                                             aria-label="Delete your review"

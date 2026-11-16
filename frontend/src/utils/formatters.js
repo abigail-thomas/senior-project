@@ -90,7 +90,7 @@ export function costColor(difference) {
         return "";
     }
 
-    return difference > 0 ? "!text-danger" : "!text-success";
+    return difference >= 0 ? "!text-success" : "!text-danger";
 }
 
 // "+$144" or "-$31"

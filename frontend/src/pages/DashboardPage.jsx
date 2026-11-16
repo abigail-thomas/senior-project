@@ -1,9 +1,10 @@
+import MyReviews from '../components/MyReviews.jsx';
 import FavoriteCities from '../components/FavoriteCities.jsx';
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { getProfile, getCityCosts } from '../utils/api';
 import { formatDollar } from '../utils/formatters';
-import {ArrowRight, MapPin, MoveRight, TrendingUp, UserRound} from 'lucide-react';
+import {MapPin, MoveRight, TrendingUp, UserRound} from 'lucide-react';
 
 
 
@@ -165,6 +166,11 @@ function DashboardPage({ username }) {
             </Link>
           </div>
           <FavoriteCities />
+        </section>
+
+        <section aria-labelledby="my-reviews-heading">
+          <h2 id="my-reviews-heading" className="mb-5">My Reviews</h2>
+          <MyReviews />
         </section>
       </div>
 

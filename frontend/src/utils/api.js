@@ -51,6 +51,16 @@ export async function getProfile() {
 }
 
 
+export async function getMyReviews(signal) {
+    const token = localStorage.getItem("authToken");
+    const res = await fetch(`${BASE_URL}/api/reviews/mine/`, {
+        signal,
+        headers: token ? { Authorization: `Token ${token}` } : {},
+    });
+    if (!res.ok) throw new Error("Couldn't load your reviews. Refresh to try again.");
+    return res.json();
+}
+
 export async function reviewRequest(placeId, { page = 1, sort = "newest", ratingFilter = "", rating, method = "GET", body, reviewId, signal } = {}) {
     const token = localStorage.getItem("authToken");
     const suffix = reviewId == null ? `?${new URLSearchParams({ page, sort, rating: ratingFilter })}` : `${reviewId}/`;
@@ -64,6 +74,43 @@ export async function reviewRequest(placeId, { page = 1, sort = "newest", rating
     });
     if (res.status === 204) return;
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+    if (!res.ok) {
+        const error = new Error(data.error || data.detail || "Couldn't load reviews. Please try again.");
+        if (res.status === 409) error.existingReview = data.existing_review;
+        throw error;
+    }
+    return data;
+}
+
+export async function getSavedBudgets(token) {
+    const res = await fetch(`${BASE_URL}/api/accounts/budgets/`, {
+        headers: { Authorization: `Token ${token}` },
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || "Couldn't load saved budgets.");
+    }
+
+    return data;
+}
+
+export async function saveBudget(name, budget, token) {
+    const res = await fetch(`${BASE_URL}/api/accounts/budgets/`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Token ${token}`,
+        },
+        body: JSON.stringify({ name, budget }),
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+        throw new Error(data.error || "Couldn't save this budget.");
+    }
+
     return data;
 }
