@@ -16,13 +16,28 @@ const TOP_URL = "http://localhost:8000/api/map/top-cities/";
 // so a modal may be better for all that. or a drop down for Filter that has z index of 100 so its on top
 
 
+// population sldier filter
+// 0 is any size (include small places)
+// next step is 10K bc that excludes the tiny places, i feel like 1k,and 5k are not neccesary
+const POP_SLIDER = [0, 10000, 25000, 50000, 100000, 250000];
+
 
 function TopCitiesNational( {metroId, onMetroClick} ) {
     const [places, setPlaces] = useState(null);
     const [error, setError] = useState(null);
 
+    const [popStep, setPopSet] = useState(1); // default is 10k this first step in POP_SLIDER
     // smallest population to include 10k+ by default
     const [minPopulation, setMinPopulation] = useState(10000);
+
+    // add a timer to the sldier so it doesnt relaod every drag instantly
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setMinPopulation(POP_SLIDER[popStep]);
+        }, 300); // 300 ms
+        // if the slider moves again before 300ms, cancel the old timer
+        return () => clearTimeout(timer);
+    }, [popStep]);
 
     useEffect(() => {
         let ignore = false;
@@ -59,7 +74,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 // nationally or just the open metro, plus the size filter if one is chosen
                 let url = `${TOP_URL}?min_population=${minPopulation}`;
                 if (metroId) {
-                    url = `${TOP_URL}?metro_id=${metroId}`;
+                    url = `${url}&metro_id=${metroId}`;
                 }
 
                 const response = await fetch(url, {
@@ -107,57 +122,82 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
     <div className="bg-white rounded-xl border-border border p-6 flex-1 flex flex-col">
             <span className="flex items-baseline gap-2">
                 <BuildingComplexPlus className="translate-y-1 text-text-primary" />
-                <h3 className="mb-1">Top Cities for You</h3>
+                <h3 className="mb-1">Affordable Cities for You</h3>
             </span>
-                    <p className="text-xs">
-                        {metroId
-                            ? "The cities in this area where your income goes furthest."
-                            : "The metro areas where your income goes furthest, based on your salary and household."}
-                    </p>
 
-                    {/* city size filter: 10,000+ to start, users can switch to any size */}
-                    <div className="mt-4 flex flex-wrap gap-2">
-                        <button type="button" onClick={() => setMinPopulation(10000)}
-                                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium ${minPopulation === 10000 ? "border-primary bg-primary text-white" : "border-border text-text-secondary hover:bg-bg"}`}>
-                            10,000+ residents
-                        </button>
-                        <button type="button" onClick={() => setMinPopulation(0)}
-                                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-medium ${minPopulation === 0 ? "border-primary bg-primary text-white" : "border-border text-text-secondary hover:bg-bg"}`}>
-                            Any size
-                        </button>
+
+        {metroId && (
+            <>
+                <p className="text-xs">
+                    The cities in this area where your income goes furthest, based on your salary and household.
+                </p>
+
+
+
+                <div className="mt-4 mb-2 flex flex-col gap-2">
+                    <label
+                        htmlFor="pop-slider"
+                        className="flex justify-between text-xs"
+                    >
+                        <p className="">Minimum population</p>
+                        <span className="font-medium text-text-primary">
+                            {popStep === 0
+                                ? "Any size"
+                                : `${POP_SLIDER[popStep].toLocaleString()}+ residents`}
+                        </span>
+                    </label>
+
+                    <input
+                        id="population-slider"
+                        type="range"
+                        min={0}
+                        max={POP_SLIDER.length - 1}
+                        step={1}
+                        value={popStep}
+                        onChange={(e) => setPopSet(Number(e.target.value))}
+                        className="range-slider"
+                        style={{ "--fill": `${(popStep / (POP_SLIDER.length - 1)) * 100}%` }}
+                    />
+
+                    <div className="flex justify-between text-[10px] text-text-secondary">
+                        <span>Any</span>
+                        <span>10k</span>
+                        <span>25k</span>
+                        <span>50k</span>
+                        <span>100k</span>
+                        <span>250k</span>
                     </div>
+                </div>
 
-                    {/* something went wrong */}
-                    {error && <p className="py-4 text-center text-xs text-danger">{error}</p>}
+                {/* something went wrong */}
+                {error && <p className="py-4 text-center text-xs text-danger">{error}</p>}
 
-                    {/* still loading */}
-                    {!error && !places && (
-                        <div className="flex justify-center py-8">
-                            <Loader />
-                        </div>
-                    )}
+                {/* still loading */}
+                {!error && !places && (
+                    <div className="flex justify-center py-8">
+                        <Loader />
+                    </div>
+                )}
 
-                    {/* nothing this size here */}
-                    {places && places.length === 0 && (
-                        <p className="py-4 text-center text-xs text-text-secondary">
-                            No cities this size here. Try “Any size.”
-                        </p>
-                    )}
-
-
+                {/* nothing this size here */}
+                {places && places.length === 0 && (
+                    <p className="py-4 text-center text-xs text-text-secondary">
+                        No cities this size here. Try “Any size.”
+                    </p>
+                )}
 
 
-                    {/* row 1 */}
-                    {topTen[0] && (
-                        <Link to={`/city/${topTen[0].place_ID}`}
-                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+
+
+                {/* row 1 */}
+                {topTen[0] && (
+                    <Link to={`/city/${topTen[0].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">1. {topTen[0].name}, {topTen[0].state}</span>
-                            <span className="block truncate text-xs text-text-secondary">
-                                {topTen[0].metro_name ? `${topTen[0].metro_name} area` : "Outside a metro area"}
-                            </span>
+
                         </span>
-                            <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[0].score < 50 ? "text-danger" :
                                     topTen[0].score >= 70 ? "text-success" :
@@ -165,20 +205,18 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[0].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-                        </Link>
-                    )}
+                    </Link>
+                )}
 
-                    {/* row 2 */}
-                    {topTen[1] && (
-                        <Link to={`/city/${topTen[1].place_ID}`}
-                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                {/* row 2 */}
+                {topTen[1] && (
+                    <Link to={`/city/${topTen[1].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">2. {topTen[1].name}, {topTen[1].state}</span>
-                            <span className="block truncate text-xs text-text-secondary">
-                                {topTen[1].metro_name ? `${topTen[1].metro_name} area` : "Outside a metro area"}
-                            </span>
+
                         </span>
-                            <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[1].score < 50 ? "text-danger" :
                                     topTen[1].score >= 70 ? "text-success" :
@@ -186,21 +224,19 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[1].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-                        </Link>
-                    )}
+                    </Link>
+                )}
 
 
-                    {/* row 3 */}
-                    {topTen[2] && (
-                        <Link to={`/city/${topTen[2].place_ID}`}
-                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                {/* row 3 */}
+                {topTen[2] && (
+                    <Link to={`/city/${topTen[2].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">3. {topTen[2].name}, {topTen[2].state}</span>
-                            <span className="block truncate text-xs text-text-secondary">
-                                {topTen[2].metro_name ? `${topTen[2].metro_name} area` : "Outside a metro area"}
-                            </span>
+
                         </span>
-                            <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[2].score < 50 ? "text-danger" :
                                     topTen[2].score >= 70 ? "text-success" :
@@ -208,20 +244,18 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[2].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-                        </Link>
-                    )}
+                    </Link>
+                )}
 
-                    {/* row 4 */}
-                    {topTen[3] && (
-                        <Link to={`/city/${topTen[3].place_ID}`}
-                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                {/* row 4 */}
+                {topTen[3] && (
+                    <Link to={`/city/${topTen[3].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">4. {topTen[3].name}, {topTen[3].state}</span>
-                            <span className="block truncate text-xs text-text-secondary">
-                                {topTen[3].metro_name ? `${topTen[3].metro_name} area` : "Outside a metro area"}
-                            </span>
+
                         </span>
-                            <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[3].score < 50 ? "text-danger" :
                                     topTen[3].score >= 70 ? "text-success" :
@@ -229,20 +263,18 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[3].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-                        </Link>
-                    )}
+                    </Link>
+                )}
 
-                    {/* row 5 -- maybe just gonna do top 5... */}
-                    {topTen[4] && (
-                        <Link to={`/city/${topTen[4].place_ID}`}
-                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                {/* row 5 -- maybe just gonna do top 5... */}
+                {topTen[4] && (
+                    <Link to={`/city/${topTen[4].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">5. {topTen[4].name}, {topTen[4].state}</span>
-                            <span className="block truncate text-xs text-text-secondary">
-                                {topTen[4].metro_name ? `${topTen[4].metro_name} area` : "Outside a metro area"}
-                            </span>
+
                         </span>
-                            <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[4].score < 50 ? "text-danger" :
                                     topTen[4].score >= 70 ? "text-success" :
@@ -250,21 +282,16 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[4].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-                        </Link>
-                    )}
-
-        {/* top 10
-
-        {topTen[5] && (
-            <Link to={`/city/${topTen[5].place_ID}`}
-                  className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                    </Link>
+                )}
+                {topTen[5] && (
+                    <Link to={`/city/${topTen[5].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                                     <span className="min-w-0">
                                         <span className="block truncate">6. {topTen[5].name}, {topTen[5].state}</span>
-                                        <span className="block truncate text-xs text-text-secondary">
-                                            {topTen[5].metro_name ? `${topTen[5].metro_name} area` : "Outside a metro area"}
-                                        </span>
+
                                     </span>
-                <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                                         <span className={`font-medium ${
                                             topTen[5].score < 50 ? "text-danger" :
                                                 topTen[5].score >= 70 ? "text-success" :
@@ -272,18 +299,16 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                         }`}>{topTen[5].score}</span>
                                         <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                                     </span>
-            </Link>
-        )}
-        {topTen[6] && (
-            <Link to={`/city/${topTen[6].place_ID}`}
-                  className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                    </Link>
+                )}
+                {topTen[6] && (
+                    <Link to={`/city/${topTen[6].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">7. {topTen[6].name}, {topTen[6].state}</span>
-                                <span className="block truncate text-xs text-text-secondary">
-                                    {topTen[6].metro_name ? `${topTen[6].metro_name} area` : "Outside a metro area"}
-                                </span>
+
                             </span>
-                <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                                 <span className={`font-medium ${
                                     topTen[6].score < 50 ? "text-danger" :
                                         topTen[6].score >= 70 ? "text-success" :
@@ -291,19 +316,17 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                 }`}>{topTen[6].score}</span>
                                 <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                             </span>
-            </Link>
-        )}
+                    </Link>
+                )}
 
-        {topTen[7] && (
-            <Link to={`/city/${topTen[7].place_ID}`}
-                  className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                {topTen[7] && (
+                    <Link to={`/city/${topTen[7].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">8. {topTen[7].name}, {topTen[7].state}</span>
-                                <span className="block truncate text-xs text-text-secondary">
-                                    {topTen[7].metro_name ? `${topTen[7].metro_name} area` : "Outside a metro area"}
-                                </span>
+
                             </span>
-                <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[7].score < 50 ? "text-danger" :
                                     topTen[7].score >= 70 ? "text-success" :
@@ -311,19 +334,17 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[7].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-            </Link>
-        )}
+                    </Link>
+                )}
 
-        {topTen[8] && (
-            <Link to={`/city/${topTen[8].place_ID}`}
-                  className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                {topTen[8] && (
+                    <Link to={`/city/${topTen[8].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">9. {topTen[8].name}, {topTen[8].state}</span>
-                                <span className="block truncate text-xs text-text-secondary">
-                                    {topTen[8].metro_name ? `${topTen[8].metro_name} area` : "Outside a metro area"}
-                                </span>
+
                             </span>
-                <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[8].score < 50 ? "text-danger" :
                                     topTen[8].score >= 70 ? "text-success" :
@@ -331,20 +352,16 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[8].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-            </Link>
-        )}
-
-
-        {topTen[9] && (
-            <Link to={`/city/${topTen[9].place_ID}`}
-                  className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                    </Link>
+                )}
+                {topTen[9] && (
+                    <Link to={`/city/${topTen[9].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">10. {topTen[9].name}, {topTen[9].state}</span>
-                                <span className="block truncate text-xs text-text-secondary">
-                                    {topTen[9].metro_name ? `${topTen[9].metro_name} area` : "Outside a metro area"}
-                                </span>
+
                             </span>
-                <span className="flex shrink-0 items-center gap-2">
+                        <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
                                 topTen[9].score < 50 ? "text-danger" :
                                     topTen[9].score >= 70 ? "text-success" :
@@ -352,15 +369,17 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                             }`}>{topTen[9].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                         </span>
-            </Link>
+                    </Link>
+                )}
+            </>
         )}
-
-
-
-
-
-        */}
-
+        {!metroId && (
+            <>
+                <div className="flex items-center justify-center">
+                        <p>test</p>
+                </div>
+            </>
+        )}
 
 
 
