@@ -34,7 +34,7 @@ function App() {
     />
     <ScrollUp/>
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Home isAuthenticated={isAuthenticated} />}  />
 
           <Route path="/budget" element={isAuthenticated ? <BudgetPage  /> : <AuthPage setIsAuthenticated={setIsAuthenticated} />} />
           <Route path="/browse" element={isAuthenticated ? <Browse  /> : <AuthPage setIsAuthenticated={setIsAuthenticated} />} />

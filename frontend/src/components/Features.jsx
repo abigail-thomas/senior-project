@@ -3,7 +3,7 @@ import { BarChart3, BanknoteArrowUp, Building2, MapPinCheck, UserStar } from "lu
 function Features() {
     return (
         <div className="bg-bg border-t border-border py-10">
-            <div id="features" className=" mx-auto max-w-6xl py-20">
+            <div id="features" className=" mx-auto max-w-6xl lg:py-20 py-10">
 
                 <h2 className="">Features</h2>
                 <p className="mt-2">
@@ -11,7 +11,7 @@ function Features() {
                 </p>
 
 
-                <div className="mt-8 grid gap-6 md:grid-cols-3">
+                <div className="mt-8 grid lg:gap-6 gap-2 md:grid-cols-3">
                     <div className="card scale border p-6 cursor-default">
                         <MapPinCheck className="h-6 w-6 icon " />
                         <h3 className="mt-4">Complete U.S. Coverage</h3>
