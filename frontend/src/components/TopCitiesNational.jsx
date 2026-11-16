@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import {Trophy, ExternalLink, MoveRight, BuildingComplexPlus} from "lucide-react";
+import {Trophy, ExternalLink, MoveRight, BuildingComplexPlus, MousePointerClick} from "lucide-react";
 import {Link, useNavigate} from "react-router-dom";
 
 import Loader from "./Loader.jsx"
@@ -124,13 +124,14 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 <BuildingComplexPlus className="translate-y-1 text-text-primary" />
                 <h3 className="mb-1">Affordable Cities for You</h3>
             </span>
+        <p className="text-xs">
+            The cities in this area where your income goes furthest, based on your salary and household.
+        </p>
 
 
         {metroId && (
             <>
-                <p className="text-xs">
-                    The cities in this area where your income goes furthest, based on your salary and household.
-                </p>
+
 
 
 
@@ -375,8 +376,13 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
         )}
         {!metroId && (
             <>
-                <div className="flex items-center justify-center">
-                        <p>test</p>
+                <div className="flex flex-1 flex-col items-center justify-center gap-3 py-12 text-center text-text-secondary">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-bg">
+                    <MousePointerClick className="h-6 w-6" aria-hidden="true" />
+                </span>
+                    <p className="max-w-56 text-sm">
+                        Select a metro area on the map to see personalized top cities.
+                    </p>
                 </div>
             </>
         )}

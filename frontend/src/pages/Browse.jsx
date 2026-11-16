@@ -1,7 +1,8 @@
 import HeatMap from "../components/HeatMap.jsx"
 import TopCitiesNational from "../components/TopCitiesNational.jsx";
-import {BuildingComplexPlus, MapPinned, MoveLeft, MoveRight} from "lucide-react";
+import {BuildingComplexPlus, MapPinned, MoveLeft, MoveRight, UserRound} from "lucide-react";
 import {useState} from "react";
+import {Link} from "react-router-dom";
 
 function Browse() {
 
@@ -25,8 +26,16 @@ function Browse() {
     return (
 
         <div className="mx-auto grid max-w-7xl px-6 py-12">
+            <header className="flex flex-wrap items-end justify-between gap-5">
+                <div>
+                    <h2 className="">Browse Cities</h2>
+                    <p className="mt-3">Personalized heat mapping to help you find the right city.</p>
+                </div>
+                <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition hover:border-secondary hover:text-secondary">
+                    <UserRound size={18} aria-hidden="true" /> Edit profile
+                </Link>
+            </header>
             <div className="pb-10">
-                <h2 className="">Browse Personalized Choices</h2>
             </div>
 
             <div className="grid lg:grid-cols-3 grid-cols-1 gap-4">
@@ -64,9 +73,7 @@ function Browse() {
                     )}
                 </div>
 
-                <div className="col-span-1 ">
-                    <TopCitiesNational  metroId={metroId}/>
-                </div>
+                <TopCitiesNational  metroId={metroId}/>
             </div>
         </div>
     )
