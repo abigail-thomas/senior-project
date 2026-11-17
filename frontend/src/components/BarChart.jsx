@@ -1,5 +1,5 @@
 import { formatDollar } from "../utils/formatters";
-import {ChartColumnBig, House, Landmark} from "lucide-react";
+import {ChartColumnBig, House, Landmark, MessageCircleWarning} from "lucide-react";
 import EmptyState from "./EmptyState.jsx";
 /*
     Two bars comparing the user's salary to the typical household income
@@ -100,7 +100,7 @@ function BarChart({ results }) {
             : (
             // no numbers at all: one friendly message instead of four blanks
             <EmptyState
-                icon={<ChartColumnBig className="h-6 w-6" aria-hidden="true" />}
+                icon={<MessageCircleWarning className="h-6 w-6" aria-hidden="true" />}
                 title="Not Enough Local Data"
                 message={`The Census Bureau doesn't publish housing and income figures for places as small as ${results.location.city}.`}
             />

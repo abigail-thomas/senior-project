@@ -128,7 +128,7 @@ function HometownCompare({ results }) {
 
             {/* explain anything the total skipped */}
             {leftOut.length > 0 && (
-                <p className="mt-2 text-[10px] text-text-secondary">
+                <p className="mt-2 text-xs text-text-secondary">
                     *The total doesn't include {leftOut.join(", ")}, since it isn't available for both cities.
                 </p>
             )}
