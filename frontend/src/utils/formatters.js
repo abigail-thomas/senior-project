@@ -90,7 +90,7 @@ export function costColor(difference) {
         return "";
     }
 
-    return difference >= 0 ? "!text-success" : "!text-danger";
+    return difference < 0 ? "!text-success" : "!text-danger";
 }
 
 // "+$144" or "-$31"
@@ -99,5 +99,5 @@ export function formatDifference(difference) {
         return "—";
     }
 
-    return (difference > 0 ? "+" : "-") + formatDollar(Math.abs(difference));
+    return formatDollar(Math.abs(difference) + (difference < 0 ? " less " : " more"));
 }

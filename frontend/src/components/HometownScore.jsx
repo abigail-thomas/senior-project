@@ -1,4 +1,4 @@
-import {ArrowLeftRight, Scale, Gauge} from "lucide-react";
+import {ArrowLeftRight, Scale, Gauge, MessageCircleWarning  } from "lucide-react";
 import { formatDollar, scoreColor, costColor, formatDifference } from "../utils/formatters";
 import { categories, monthly, amountFor } from "../utils/epi_categories.js";
 
@@ -24,7 +24,7 @@ function HometownScore( {results} ) {
 
         return (
             <EmptyState
-                icon={<Gauge className="h-6 w-6" aria-hidden="true" />}
+                icon={<MessageCircleWarning   className="h-6 w-6" aria-hidden="true" />}
                 title="Can't compare scores yet"
                 message={`There isn't enough housing or budget data for ${missingCity} to calculate a score, so these cities can't be compared.`}
             />

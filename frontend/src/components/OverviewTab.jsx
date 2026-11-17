@@ -19,6 +19,7 @@ import {
     Info,
     Gauge,
     House,
+    MessageCircleWarning ,
 } from "lucide-react";
 
 import {getCityCosts} from "../utils/api.js";
@@ -157,7 +158,7 @@ function OverviewTab() {
                         ) : (
                             // no numbers at all: one friendly message instead of four blanks
                             <EmptyState
-                                icon={<House className="h-6 w-6" aria-hidden="true" />}
+                                icon={<MessageCircleWarning   className="h-6 w-6" aria-hidden="true" />}
                                 title="No Census data for this place"
                                 message={`The Census Bureau doesn't publish housing and income figures for places as small as ${results.location.city}.`}
                             />
@@ -204,7 +205,7 @@ function OverviewTab() {
                             </>
                         ) : (
                             <EmptyState
-                                icon={<Gauge className="h-6 w-6" aria-hidden="true" />}
+                                icon={<MessageCircleWarning   className="h-6 w-6" aria-hidden="true" />}
                                 title="Score unavailable"
                                 message={`There isn't enough housing or budget data for ${results.location.city} to calculate a score.`}
                             />

@@ -116,6 +116,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
         topTen = places;
     }
 
+    console.log(topTen);
 
     return (
 
@@ -124,16 +125,16 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 <BuildingComplexPlus className="translate-y-1 text-text-primary" />
                 <h3 className="mb-1">Affordable Cities for You</h3>
             </span>
-        <p className="text-xs">
-            The cities in this area where your income goes furthest, based on your salary and household.
-        </p>
+
 
 
         {metroId && (
             <>
 
 
-
+                <p className="text-xs">
+                    The cities in this area where your income goes furthest, based on your salary and household.
+                </p>
 
                 <div className="mt-4 mb-2 flex flex-col gap-2">
                     <label
@@ -195,8 +196,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[0].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
-                            <span className="block truncate">1. {topTen[0].name}, {topTen[0].state}</span>
-
+                            <span className="block truncate">1. {topTen[0].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {topTen[0].population.toLocaleString()} residents
+                            </span>
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
                             <span className={`font-medium ${
@@ -214,7 +218,10 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[1].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
-                            <span className="block truncate">2. {topTen[1].name}, {topTen[1].state}</span>
+                            <span className="block truncate">2. {topTen[1].name}</span>
+                            <span className="block text-xs text-text-secondary">
+                                {topTen[1].population.toLocaleString()} residents
+                            </span>
 
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -234,7 +241,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[2].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
-                            <span className="block truncate">3. {topTen[2].name}, {topTen[2].state}</span>
+                            <span className="block truncate">3. {topTen[2].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {topTen[2].population.toLocaleString()} residents
+                            </span>
 
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -253,7 +264,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[3].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
-                            <span className="block truncate">4. {topTen[3].name}, {topTen[3].state}</span>
+                            <span className="block truncate">4. {topTen[3].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {topTen[3].population.toLocaleString()} residents
+                            </span>
 
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -272,7 +287,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[4].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                         <span className="min-w-0">
-                            <span className="block truncate">5. {topTen[4].name}, {topTen[4].state}</span>
+                            <span className="block truncate">5. {topTen[4].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {topTen[4].population.toLocaleString()} residents
+                            </span>
 
                         </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -289,7 +308,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[5].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                                     <span className="min-w-0">
-                                        <span className="block truncate">6. {topTen[5].name}, {topTen[5].state}</span>
+                                        <span className="block truncate">6. {topTen[5].name}
+                                        </span>
+                                        <span className="block text-xs text-text-secondary">
+                                {topTen[5].population.toLocaleString()} residents
+                            </span>
 
                                     </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -306,7 +329,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[6].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
-                                <span className="block truncate">7. {topTen[6].name}, {topTen[6].state}</span>
+                                <span className="block truncate">7. {topTen[6].name}
+                                </span>
+                                <span className="block text-xs text-text-secondary">
+                                {topTen[6].population.toLocaleString()} residents
+                            </span>
 
                             </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -324,7 +351,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[7].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
-                                <span className="block truncate">8. {topTen[7].name}, {topTen[7].state}</span>
+                                <span className="block truncate">8. {topTen[7].name}
+                                </span>
+                                <span className="block text-xs text-text-secondary">
+                                {topTen[7].population.toLocaleString()} residents
+                            </span>
 
                             </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -338,11 +369,17 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     </Link>
                 )}
 
-                {topTen[8] && (
+                {/*
+
+                 {topTen[8] && (
                     <Link to={`/city/${topTen[8].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
-                                <span className="block truncate">9. {topTen[8].name}, {topTen[8].state}</span>
+                                <span className="block truncate">9. {topTen[8].name}
+                                </span>
+                                <span className="block text-xs text-text-secondary">
+                                {topTen[8].population.toLocaleString()} residents
+                            </span>
 
                             </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -359,7 +396,11 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                     <Link to={`/city/${topTen[9].place_ID}`}
                           className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
                             <span className="min-w-0">
-                                <span className="block truncate">10. {topTen[9].name}, {topTen[9].state}</span>
+                                <span className="block truncate">10. {topTen[9].name}
+                                </span>
+                                <span className="block text-xs text-text-secondary">
+                                {topTen[9].population.toLocaleString()} residents
+                            </span>
 
                             </span>
                         <span className="flex shrink-0 items-center gap-2">
@@ -372,6 +413,8 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                         </span>
                     </Link>
                 )}
+                */}
+
             </>
         )}
         {!metroId && (

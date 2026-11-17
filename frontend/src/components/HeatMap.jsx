@@ -44,7 +44,7 @@ function LockToMetro({ bounds }) {
 
 //  pass in level, ids, and the click so we can move from metro level to city level reusing code instead of two whole components
 // set the size so the maps stay the same size even on different pages
-function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "450px", showMetroName = true }) {
+function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "500px", showMetroName = true }) {
 
     const [mapData, setMapData] = useState(null);
     const [shapes, setShapes] = useState(null);

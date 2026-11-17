@@ -37,6 +37,23 @@ function HometownCompare({ results }) {
             difference: r.here != null && r.home != null ? r.here - r.home : null,
         }));
 
+    // totals: only add up categories both cities have, so it's a fair comparison
+    let hereTotal = 0;
+    let homeTotal = 0;
+    const leftOut = []; // categories missing for one of the cities, ex: ["Rent/Housing"]
+
+    for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
+        if (row.here != null && row.home != null) {
+            hereTotal += row.here;
+            homeTotal += row.home;
+        } else {
+            leftOut.push(row.label);
+        }
+    }
+
+    const totalDifference = hereTotal - homeTotal;
+
         return(
 
         <div className="">
@@ -99,7 +116,22 @@ function HometownCompare({ results }) {
                 ))}
             </div>
 
+            {/* total */}
+            <div className="grid grid-cols-4 gap-4 pt-3 text-sm font-semibold text-text-primary">
+                <span>Total</span>
+                <span className="text-right">{formatDollar(hereTotal)}</span>
+                <span className="text-right">{formatDollar(homeTotal)}</span>
+                <span className={`text-right ${costColor(totalDifference)}`}>
+                    {formatDifference(totalDifference)} overall
+                </span>
+            </div>
 
+            {/* explain anything the total skipped */}
+            {leftOut.length > 0 && (
+                <p className="mt-2 text-[10px] text-text-secondary">
+                    *The total doesn't include {leftOut.join(", ")}, since it isn't available for both cities.
+                </p>
+            )}
 
 
 

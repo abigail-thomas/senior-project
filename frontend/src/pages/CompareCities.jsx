@@ -85,7 +85,7 @@ function CompareCities(){
     }
 
     return (
-        <div className="bg-bg px-6 py-12">
+        <div className="bg-bg px-6 py-12 min-h-screen">
             <div className="mx-auto max-w-7xl pb-10">
                 <div className="flex items-start justify-between gap-3 sm:gap-6">
                     <div className="">

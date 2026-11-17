@@ -235,7 +235,7 @@ export default function ReviewsTab({ placeId, cityName }) {
             <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
                     <MessageSquare
-                        className="text-primary"
+                        className="text-text-primary"
                         aria-hidden="true"
                     />
                     <h2 className="text-2xl!">Life in {cityName}</h2>

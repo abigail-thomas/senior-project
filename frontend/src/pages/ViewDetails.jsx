@@ -85,7 +85,7 @@ function ViewDetails() {
 
     if (loading) {
         return (
-            <div className="bg-bg px-6 py-12">
+            <div className="bg-bg px-6 py-12 min-h-screen">
                 <Loader />
             </div>
         );

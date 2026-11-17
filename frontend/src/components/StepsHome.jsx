@@ -2,7 +2,7 @@ import { Search, Gauge, ArrowLeftRight } from "lucide-react";
 
 function StepsHome() {
     return (
-        <div className="bg-bg border-t border-border lg:py-20 py-10">
+        <div className="bg-bg  lg:py-20 py-10">
             <div className="mx-auto max-w-6xl">
                 <h2>Simple Steps</h2>
                 <p className="mt-2 ">From searching to saving in three steps.</p>

@@ -28,8 +28,13 @@ function Browse() {
         <div className="mx-auto grid max-w-7xl px-6 py-12">
             <header className="flex flex-wrap items-end justify-between gap-5">
                 <div>
-                    <h2 className="">Browse Cities</h2>
-                    <p className="mt-3">Personalized heat mapping to help you find the right city.</p>
+                    <p className="text-sm font-semibold uppercase  uppercase tracking-[0.18em]  ">
+                        Browse
+                    </p>
+                    <h1 className="mt-2">Find Your Next City</h1>
+                    <p className="mt-2 ">
+                        See where your salary goes furthest, metro by metro.
+                    </p>
                 </div>
 
             </header>
@@ -40,7 +45,7 @@ function Browse() {
                 <div className="lg:col-span-2 col-span-1 rounded-xl border border-border bg-white p-6">
                 <span className="flex items-baseline gap-2">
                 <MapPinned className="translate-y-1 text-text-primary" />
-                <h3 className="mb-1">Find Your Next City</h3>
+                <h3 className="mb-1">Your Affordability Map</h3>
                 </span>
                     {metroId ? (
                         // metro view
@@ -60,14 +65,14 @@ function Browse() {
                     ) : (
                         // US view
                         <p className="text-xs mb-5">
-                            Search any city in the U.S. with a personalized affordability score ranking.
+                            Click a U.S. metro area to see how its cities score for your personalized preferences.
                         </p>
                     )}
                     {/* the whole US by metro, or one metro cities after clicking in */}
                     {metroId ? (
-                        <HeatMap key={metroId} level="city" metroId={metroId} height="450px" showMetroName={false} />
+                        <HeatMap key={metroId} level="city" metroId={metroId} height="500px" showMetroName={false} />
                     ) : (
-                        <HeatMap key="metro" level="metro" onMetroClick={openMetro} height="450px" />
+                        <HeatMap key="metro" level="metro" onMetroClick={openMetro} height="500px" />
                     )}
                 </div>
 

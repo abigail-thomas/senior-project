@@ -25,9 +25,13 @@ function Home({isAuthenticated}) {
                 </p>
             </div>
 
-            <div className="px-4">
+            <div className="lg:px-0 px-4 ">
                 <CityLookup/>
-                <Stats />
+
+            </div>
+            <Stats />
+
+            <div className="lg:px-0 px-4 ">
                 <StepsHome/>
                 <ScoreHome/>
                 <Features />
@@ -39,7 +43,8 @@ function Home({isAuthenticated}) {
                 <p className="mt-2 text-text-secondary">
                     {isAuthenticated
                         ? "See the most affordable cities for your salary and household."
-                        : "Create a free account to get personalized scores and save favorite cities."}                </p>
+                        : "Create a free account to get personalized scores and save favorite cities."}
+                </p>
 
                 <Link
                     to={isAuthenticated ? "/browse" : "/signup"}

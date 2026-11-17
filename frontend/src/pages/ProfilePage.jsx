@@ -338,7 +338,7 @@ function ProfilePage({ setDisplayName }) {
         (form.first_name[0] || "") + (form.last_name[0] || "");
 
     return (
-        <main className="bg-bg px-4 py-8 sm:px-6 sm:py-12">
+        <main className="bg-bg px-4 py-8 sm:px-6 sm:py-12 min-h-screen">
             <div className="mx-auto max-w-5xl">
                 <header className="mb-8">
                     <p className="mb-2 text-xs! font-semibold uppercase tracking-widest text-primary!">
