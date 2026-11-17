@@ -1,7 +1,8 @@
-import {ArrowLeftRight} from "lucide-react";
+import {ArrowLeftRight, Scale, Gauge} from "lucide-react";
 import { formatDollar, scoreColor, costColor, formatDifference } from "../utils/formatters";
 import { categories, monthly, amountFor } from "../utils/epi_categories.js";
 
+import EmptyState from "./EmptyState.jsx";
 
 function HometownScore( {results} ) {
     const hometown = results.hometown;
@@ -13,6 +14,22 @@ function HometownScore( {results} ) {
     }
     const here = results.breakdown;
     const home = hometown.breakdown;
+
+    if (results.personalScore == null || hometown.score == null) {
+        // name whichever city is missing its score
+        let missingCity = results.location.city;
+        if (results.personalScore) {
+            missingCity = hometown.name;
+        }
+
+        return (
+            <EmptyState
+                icon={<Gauge className="h-6 w-6" aria-hidden="true" />}
+                title="Can't compare scores yet"
+                message={`There isn't enough housing or budget data for ${missingCity} to calculate a score, so these cities can't be compared.`}
+            />
+        );
+    }
 
     // remove childcare row for users w 0 children
     const rows = categories

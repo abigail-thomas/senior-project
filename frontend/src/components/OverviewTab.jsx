@@ -7,6 +7,8 @@ import CityBreakdown from "./CityBreakdown.jsx";
 import BarChart from "./BarChart.jsx";
 import { formatRPP, formatDollar, formatPercent, scoreColor } from "../utils/formatters";
 
+
+import EmptyState from "./EmptyState.jsx";
 import {
     TrendingUp,
     TrendingUpDown,
@@ -14,7 +16,9 @@ import {
     MapPin,
     BuildingComplex,
     Houses,
-    Info
+    Info,
+    Gauge,
+    House,
 } from "lucide-react";
 
 import {getCityCosts} from "../utils/api.js";
@@ -83,6 +87,13 @@ function OverviewTab() {
         );
     }
 
+    // does this city have ANY Census housing/income numbers?
+    const housing = results.housing;
+    const hasCensusData =
+        housing.medianRent != null ||
+        housing.medianIncome != null ||
+        housing.medianHomeValue != null ||
+        housing.rentPercentIncome != null;
 
     return (
         <div className="">
@@ -96,68 +107,62 @@ function OverviewTab() {
                     <CityBreakdown breakdown={results.breakdown} />
 
                     {/* census figures, measured for this city */}
-                    <div className="grid grid-cols-1 rounded-xl border border-border bg-white p-6">
-
+                    <div className="flex flex-col rounded-xl border border-border bg-white p-6">
+                        {/* the heading always shows */}
                         <span className="flex items-baseline gap-2">
-                            <Houses className="translate-y-1 text-text-primary" />
-                            <h3 className="mb-1">Housing & Income</h3>
-                        </span>
+        <House className="translate-y-1 text-text-primary" />
+        <h3 className="mb-1">Housing & Income</h3>
+    </span>
+                        <p className="text-xs text-text-secondary">Census ACS 2020–2024 data</p>
 
-                        <p className="mb-5 text-xs text-text-secondary">
-                            Census ACS 2020-2024 data
-                        </p>
-
-                        <div className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                <span className="text-sm text-text-secondary">
-                                    Median rent
-                                </span>
-                                <span className="font-medium text-text-primary!">
-                                    {formatDollar(results.housing.medianRent)}
-                                </span>
-                            </div>
-
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                <span className="text-sm text-text-secondary">
-                                    Median income
-                                </span>
-                                <span className="font-medium !text-text-primary">
-                                    {formatDollar(results.housing.medianIncome)}
-                                </span>
-                            </div>
-
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                <span className="text-sm text-text-secondary">
-                                    Median home value
-                                </span>
-                                <span className="font-medium !text-text-primary">
-                                    {formatDollar(
-                                        results.housing.medianHomeValue
+                        {hasCensusData ? (
+                            // at least one number: show the rows, with "Not published" for any missing one
+                            <div className="mt-4 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+                                <div className="flex justify-between border-b border-border py-3 text-sm">
+                                    <span className="text-text-secondary">Median rent</span>
+                                    {housing.medianRent != null ? (
+                                        <span className="font-medium">{formatDollar(housing.medianRent)}</span>
+                                    ) : (
+                                        <span className="text-xs text-text-secondary">Not published</span>
                                     )}
-                                </span>
-                            </div>
+                                </div>
 
-                            <div className="flex items-baseline justify-between border-b border-border pb-2">
-                                <span className="text-sm text-text-secondary">
-                                    Rent as % of income
-                                </span>
-                                <span
-                                    className={`font-medium text-text-primary!${
-                                        formatPercent(
-                                            results.housing.rentPercentIncome
-                                        ).color
-                                    }`}
-                                >
-                                    {
-                                        formatPercent(
-                                            results.housing.rentPercentIncome
-                                        ).percent
-                                    }
-                                </span>
+                                <div className="flex justify-between border-b border-border py-3 text-sm">
+                                    <span className="text-text-secondary">Median income</span>
+                                    {housing.medianIncome != null ? (
+                                        <span className="font-medium">{formatDollar(housing.medianIncome)}</span>
+                                    ) : (
+                                        <span className="text-xs text-text-secondary">Not published</span>
+                                    )}
+                                </div>
+
+                                <div className="flex justify-between border-b border-border py-3 text-sm">
+                                    <span className="text-text-secondary">Median home value</span>
+                                    {housing.medianHomeValue != null ? (
+                                        <span className="font-medium">{formatDollar(housing.medianHomeValue)}</span>
+                                    ) : (
+                                        <span className="text-xs text-text-secondary">Not published</span>
+                                    )}
+                                </div>
+
+                                <div className="flex justify-between border-b border-border py-3 text-sm">
+                                    <span className="text-text-secondary">Rent as % of income</span>
+                                    {housing.rentPercentIncome != null ? (
+                                        <span className="font-medium">{housing.rentPercentIncome}%</span>
+                                    ) : (
+                                        <span className="text-xs text-text-secondary">Not published</span>
+                                    )}
+                                </div>
                             </div>
-                        </div>
+                        ) : (
+                            // no numbers at all: one friendly message instead of four blanks
+                            <EmptyState
+                                icon={<House className="h-6 w-6" aria-hidden="true" />}
+                                title="No Census data for this place"
+                                message={`The Census Bureau doesn't publish housing and income figures for places as small as ${results.location.city}.`}
+                            />
+                        )}
                     </div>
-
                 </div>
 
                 {/* sidebar */}
@@ -177,23 +182,35 @@ function OverviewTab() {
                             <h3 className="">Affordability Score</h3>
                         </span>
 
-                        <span
-                            className={` mt-4 flex items-center justify-center gap-2 bg-white! text-5xl font-medium ${scoreColor(
-                                results.personalScore
-                            )}`}
-                        >
+                        {results.personalScore != null ? (
+                            <>
+                                 <span
+                                     className={` mt-4 flex items-center justify-center gap-2 bg-white! text-5xl font-medium ${scoreColor(
+                                         results.personalScore
+                                     )}`}
+                                 >
 
                             {scoreIcon(results.personalScore)}
-                            <span className="mr-8">
+                                     <span className="mr-8">
                                 {results.personalScore ??
                                     "sign in to see your score"}
                             </span>
 
                         </span>
 
-                        <CoverageBar score={results.personalScore}/>
+                                <CoverageBar score={results.personalScore}/>
 
-                        <ScoreLegend open={showScoreLegend} onClose={() => setShowScoreLegend(false)}/>
+                                <ScoreLegend open={showScoreLegend} onClose={() => setShowScoreLegend(false)}/>
+                            </>
+                        ) : (
+                            <EmptyState
+                                icon={<Gauge className="h-6 w-6" aria-hidden="true" />}
+                                title="Score unavailable"
+                                message={`There isn't enough housing or budget data for ${results.location.city} to calculate a score.`}
+                            />
+                        )}
+
+
                     </div>
 
                     {/* bea price level for the whole metro */}

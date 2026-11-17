@@ -91,7 +91,7 @@ function ComparisonTab() {
 
 
     return (
-        <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 ">
+        <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 grid-cols-1">
 
             {/* left side */}
             <div className="flex flex-col col-span-1  gap-4 ">
@@ -111,7 +111,7 @@ function ComparisonTab() {
 
 
             {/* right side */}
-            <div className="grid col-span-2  gap-4 ">
+            <div className="grid xl:col-span-2  gap-4 ">
                 <div className=" rounded-xl border border-border bg-white p-6">
                     {results.location.placeId === results.hometown.place_ID ? (
                         <h3>This is your hometown.</h3>
