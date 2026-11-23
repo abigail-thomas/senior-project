@@ -354,8 +354,8 @@ function BudgetPage() {
 
 	return (
 		<main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
-			<section aria-labelledby="custom-budget-heading" className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
-				<h2 id="custom-budget-heading" className="mb-0 lg:col-span-2">Custom Budget</h2>
+			<section aria-labelledby="custom-budget-heading" className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
+				<h2 id="custom-budget-heading" className="mb-0 md:col-span-2">Custom Budget</h2>
 
 				<form className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
 					<div className="grid gap-3 sm:col-span-2">
