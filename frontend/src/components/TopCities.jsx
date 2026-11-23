@@ -7,17 +7,12 @@ import EmptyState from "./EmptyState.jsx";
 const MAP_URL = "http://localhost:8000/api/map/city/";
 
 
-const green = "#22C55E";
-const amber = "#F59E0B";
-const red = "#EF4444";
-
 
 function TopCities( {placeId} ) {
     const [data, setData] = useState(null);
     const navigate = useNavigate();
 
 
-    const above69 = [];
 
     useEffect(() => {
         let ignore = false;
@@ -110,7 +105,7 @@ function TopCities( {placeId} ) {
                 ${
                                 data.top_cities[1].score < 50 ? `text-danger` :
                                     data.top_cities[1].score > 69 ? `text-success` :
-                                        `text-amber`
+                                        `text-warning`
                             }`}>{data.top_cities[1].score}
 
                                 <button
@@ -130,7 +125,7 @@ function TopCities( {placeId} ) {
                 ${
                                 data.top_cities[2].score < 50 ? `text-danger` :
                                     data.top_cities[2].score > 69 ? `text-success` :
-                                        `text-amber`
+                                        `text-warning`
                             }`}>{data.top_cities[2].score}
 
                                 <button
@@ -151,7 +146,7 @@ function TopCities( {placeId} ) {
                 ${
                                 data.top_cities[3].score < 50 ? `text-danger` :
                                     data.top_cities[3].score > 69 ? `text-success` :
-                                        `text-amber`
+                                        `text-warning`
                             }`}>{data.top_cities[3].score}
 
                                 <button
@@ -171,7 +166,7 @@ function TopCities( {placeId} ) {
                 ${
                                 data.top_cities[4].score < 50 ? `text-danger` :
                                     data.top_cities[4].score > 69 ? `text-success` :
-                                        `text-amber`
+                                        `text-warning`
                             }`}>{data.top_cities[4].score}
 
                                 <button
@@ -189,7 +184,7 @@ function TopCities( {placeId} ) {
                 ${
                             data.top_cities[5].score < 50 ? `text-danger` :
                                 data.top_cities[5].score > 69 ? `text-success` :
-                                    `text-amber`
+                                    `text-warning`
                         }`}>{data.top_cities[5].score}
 
                             <button
@@ -208,7 +203,7 @@ function TopCities( {placeId} ) {
                 ${
                                 data.top_cities[6].score < 50 ? `text-danger` :
                                     data.top_cities[6].score > 69 ? `text-success` :
-                                        `text-amber`
+                                        `text-warning`
                             }`}>{data.top_cities[6].score}
 
                                 <button
@@ -227,7 +222,7 @@ function TopCities( {placeId} ) {
                 ${
                                 data.top_cities[7].score < 50 ? `text-danger` :
                                     data.top_cities[7].score > 69 ? `text-success` :
-                                        `text-amber`
+                                        `text-warning`
                             }`}>{data.top_cities[7].score}
 
                                 <button

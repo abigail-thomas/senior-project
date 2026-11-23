@@ -122,7 +122,7 @@ function HometownCompare({ results }) {
                 <span className="text-right">{formatDollar(hereTotal)}</span>
                 <span className="text-right">{formatDollar(homeTotal)}</span>
                 <span className={`text-right ${costColor(totalDifference)}`}>
-                    {formatDifference(totalDifference)} overall
+                    {formatDifference(totalDifference)} overall <br/> <span className=" font-light !text-text-primary">than your hometown</span>
                 </span>
             </div>
 
