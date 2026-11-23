@@ -213,15 +213,17 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     ];
 
     return (
-        <main className="min-h-screen bg-bg px-6 py-16 font-gabarito">
-            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-10 shadow-sm">
+        <main className="min-h-screen bg-bg px-4 py-8 font-gabarito sm:px-6 sm:py-16">
+            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-4 shadow-sm sm:p-10">
 
                 {/* Stepper */}
                 <ul className="mb-10 flex flex-row gap-x-2">
                     {steps.map((s) => (
                         <li
                             key={s.number}
-                            className="group flex shrink basis-0 flex-1 items-center gap-2"
+                            className={`group ${
+                                step === s.number ? "flex" : "hidden sm:flex"
+                            } shrink basis-0 flex-1 items-center gap-2`}
                         >
                             <div className="inline-flex shrink-0 min-h-7 items-center justify-center align-middle text-xs">
                                 <span
@@ -251,11 +253,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                             Your account
                         </p>
 
-                        <h1 className="mb-2">Create your account</h1>
-
-                        <p className="mb-8 text-text-secondary">
-                            Start by creating your account.
-                        </p>
+                        <h1 className="mb-2 text-2xl">Sign Up</h1>
                     </>
                 )}
 
@@ -433,8 +431,8 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 </label>
                             </div>
 
-                            <div className="mt-2 flex justify-end">
-                                <button type="submit" className="btn px-8">
+                            <div className="mt-2 flex justify-center sm:justify-end">
+                                <button type="submit" className="btn w-[95%] sm:w-32">
                                     Continue
                                 </button>
                             </div>
@@ -558,16 +556,16 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 </div>
                             </div>
 
-                            <div className="mt-2 flex justify-end gap-3">
+                            <div className="mt-2 flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-end">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
 
-                                <button type="submit" className="btn px-8">
+                                <button type="submit" className="btn w-[95%] sm:w-32">
                                     Continue
                                 </button>
                             </div>
@@ -622,11 +620,11 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 />
                             </div>
 
-                            <div className="mt-2 flex justify-end gap-3">
+                            <div className="mt-2 flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-end">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
@@ -634,12 +632,12 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={(event) => handleSubmit(event, true)}
-                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
                                 >
                                     Skip for now
                                 </button>
 
-                                <button type="submit" className="btn px-8">
+                                <button type="submit" className="btn w-[95%] sm:w-32">
                                     Create Account
                                 </button>
                             </div>
