@@ -111,7 +111,7 @@ function ComparisonTab() {
 
                     </div>
 
-                    <div className="order-4">
+                    <div className="order-4 flex flex-col xl:flex-1">
                         <TopCities placeId={placeId} />
 
                     </div>

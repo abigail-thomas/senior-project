@@ -61,184 +61,125 @@ function TopCities( {placeId} ) {
         <div className="bg-white rounded-xl border-border border p-6 flex-1 flex flex-col">
             <span className="flex items-baseline gap-2">
                 <Trophy className="translate-y-1 text-text-primary" />
-                <h3 className="mb-1">Nearby Cities for You</h3>
+                <h3 className="mb-2">Nearby Cities for You</h3>
             </span>
 
 
             {data ? (
                 <>
                     {data.rank ? (
-                        <p className=" text-xs">
+                        <p className="pb-2 text-xs">
                             {data.city.name} ranks #{data.rank} out of {data.ranked_total} cities in this metropolitan area.
                             Here are the most affordable cities for you in the same metro.
                         </p>
                     ) :
-                        <p className=" text-xs">
+                        <p className=" pb-2 text-xs">
                             Here are the most affordable cities for you in the same metro.
                         </p>
                     }
 
 
 
-                    <div className="flex justify-between text-medium! py-1 border-b border-border mt-4 text-text-primary!">
-                        <span>1. {data.top_cities[0].name}</span>
-                        <span className={`font-medium flex items-center gap-2
-                ${
-                            data.top_cities[0].score < 50 ? `text-danger` :
-                                data.top_cities[0].score > 69 ? `text-success` :
-                                    `text-warning`
-                        }`}>{data.top_cities[0].score}
-
-                            <button
-                                onClick={() => navigate(`/city/${data.cities_score[0].place_ID}`)}
-                                type="button"
-                                className="group  hover:cursor-pointer ">
+                    <Link to={`/city/${data.top_cities[0].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                        <span className="min-w-0">
+                            <span className="block truncate">1. {data.top_cities[0].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {data.top_cities[0].population.toLocaleString()} residents
+                            </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                            <span className={`font-medium ${
+                                data.top_cities[0].score < 50 ? "text-danger" :
+                                    data.top_cities[0].score >= 70 ? "text-success" :
+                                        "text-warning"
+                            }`}>{data.top_cities[0].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                    </div>
+                        </span>
+                    </Link>
 
-                    {data.top_cities[1] && (
-                        <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
-                            <span>2. {data.top_cities[1].name}</span>
-                            <span className={`font-medium flex items-center gap-2
-                ${
-                                data.top_cities[1].score < 50 ? `text-danger` :
-                                    data.top_cities[1].score > 69 ? `text-success` :
-                                        `text-warning`
-                            }`}>{data.top_cities[1].score}
-
-                                <button
-                                    onClick={() => navigate(`/city/${data.cities_score[1].place_ID}`)}
-                                    type="button"
-                                    className="group  hover:cursor-pointer ">
+                    <Link to={`/city/${data.top_cities[1].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                        <span className="min-w-0">
+                            <span className="block truncate">2. {data.top_cities[1].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {data.top_cities[1].population.toLocaleString()} residents
+                            </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                            <span className={`font-medium ${
+                                data.top_cities[1].score < 50 ? "text-danger" :
+                                    data.top_cities[1].score >= 70 ? "text-success" :
+                                        "text-warning"
+                            }`}>{data.top_cities[1].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                        </div>
-                    )}
+                        </span>
+                    </Link>
 
-                    {data.top_cities[2] && (
-                        <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
-                            <span>3. {data.top_cities[2].name}</span>
-                            <span className={`font-medium flex items-center gap-2
-                ${
-                                data.top_cities[2].score < 50 ? `text-danger` :
-                                    data.top_cities[2].score > 69 ? `text-success` :
-                                        `text-warning`
-                            }`}>{data.top_cities[2].score}
-
-                                <button
-                                    onClick={() => navigate(`/city/${data.cities_score[2].place_ID}`)}
-                                    type="button"
-                                    className="group  hover:cursor-pointer ">
+                    <Link to={`/city/${data.top_cities[2].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                        <span className="min-w-0">
+                            <span className="block truncate">3. {data.top_cities[2].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {data.top_cities[2].population.toLocaleString()} residents
+                            </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                            <span className={`font-medium ${
+                                data.top_cities[2].score < 50 ? "text-danger" :
+                                    data.top_cities[2].score >= 70 ? "text-success" :
+                                        "text-warning"
+                            }`}>{data.top_cities[2].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
+                        </span>
+                    </Link>
 
-                        </div>
-                    )}
-
-                    {data.top_cities[3] && (
-                        <div className="flex justify-between text-medium! py-1 border-b border-border mt-1 text-text-primary!">
-                            <span>4. {data.top_cities[3].name}</span>
-                            <span className={`font-medium flex items-center gap-2
-                ${
-                                data.top_cities[3].score < 50 ? `text-danger` :
-                                    data.top_cities[3].score > 69 ? `text-success` :
-                                        `text-warning`
-                            }`}>{data.top_cities[3].score}
-
-                                <button
-                                    onClick={() => navigate(`/city/${data.cities_score[3].place_ID}`)}
-                                    type="button"
-                                    className="group  hover:cursor-pointer ">
+                    <Link to={`/city/${data.top_cities[3].place_ID}`}
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                        <span className="min-w-0">
+                            <span className="block truncate">4. {data.top_cities[3].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {data.top_cities[3].population.toLocaleString()} residents
+                            </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                            <span className={`font-medium ${
+                                data.top_cities[3].score < 50 ? "text-danger" :
+                                    data.top_cities[3].score >= 70 ? "text-success" :
+                                        "text-warning"
+                            }`}>{data.top_cities[3].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                        </div>
-                    )}
+                        </span>
+                    </Link>
 
-                    {data.top_cities[4] && (
-                        <div className="flex justify-between text-medium! border-b border-border py-1 mt-1 text-text-primary!">
-                            <span>5. {data.top_cities[4].name}</span>
-                            <span className={`font-medium flex items-center gap-2
-                ${
-                                data.top_cities[4].score < 50 ? `text-danger` :
-                                    data.top_cities[4].score > 69 ? `text-success` :
-                                        `text-warning`
-                            }`}>{data.top_cities[4].score}
-
-                                <button
-                                    onClick={() => navigate(`/city/${data.cities_score[4].place_ID}`)}
-                                    type="button"
-                                    className="group  hover:cursor-pointer ">
+                    <Link to={`/city/${data.top_cities[4].place_ID}`}
+                          className="group flex items-center justify-between gap-3  py-2 text-sm text-text-primary">
+                        <span className="min-w-0">
+                            <span className="block truncate">5. {data.top_cities[4].name}
+                            </span>
+                            <span className="block text-xs text-text-secondary">
+                                {data.top_cities[4].population.toLocaleString()} residents
+                            </span>
+                        </span>
+                        <span className="flex shrink-0 items-center gap-2">
+                            <span className={`font-medium ${
+                                data.top_cities[4].score < 50 ? "text-danger" :
+                                    data.top_cities[4].score >= 70 ? "text-success" :
+                                        "text-warning"
+                            }`}>{data.top_cities[4].score}</span>
                             <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                        </div>
-                    )}{data.top_cities[5] && (
-                    <div className="flex justify-between text-medium! border-b border-border py-1 mt-1 text-text-primary!">
-                        <span>6. {data.top_cities[5].name}</span>
-                        <span className={`font-medium flex items-center gap-2
-                ${
-                            data.top_cities[5].score < 50 ? `text-danger` :
-                                data.top_cities[5].score > 69 ? `text-success` :
-                                    `text-warning`
-                        }`}>{data.top_cities[5].score}
+                        </span>
+                    </Link>
 
-                            <button
-                                onClick={() => navigate(`/city/${data.cities_score[5].place_ID}`)}
-                                type="button"
-                                className="group  hover:cursor-pointer ">
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                    </div>
-                )}
-                    {data.top_cities[6] && (
-                        <div className="flex justify-between text-medium! border-b border-border py-1 mt-1 text-text-primary!">
-                            <span>7. {data.top_cities[6].name}</span>
-                            <span className={`font-medium flex items-center gap-2
-                ${
-                                data.top_cities[6].score < 50 ? `text-danger` :
-                                    data.top_cities[6].score > 69 ? `text-success` :
-                                        `text-warning`
-                            }`}>{data.top_cities[6].score}
-
-                                <button
-                                    onClick={() => navigate(`/city/${data.cities_score[6].place_ID}`)}
-                                    type="button"
-                                    className="group  hover:cursor-pointer ">
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                        </div>
-                    )}
-                    {data.top_cities[7] && (
-                        <div className="flex justify-between text-medium!  py-1 mt-1 text-text-primary!">
-                            <span>8. {data.top_cities[7].name}</span>
-                            <span className={`font-medium flex items-center gap-2
-                ${
-                                data.top_cities[7].score < 50 ? `text-danger` :
-                                    data.top_cities[7].score > 69 ? `text-success` :
-                                        `text-warning`
-                            }`}>{data.top_cities[7].score}
-
-                                <button
-                                    onClick={() => navigate(`/city/${data.cities_score[7].place_ID}`)}
-                                    type="button"
-                                    className="group  hover:cursor-pointer ">
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                    </button>
-                </span>
-                        </div>
-                    )}
 
 
                 </>
             ): (
-                // no numbers at all: one friendly message instead of four blanks
+                // no numbers at all
                 <EmptyState
                     icon={<MessageCircleWarning   className="h-6 w-6" aria-hidden="true" />}
                     title="Not Enough Local Data"

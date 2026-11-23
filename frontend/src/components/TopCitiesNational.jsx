@@ -184,7 +184,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 {/* nothing this size here */}
                 {places && places.length === 0 && (
                     <p className="py-4 text-center text-xs text-text-secondary">
-                        No cities this size here. Try “Any size.”
+                        No cities this size here. Try a smaller population size.
                     </p>
                 )}
 
