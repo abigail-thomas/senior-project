@@ -22,6 +22,15 @@ function comparison(value, localValue) {
   return `${Math.abs(difference).toFixed(1)}% ${difference > 0 ? 'above' : 'below'} the local figure`;
 }
 
+function amountColor(amount, reference, overLimitColor = 'text-danger!') {
+  if (amount === null || reference === null) return 'text-text-primary!';
+  const amountCents = Math.round(amount * 100);
+  const referenceCents = Math.round(reference * 100);
+  if (amountCents > referenceCents) return overLimitColor;
+  if (amountCents === referenceCents) return 'text-warning!';
+  return 'text-success!';
+}
+
 function DashboardPage({ username }) {
   const [profile, setProfile] = useState(null);
   const [costs, setCosts] = useState(null);
@@ -59,13 +68,20 @@ function DashboardPage({ username }) {
   const rentShare = medianRent !== null && monthlySalary > 0
     ? ((medianRent / monthlySalary) * 100).toFixed(1) : null;
 
+  const combinedHousingCosts = medianRent === null || localHousing === null
+    ? null
+    : medianRent + localHousing;
+  const localCostColor = amountColor(medianRent, monthlySalary) === 'text-danger!'
+    ? 'text-danger!'
+    : amountColor(combinedHousingCosts, monthlySalary, 'text-warning!');
+
   const overview = [
     { label: 'Your annual salary', value: salary, detail: 'From your profile' },
     { label: 'Your monthly salary', value: monthlySalary, detail: 'Annual salary divided by 12' },
-    { label: 'Median household income', value: medianIncome, detail: 'Annual · Census ACS 2020–2024' },
-    { label: 'Median monthly rent', value: medianRent, detail: 'Census ACS 2020–2024' },
-    { label: 'Your monthly housing spending', value: housingSpend, detail: housingSpend === null ? 'Add spending in Edit profile' : 'From your profile' },
-    { label: 'Local monthly housing costs', value: localHousing, detail: 'Census ACS 2020–2024' },
+    { label: 'Your monthly housing spending', value: housingSpend, color: amountColor(housingSpend, localHousing), detail: housingSpend === null ? 'Add spending in Edit profile' : 'From your profile' },
+    { label: 'Median household income', value: medianIncome, color: amountColor(medianIncome, salary), detail: 'Annual · Census ACS 2020–2024' },
+    { label: 'Median monthly rent', value: medianRent, color: localCostColor, detail: 'Census ACS 2020–2024' },
+    { label: 'Local monthly housing costs', value: localHousing, color: localCostColor, detail: 'Census ACS 2020–2024' },
   ];
   const spending = [
     { label: 'Food', value: number(profile?.food_spend) },
@@ -87,28 +103,28 @@ function DashboardPage({ username }) {
           </Link>
         </header>
 
-        <section aria-labelledby="current-city-heading" className="overflow-hidden rounded-2xl border bg-white ">
-          <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-6 py-6 sm:px-8">
+        <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-2xl border bg-white ">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-4 py-5 sm:px-8 sm:py-6">
             <div>
               <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin size={17} aria-hidden="true" /> YOUR CURRENT CITY</div>
               <h2 id="current-city-heading">{city ? `${city.name}, ${city.state} overview` : loading ? 'Loading city...' : 'City overview'}</h2>
-              <p className="mt-2 text-sm">Your saved profile alongside local housing and income figures.</p>
+              <p className="mt-2 hidden text-sm sm:block">Your saved profile alongside local housing and income figures.</p>
             </div>
             <span className="rounded-full bg-white px-3 py-1.5 text-xs font-medium text-text-secondary">Profile location</span>
           </div>
           {loading && <p role="status" className="px-6 pt-6 sm:px-8">Loading your dashboard...</p>}
           {error && <p role="alert" className="px-6 pt-6 text-danger sm:px-8">{error}</p>}
           {profile && (
-          <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_290px]">
+          <div className="grid gap-6 p-3 sm:p-8 lg:grid-cols-[minmax(0,1fr)_290px]">
             <div>
-              <h3 className="mb-1 text-xl">Housing &amp; Income</h3>
-              <p className="mb-5 text-sm">A quick look at your income alongside local costs.</p>
-              <div className="grid gap-3 sm:grid-cols-3">
-                {overview.map(({ label, value, detail }) => (
-                  <div key={label} className="rounded-xl border bg-bg p-4">
+              <h3 className="mb-3 text-xl sm:mb-1">Housing &amp; Income</h3>
+              <p className="mb-5 hidden text-sm sm:block">A quick look at your income alongside local costs.</p>
+              <div className="grid gap-2 min-[360px]:max-sm:grid-flow-col min-[360px]:max-sm:grid-cols-2 min-[360px]:max-sm:grid-rows-3 sm:grid-cols-3 sm:gap-3">
+                {overview.map(({ label, value, detail, color = 'text-text-primary!' }) => (
+                  <div key={label} className="rounded-xl border bg-bg p-3 sm:p-4">
                     <p className="text-sm">{label}</p>
-                    <p className="my-3 text-2xl font-bold text-text-primary">{formatDollar(value === null ? null : Math.round(value))}</p>
-                    <p className="text-xs">{detail}</p>
+                    <p className={`mt-2 wrap-anywhere text-xl font-bold ${color} sm:my-3 sm:text-2xl`}>{formatDollar(value === null ? null : Math.round(value))}</p>
+                    <p className="hidden text-xs sm:block">{detail}</p>
                   </div>
                 ))}
               </div>
@@ -142,7 +158,7 @@ function DashboardPage({ username }) {
                   <p className="mt-1">{rentShare === null ? 'Not available' : `${rentShare}% of your monthly salary`}</p>
                 </div>
               </div>
-              <p className="mt-5 text-xs">The income comparison uses your individual salary and the city's household median, which may include multiple earners. Monthly salary is annual salary divided by 12, without a tax adjustment.</p>
+              <p className="mt-5 hidden text-xs sm:block">The income comparison uses your individual salary and the city's household median, which may include multiple earners. Monthly salary is annual salary divided by 12, without a tax adjustment.</p>
               {city.place_ID &&
                   <Link to={`/city/${city.place_ID}`}
                         className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">
@@ -161,7 +177,7 @@ function DashboardPage({ username }) {
               <h2 id="favorites-heading">Favorite cities</h2>
               <p className="mt-2 text-sm">Saved cities will appear here as cards you can browse.</p>
             </div>
-            <Link to="/" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities
+            <Link to="/browse" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities
               <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
             </Link>
           </div>

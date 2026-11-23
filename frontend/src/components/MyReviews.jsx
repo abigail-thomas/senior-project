@@ -28,7 +28,7 @@ export default function MyReviews() {
             <MessageSquare className="mx-auto mb-4 text-primary" size={32} aria-hidden="true" />
             <h3 className="text-xl">No reviews yet</h3>
             <p className="mx-auto mt-2 max-w-md text-sm">Reviews you post from a city's Reviews tab will appear here.</p>
-            <Link to="/" className="btn mt-6 inline-flex">Explore cities</Link>
+            <Link to="/browse" className="btn mt-6 inline-flex">Explore cities</Link>
         </div>
     );
 
