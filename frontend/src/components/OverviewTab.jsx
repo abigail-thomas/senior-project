@@ -215,7 +215,6 @@ function OverviewTab() {
                     </div>
 
                     {/* bea price level for the whole metro */}
-                    { results.priceParities.allItems && (
 
                     <div className="rounded-xl border border-border bg-white p-6">
                         <span className="flex items-baseline gap-2">
@@ -223,69 +222,76 @@ function OverviewTab() {
                             <h3>{results.location.metro}</h3>
                         </span>
 
-                        <p className="mb-4 text-xs text-text-secondary">
-                            Metro price level - BEA 2024
-                        </p>
+                        { results.priceParities.allItems && (
 
-                        <div className="flex items-baseline gap-2">
-                            <h3
-                                className={
-                                    formatRPP(results.priceParities.allItems)
-                                        .color
-                                }
-                            >
-                                {
-                                    formatRPP(results.priceParities.allItems)
-                                        .percent
-                                }
-                            </h3>
-                            <p className="text-sm text-text-secondary">
-                                {
-                                    formatRPP(results.priceParities.allItems)
-                                        .direction
-                                }
-                            </p>
-                        </div>
+                            <>
+                                <p className="mb-4 text-xs text-text-secondary">
+                                    Metro price level - BEA 2024
+                                </p>
 
-                        <p className="mt-3 text-xs text-text-secondary">
-                            Covers goods, housing, utilities, and services
-                            across the whole metro area.
-                        </p>
-                        <div className="mt-5 grid gap-2 border-t border-border pt-4">
-                            {[
-                                ["Housing", results.priceParities.housing],
-                                ["Goods", results.priceParities.goods],
-                                ["Utilities", results.priceParities.utilities],
-                                ["Services", results.priceParities.otherServices],
-                            ].map(([label, value]) => (
-                                <div key={label} className="flex items-baseline justify-between text-sm">
-                                    <span className="text-text-secondary">{label}</span>
+                                <div className="flex items-baseline gap-2">
+                                    <h3
+                                        className={
+                                            formatRPP(results.priceParities.allItems)
+                                                .color
+                                        }
+                                    >
+                                        {
+                                            formatRPP(results.priceParities.allItems)
+                                                .percent
+                                        }
+                                    </h3>
+                                    <p className="text-sm text-text-secondary">
+                                        {
+                                            formatRPP(results.priceParities.allItems)
+                                                .direction
+                                        }
+                                    </p>
+                                </div>
 
-                                    <span className={formatRPP(value).color}>
+                                <p className="mt-3 text-xs text-text-secondary">
+                                    Covers goods, housing, utilities, and services
+                                    across the whole metro area.
+                                </p>
+                                <div className="mt-5 grid gap-2 border-t border-border pt-4">
+                                    {[
+                                        ["Housing", results.priceParities.housing],
+                                        ["Goods", results.priceParities.goods],
+                                        ["Utilities", results.priceParities.utilities],
+                                        ["Services", results.priceParities.otherServices],
+                                    ].map(([label, value]) => (
+                                        <div key={label} className="flex items-baseline justify-between text-sm">
+                                            <span className="text-text-secondary">{label}</span>
+
+                                            <span className={formatRPP(value).color}>
                                     {formatRPP(value).percent}{" "}
-                                    <span className="text-xs text-text-secondary">
+                                                <span className="text-xs text-text-secondary">
                                         {value < 100 ? "below" : "above"}
                                     </span>
                                 </span>
+                                        </div>
+                                    ))}
                                 </div>
-                            ))}
-                        </div>
+                            </>
+
+
+                        )}
+
+                        { !results.priceParities.allItems && (
+                            <>
+                                <EmptyState
+                                    icon={<MessageCircleWarning
+                                        className="h-6 w-6" aria-hidden="true" />}
+                                    title="Metro prices unavailable"
+                                    message={`There isn't enough metropolitan data for ${results.location.city} to compare to national average.`}
+                                />                            </>
+
+                        )}
+
                     </div>
-                    )}
 
-                    { !results.priceParities.allItems && (
 
-                        <div className="rounded-xl border border-border bg-white p-6">
-                        <span className="flex items-baseline gap-2">
-                            <BuildingComplex className="translate-y-1 text-text-primary" />
-                            <h3>N/A</h3>
-                        </span>
 
-                            <p className="mt-3 text-xs text-text-secondary">
-                                Metropolitan data not available for micro areas.
-                            </p>
-                        </div>
-                    )}
 
 
 
