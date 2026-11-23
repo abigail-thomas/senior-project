@@ -54,6 +54,15 @@ function TopCities( {placeId} ) {
     }
     console.log("rank data:", data);
 
+    // the most affordable cities in this metro, not counting the one being viewed (up to 5)
+    const nearby = [];
+    for (let i = 0; i < data.cities_score.length && nearby.length < 5; i++) {
+        const c = data.cities_score[i];
+        if (c.place_ID !== data.city?.place_ID) {
+            nearby.push(c);
+        }
+    }
+
 
 
 
@@ -78,102 +87,116 @@ function TopCities( {placeId} ) {
                         </p>
                     }
 
+                    {nearby[0] && (
+                        <Link to={`/city/${nearby[0].place_ID}`}
+                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                            <span className="min-w-0">
+                                <span className="block truncate">1. {nearby[0].name}</span>
+                                {nearby[0].population != null && (
+                                    <span className="block text-xs text-text-secondary">
+                                        {nearby[0].population.toLocaleString()} residents
+                                    </span>
+                                )}
+                            </span>
+                            <span className="flex shrink-0 items-center gap-2">
+                                <span className={`font-medium ${
+                                    nearby[0].score < 50 ? "text-danger" :
+                                        nearby[0].score >= 70 ? "text-success" :
+                                            "text-warning"
+                                }`}>{nearby[0].score}</span>
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            </span>
+                        </Link>
+                    )}
 
+                    {nearby[1] && (
+                        <Link to={`/city/${nearby[1].place_ID}`}
+                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                            <span className="min-w-0">
+                                <span className="block truncate">2. {nearby[1].name}</span>
+                                {nearby[1].population != null && (
+                                    <span className="block text-xs text-text-secondary">
+                                        {nearby[1].population.toLocaleString()} residents
+                                    </span>
+                                )}
+                            </span>
+                            <span className="flex shrink-0 items-center gap-2">
+                                <span className={`font-medium ${
+                                    nearby[1].score < 50 ? "text-danger" :
+                                        nearby[1].score >= 70 ? "text-success" :
+                                            "text-warning"
+                                }`}>{nearby[1].score}</span>
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            </span>
+                        </Link>
+                    )}
 
-                    <Link to={`/city/${data.top_cities[0].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
-                        <span className="min-w-0">
-                            <span className="block truncate">1. {data.top_cities[0].name}
+                    {nearby[2] && (
+                        <Link to={`/city/${nearby[2].place_ID}`}
+                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                            <span className="min-w-0">
+                                <span className="block truncate">3. {nearby[2].name}</span>
+                                {nearby[2].population != null && (
+                                    <span className="block text-xs text-text-secondary">
+                                        {nearby[2].population.toLocaleString()} residents
+                                    </span>
+                                )}
                             </span>
-                            <span className="block text-xs text-text-secondary">
-                                {data.top_cities[0].population.toLocaleString()} residents
+                            <span className="flex shrink-0 items-center gap-2">
+                                <span className={`font-medium ${
+                                    nearby[2].score < 50 ? "text-danger" :
+                                        nearby[2].score >= 70 ? "text-success" :
+                                            "text-warning"
+                                }`}>{nearby[2].score}</span>
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                             </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2">
-                            <span className={`font-medium ${
-                                data.top_cities[0].score < 50 ? "text-danger" :
-                                    data.top_cities[0].score >= 70 ? "text-success" :
-                                        "text-warning"
-                            }`}>{data.top_cities[0].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                    </Link>
+                        </Link>
+                    )}
 
-                    <Link to={`/city/${data.top_cities[1].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
-                        <span className="min-w-0">
-                            <span className="block truncate">2. {data.top_cities[1].name}
+                    {nearby[3] && (
+                        <Link to={`/city/${nearby[3].place_ID}`}
+                              className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                            <span className="min-w-0">
+                                <span className="block truncate">4. {nearby[3].name}</span>
+                                {nearby[3].population != null && (
+                                    <span className="block text-xs text-text-secondary">
+                                        {nearby[3].population.toLocaleString()} residents
+                                    </span>
+                                )}
                             </span>
-                            <span className="block text-xs text-text-secondary">
-                                {data.top_cities[1].population.toLocaleString()} residents
+                            <span className="flex shrink-0 items-center gap-2">
+                                <span className={`font-medium ${
+                                    nearby[3].score < 50 ? "text-danger" :
+                                        nearby[3].score >= 70 ? "text-success" :
+                                            "text-warning"
+                                }`}>{nearby[3].score}</span>
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                             </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2">
-                            <span className={`font-medium ${
-                                data.top_cities[1].score < 50 ? "text-danger" :
-                                    data.top_cities[1].score >= 70 ? "text-success" :
-                                        "text-warning"
-                            }`}>{data.top_cities[1].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                    </Link>
+                        </Link>
+                    )}
 
-                    <Link to={`/city/${data.top_cities[2].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
-                        <span className="min-w-0">
-                            <span className="block truncate">3. {data.top_cities[2].name}
+                    {nearby[4] && (
+                        <Link to={`/city/${nearby[4].place_ID}`}
+                              className="group flex items-center justify-between gap-3 py-2 text-sm text-text-primary">
+                            <span className="min-w-0">
+                                <span className="block truncate">5. {nearby[4].name}</span>
+                                {nearby[4].population != null && (
+                                    <span className="block text-xs text-text-secondary">
+                                        {nearby[4].population.toLocaleString()} residents
+                                    </span>
+                                )}
                             </span>
-                            <span className="block text-xs text-text-secondary">
-                                {data.top_cities[2].population.toLocaleString()} residents
+                            <span className="flex shrink-0 items-center gap-2">
+                                <span className={`font-medium ${
+                                    nearby[4].score < 50 ? "text-danger" :
+                                        nearby[4].score >= 70 ? "text-success" :
+                                            "text-warning"
+                                }`}>{nearby[4].score}</span>
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
                             </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2">
-                            <span className={`font-medium ${
-                                data.top_cities[2].score < 50 ? "text-danger" :
-                                    data.top_cities[2].score >= 70 ? "text-success" :
-                                        "text-warning"
-                            }`}>{data.top_cities[2].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                    </Link>
+                        </Link>
+                    )}
 
-                    <Link to={`/city/${data.top_cities[3].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
-                        <span className="min-w-0">
-                            <span className="block truncate">4. {data.top_cities[3].name}
-                            </span>
-                            <span className="block text-xs text-text-secondary">
-                                {data.top_cities[3].population.toLocaleString()} residents
-                            </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2">
-                            <span className={`font-medium ${
-                                data.top_cities[3].score < 50 ? "text-danger" :
-                                    data.top_cities[3].score >= 70 ? "text-success" :
-                                        "text-warning"
-                            }`}>{data.top_cities[3].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                    </Link>
-
-                    <Link to={`/city/${data.top_cities[4].place_ID}`}
-                          className="group flex items-center justify-between gap-3  py-2 text-sm text-text-primary">
-                        <span className="min-w-0">
-                            <span className="block truncate">5. {data.top_cities[4].name}
-                            </span>
-                            <span className="block text-xs text-text-secondary">
-                                {data.top_cities[4].population.toLocaleString()} residents
-                            </span>
-                        </span>
-                        <span className="flex shrink-0 items-center gap-2">
-                            <span className={`font-medium ${
-                                data.top_cities[4].score < 50 ? "text-danger" :
-                                    data.top_cities[4].score >= 70 ? "text-success" :
-                                        "text-warning"
-                            }`}>{data.top_cities[4].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                    </Link>
 
 
 
