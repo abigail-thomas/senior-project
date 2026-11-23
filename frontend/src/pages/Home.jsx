@@ -25,17 +25,13 @@ function Home({isAuthenticated}) {
                 </p>
             </div>
 
-            <div className="lg:px-0 px-4 ">
                 <CityLookup/>
 
-            </div>
             <Stats />
 
-            <div className="lg:px-0 px-4 ">
                 <StepsHome/>
                 <ScoreHome/>
                 <Features />
-            </div>
 
 
             <div className="bg-white border-t border-border py-16 text-center">

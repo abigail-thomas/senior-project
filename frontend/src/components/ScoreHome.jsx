@@ -4,7 +4,7 @@ import {Dot} from "lucide-react";
 function ScoreHome() {
     return (
         <div className="bg-white border-t border-border py-20">
-            <div className="mx-auto max-w-6xl grid gap-10 md:grid-cols-2 items-center">
+            <div className="px-4 mx-auto max-w-6xl grid gap-10 md:grid-cols-2 items-center">
 
                 {/* left: the legend*/}
                 <div>
