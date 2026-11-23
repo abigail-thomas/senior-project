@@ -8,12 +8,16 @@ import BarChart from "./BarChart.jsx";
 import HometownCompare from "../components/HometownCompare.jsx";
 import HometownScore from "./HometownScore.jsx";
 import { formatRPP, formatDollar, formatPercent } from "../utils/formatters";
+import HeatMap from "./HeatMap.jsx";
+
+import TopCities from "./TopCities.jsx";
 
 import {
     TrendingUp,
     TrendingUpDown,
     TrendingDown, BuildingComplex,
     Scale,
+    MapPlus, ArrowLeftRight,
 
 } from "lucide-react";
 
@@ -87,31 +91,55 @@ function ComparisonTab() {
 
 
     return (
-        <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 ">
+        <div className=" mx-auto grid max-w-7xl gap-4 xl:grid-cols-3 grid-cols-1">
 
             {/* left side */}
-            <div className="grid col-span-1 content-start gap-4 ">
-                <div className="bg-white rounded-xl border-border border p-6">
-                <span className="flex items-baseline gap-2">
+            <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-4">
+
+                    <div className="order-1 bg-white rounded-xl border-border border p-6">
+                <span className=" flex items-baseline gap-2">
                     <Scale className="translate-y-1 text-text-primary" />
                     <h3>Score Insights</h3>
                 </span>
-                    <HometownScore results={results}/>
 
-                </div>
-                <div className="">
-                    <BarChart results={results} />
-                </div>
+                        <HometownScore results={results}/>
+
+                    </div>
+
+                    <div className="order-2">
+                        <BarChart results={results} />
+
+                    </div>
+
+                    <div className="order-4 flex flex-col xl:flex-1">
+                        <TopCities placeId={placeId} />
+
+                    </div>
+
+
             </div>
 
-            {/* right side */}
-            <div className="col-span-2 rounded-xl border border-border bg-white p-6">
-                {results.location.placeId === results.hometown.place_ID ? (
-                    <h3>This is your hometown.</h3>
-                ) : (
-                    <HometownCompare results={results} />
 
-                )}
+            {/* right side */}
+            <div className="contents xl:col-span-2 xl:flex xl:min-w-0 xl:flex-col xl:gap-4">
+                <div className="order-3 rounded-xl border border-border bg-white p-6">
+                    {results.location.placeId === results.hometown.place_ID ? (
+                        <h3>This is your hometown.</h3>
+                    ) : (
+                        <HometownCompare results={results} />
+
+                    )}
+                </div>
+                <div className="order-5 flex flex-col rounded-xl border border-border bg-white p-6 xl:flex-1">                    <span className="flex items-baseline gap-2">
+                        <MapPlus className="translate-y-1 text-text-primary"/>
+                        <h3 className="mb-1">Compare to Nearby Cities</h3>
+                    </span>
+                    <HeatMap placeId={placeId} className=""/>
+
+                </div>
+
+
+
             </div>
         </div>
     );

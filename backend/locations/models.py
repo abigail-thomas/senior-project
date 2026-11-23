@@ -56,6 +56,14 @@ class City(models.Model):
     lat = models.FloatField()
     long = models.FloatField()
 
+    # population data
+    population = models.IntegerField(null=True, blank=True)
+    # pretty sure we have the 2020 populaiton in here but we can update it they do that every year or something
+    population_year = models.IntegerField(
+        null=True,
+        blank=True
+    )
+
     # the fips code used to identify each county in a state
     county_fips = models.CharField(max_length=5, null=True, blank=True)
 
@@ -127,6 +135,43 @@ class CountyCost(models.Model):
     def __str__(self):
         return f"{self.county_name}, {self.state} - {self.family_type}"
 
+
+# building the budget table that store's each city's adjusted budget for each of the
+# 10 household types
+# for the heat map to make loading faster
+class PlaceHeatMaps(models.Model):
+
+    place = models.ForeignKey(
+        City,
+        on_delete=models.CASCADE,
+        related_name="heatmap_scores"
+    )
+
+    household = models.CharField(max_length=5)  # "1p0c" through "2p4c"
+    census_year = models.IntegerField()
+    epi_year = models.IntegerField()
+
+    epi_total = models.FloatField()
+    epi_housing = models.FloatField()
+    annual_rent = models.FloatField()
+
+    adjusted_budget = models.FloatField()
+    general_score = models.IntegerField(null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["place", "household", "census_year", "epi_year"],
+                name="unique_place_household_budget",
+            )
+        ]
+        indexes = [
+            models.Index(fields=["household", "census_year", "epi_year"]),
+        ]
+
+    def __str__(self):
+        return f"{self.place.name}, {self.household} - {self.adjusted_budget}"
+
 '''
 After making any edits to a field run:
 python manage.py makemigrations
@@ -135,3 +180,21 @@ python manage.py migrate
 '''
 
 
+
+
+class CityReview(models.Model):
+    city = models.ForeignKey(City, on_delete=models.CASCADE, related_name="reviews")
+    author = models.ForeignKey("auth.User", on_delete=models.CASCADE, related_name="city_reviews")
+    rating = models.PositiveSmallIntegerField(null=True, blank=True, choices=[(n, str(n)) for n in range(1, 6)])
+    body = models.TextField(max_length=2000)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at", "-id"]
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(rating__isnull=True) | models.Q(rating__gte=1, rating__lte=5),
+                name="city_review_rating_range",
+            ),
+            models.UniqueConstraint(fields=["city", "author"], name="unique_city_review_per_author"),
+        ]

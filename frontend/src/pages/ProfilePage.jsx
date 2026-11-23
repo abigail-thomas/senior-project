@@ -1,79 +1,127 @@
 import { useEffect, useState } from "react";
+import {
+    UserRound,
+    MapPin,
+    Wallet,
+    LockKeyhole,
+    Eye,
+    EyeOff,
+} from "lucide-react";
 import MoneyInput from "../components/MoneyInput.jsx";
 import { API_BASE_URL } from "../utils/api.js";
 
 function ProfilePage({ setDisplayName }) {
-    const [firstName, setFirstName] = useState("");
-    const [lastName, setLastName] = useState("");
-    const [username, setUsername] = useState("");
-    const [email, setEmail] = useState("");
+    const [form, setForm] = useState({
+        first_name: "",
+        last_name: "",
+        username: "",
+        email: "",
+        salary: "",
+        adults: "1",
+        children: "0",
+        housing_spend: "",
+        utilities_spend: "",
+        food_spend: "",
+        transportation_spend: "",
+        healthcare_spend: "",
+        childcare_spend: "",
+        other_spend: "",
+    });
 
     const [query, setQuery] = useState("");
     const [cities, setCities] = useState([]);
     const [selectedCity, setSelectedCity] = useState(null);
-
-    const [salary, setSalary] = useState("");
+    const [citiesError, setCitiesError] = useState("");
 
     // yearlyIncome: "",
-	// housing: "",
-	// utilities: "",
-	// groceries: "",
-	// transportation: "",
-	// healthcare: "",
-	// childcare: "",
-	// taxes: "",
-	// otherExpenses: "",
+    // housing: "",
+    // utilities: "",
+    // groceries: "",
+    // transportation: "",
+    // healthcare: "",
+    // childcare: "",
+    // taxes: "",
+    // otherExpenses: "",
 
     // EPI needs dis
-    const [adults, setAdults] = useState("1");
-    const [children, setChildren] = useState("0");
-    const [housingSpend, setHousingSpend] = useState("");
-    const [utilitiesSpend, setUtilitiesSpend] = useState("");
-    const [grocerySpend, setGrocerySpend] = useState("");
-    const [transportSpend, setTransportSpend] = useState("");
-    const [healthcareSpend, setHealthcareSpend] = useState("");
-    const [childcareSpend, setChildcareSpend] = useState("");
-    const [otherSpend, setOtherSpend] = useState("");
-
+    // Household and spending values are stored in form above.
 
     const [loading, setLoading] = useState(true);
+    const [profileLoaded, setProfileLoaded] = useState(false);
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
 
+    const [passwords, setPasswords] = useState({
+        current_password: "",
+        new_password: "",
+        confirm_password: "",
+    });
+
+    const [showPasswords, setShowPasswords] = useState(false);
+    const [passwordSaving, setPasswordSaving] = useState(false);
+    const [passwordError, setPasswordError] = useState("");
+    const [passwordSuccess, setPasswordSuccess] = useState("");
+
     const token = localStorage.getItem("authToken");
+
+    function updateField(name, value) {
+        setForm(previous => ({ ...previous, [name]: value }));
+        setSuccess("");
+    }
+
+    function updatePassword(name, value) {
+        setPasswords(previous => ({ ...previous, [name]: value }));
+        setPasswordError("");
+        setPasswordSuccess("");
+    }
 
     // Load cities for the city search
     useEffect(() => {
+        let active = true;
+
         async function loadCities() {
             try {
                 const response = await fetch(
                     `${API_BASE_URL}/api/cities/`
                 );
 
-                const data = await response.json();
-
                 if (!response.ok) {
-                    setError("Couldn't load cities.");
-                    return;
+                    throw new Error("Couldn't load cities.");
                 }
 
-                setCities(data);
+                const data = await response.json();
+                if (active) setCities(data);
             } catch (error) {
                 console.error(error);
-                setError("Couldn't connect to the backend.");
+
+                if (active) {
+                    setCitiesError(
+                        "City search is unavailable. Refresh to try again."
+                    );
+                }
             }
         }
 
         loadCities();
+
+        return () => {
+            active = false;
+        };
     }, []);
 
     // Load the user's profile
     useEffect(() => {
+        let active = true;
+
         async function loadProfile() {
+            setLoading(true);
+            setProfileLoaded(false);
+            setError("");
+
             try {
                 const response = await fetch(
-                    `${API_BASE_URL}/api/accounts/profile/`,
+                    "http://127.0.0.1:8000/api/accounts/profile/",
                     {
                         headers: {
                             Authorization: `Token ${token}`,
@@ -84,54 +132,69 @@ function ProfilePage({ setDisplayName }) {
                 const data = await response.json();
 
                 if (!response.ok) {
-                    setError(data.error || data.detail || "Couldn't load your profile.");
-                    return;
+                    throw new Error(
+                        data.error ||
+                        data.detail ||
+                        "Couldn't load your profile."
+                    );
                 }
 
-                setFirstName(data.first_name ?? "");
-                setLastName(data.last_name ?? "");
-                setUsername(data.username);
-                setEmail(data.email);
-                setSalary(data.salary);
+                if (!active) return;
 
                 // epi
-                setAdults(String(data.adults));
-                setChildren(String(data.children));
-                setHousingSpend(data.housing_spend ?? "");
-                setUtilitiesSpend(data.utilities_spend ?? "");
-                setGrocerySpend(data.food_spend ?? "");
-                setTransportSpend(data.transportation_spend ?? "");
-                setHealthcareSpend(data.healthcare_spend ?? "");
-                setChildcareSpend(data.childcare_spend ?? "");
-                setOtherSpend(data.other_spend ?? "");
+                setForm({
+                    first_name: data.first_name ?? "",
+                    last_name: data.last_name ?? "",
+                    username: data.username ?? "",
+                    email: data.email ?? "",
+                    salary: data.salary ?? "",
+                    adults: String(data.adults ?? 1),
+                    children: String(data.children ?? 0),
+                    ...Object.fromEntries(
+                        spendingFields.map(([name]) => [
+                            name,
+                            data[name] ?? "",
+                        ])
+                    ),
+                });
 
-
-                if (data.city) {
-                    setSelectedCity(data.city);
-                    setQuery(`${data.city.name}, ${data.city.state}`);
-                }
+                setSelectedCity(data.city ?? null);
+                setQuery(
+                    data.city ? `${data.city.name}, ${data.city.state}` : ""
+                );
+                setProfileLoaded(true);
             } catch (error) {
                 console.error(error);
-                setError("Couldn't connect to the backend.");
+
+                if (active) {
+                    setError(error.message || "Couldn't load your profile.");
+                }
             } finally {
-                setLoading(false);
+                if (active) setLoading(false);
             }
         }
 
         loadProfile();
+
+        return () => {
+            active = false;
+        };
     }, [token]);
 
     const filteredCities = cities
-        .filter((city) => {
+        .filter(city => {
             const search = query.toLowerCase().replace(/,/g, "").trim();
-            const full = `${city.name} ${city.state}`.toLowerCase();
 
-            return full.startsWith(search);
+            return `${city.name} ${city.state}`
+                .toLowerCase()
+                .startsWith(search);
         })
         .slice(0, 10);
 
     async function handleSubmit(event) {
         event.preventDefault();
+
+        if (saving || !profileLoaded) return;
 
         setError("");
         setSuccess("");
@@ -145,7 +208,7 @@ function ProfilePage({ setDisplayName }) {
 
         try {
             const response = await fetch(
-                `${API_BASE_URL}/api/accounts/profile/`,
+                "http://127.0.0.1:8000/api/accounts/profile/",
                 {
                     method: "PUT",
                     headers: {
@@ -175,312 +238,509 @@ function ProfilePage({ setDisplayName }) {
             const data = await response.json();
 
             if (!response.ok) {
-                setError(data.error || data.detail || "Couldn't save your profile.");
-                return;
+                throw new Error(
+                    data.error ||
+                    data.detail ||
+                    "Couldn't save your profile."
+                );
             }
 
-            localStorage.setItem("username", username.trim());
-            setDisplayName(username.trim());
+            localStorage.setItem("username", form.username.trim());
+            setDisplayName(form.first_name.trim() || form.username.trim());
             setSuccess("Profile updated successfully.");
         } catch (error) {
             console.error(error);
-            setError("Couldn't connect to the backend.");
+            setError(error.message || "Couldn't save your profile.");
         } finally {
             setSaving(false);
         }
     }
 
+    async function handlePasswordSubmit(event) {
+        event.preventDefault();
+
+        if (passwordSaving) return;
+
+        setPasswordError("");
+        setPasswordSuccess("");
+
+        if (passwords.new_password !== passwords.confirm_password) {
+            setPasswordError("Your new passwords do not match.");
+            return;
+        }
+
+        setPasswordSaving(true);
+
+        try {
+            const response = await fetch(`${ACCOUNT_URL}/change-password/`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Token ${token}`,
+                },
+                body: JSON.stringify(passwords),
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    Array.isArray(data.details)
+                        ? data.details.join(" ")
+                        : data.error ||
+                          data.detail ||
+                          "Couldn't change your password."
+                );
+            }
+
+            setPasswords({
+                current_password: "",
+                new_password: "",
+                confirm_password: "",
+            });
+            setShowPasswords(false);
+            setPasswordSuccess("Password changed successfully.");
+        } catch (error) {
+            console.error(error);
+            setPasswordError(
+                error.message || "Couldn't change your password."
+            );
+        } finally {
+            setPasswordSaving(false);
+        }
+    }
+
     if (loading) {
         return (
-            <main className="min-h-screen bg-bg px-6 py-12">
-                <div className="mx-auto max-w-3xl text-center">
-                    <p className="text-text-secondary">
-                        Loading your profile...
-                    </p>
-                </div>
+            <main className="bg-bg px-6 py-12">
+                <p role="status" className="text-center">
+                    Loading your profile...
+                </p>
             </main>
         );
     }
 
+    if (!profileLoaded) {
+        return (
+            <main className="bg-bg px-6 py-12">
+                <p role="alert" className="mx-auto max-w-3xl text-danger!">
+                    {error}
+                </p>
+            </main>
+        );
+    }
+
+    const initials =
+        (form.first_name[0] || "") + (form.last_name[0] || "");
+
     return (
-        <main className=" bg-bg px-6 py-12">
-            <section className="mx-auto max-w-7xl">
-                <div className="mb-10">
-                    <p className="mb-2 text-sm uppercase tracking-[0.2em] text-secondary">Your account</p>
-                    <p className="text-text-secondary">Manage your account and cost-of-living information.</p>
-                </div>
+        <main className="bg-bg px-4 py-8 sm:px-6 sm:py-12 min-h-screen">
+            <div className="mx-auto max-w-5xl">
+                <header className="mb-8">
+                    <p className="mb-2 text-xs! font-semibold uppercase tracking-widest text-primary!">
+                        Your account
+                    </p>
 
-                {error && <p className="mb-6 rounded-xl bg-red-50 p-4 text-sm text-danger">{error}</p>}
-                {success && <p className="mb-6 rounded-xl bg-green-50 p-4 text-sm text-success">{success}</p>}
+                    <div className="flex flex-wrap items-center justify-between gap-4">
+                        <h1 className="text-3xl! sm:text-4xl!">My Profile</h1>
 
-                <form onSubmit={handleSubmit} className="grid gap-10 md:grid-cols-[220px_minmax(0,1fr)] md:gap-12">
+                        <button
+                            form="profile-form"
+                            type="submit"
+                            disabled={saving}
+                            className="btn min-h-11 shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
+                        >
+                            {saving ? "Saving..." : "Save Changes"}
+                        </button>
+                    </div>
 
-                    {/* Summary */}
-                    <aside className="h-fit md:border-r md:border-border md:pr-10">
-                        <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-secondary/15 text-lg font-medium text-secondary">
-                            {(firstName[0] || "") + (lastName[0] || "")}
-                        </div>
+                    <p className="mt-2">
+                        Manage your account and personalize your comparisons.
+                    </p>
 
-                        <p className="font-medium">{username}</p>
-                        <p className="mb-6 text-sm text-tex
-                        t-secondary">{email}</p>
+                    <div aria-live="polite">
+                        {error && (
+                            <p role="alert" className="mt-3 text-sm text-danger!">
+                                {error}
+                            </p>
+                        )}
+                        {success && (
+                            <p role="status" className="mt-3 text-sm text-success!">
+                                {success}
+                            </p>
+                        )}
+                    </div>
+                </header>
 
-                        <div className="grid gap-4">
-                            <div>
-                                <p className="text-xs text-text-secondary">Current city</p>
-                                <p className="text-sm">
-                                    {selectedCity ? `${selectedCity.name}, ${selectedCity.state}` : "Not set"}
-                                </p>
+                {/* Form */}
+                <form id="profile-form" onSubmit={handleSubmit} />
+
+                {/* Preferences + Spending side by side */}
+                <div className="grid items-stretch gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.85fr)]">
+                    <div className="min-w-0 space-y-6">
+                        {/* Summary */}
+                        <aside className={cardClass}>
+                            <div className="flex items-center gap-4">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-md font-light text-secondary">
+                                    {initials}
+                                </div>
+
+                                <div className="min-w-0">
+                                    <p className="break-words text-lg! font-semibold text-text-primary!">
+                                        {form.username}
+                                    </p>
+                                    <p className="mt-1 break-words text-sm">
+                                        {form.email}
+                                    </p>
+                                </div>
                             </div>
-                            <div>
-                                <p className="text-xs text-text-secondary">Salary</p>
-                                <p className="text-sm">
-                                    {salary ? `$${Number(salary).toLocaleString()}` : "Not set"}
-                                </p>
-                            </div>
-                            <div>
-                                <p className="text-xs text-text-secondary">Household</p>
-                                <p className="text-sm">
-                                    {adults} {adults === "1" ? "adult" : "adults"}, {children}{" "}
-                                    {children === "1" ? "child" : "children"}
-                                </p>
-                            </div>
-                        </div>
-                    </aside>
 
-                    {/* Form */}
-                    <div>
+                            <dl className="mt-5 grid gap-4 border-t pt-5 text-sm sm:grid-cols-2">
+                                <div>
+                                    <dt className="text-text-secondary">
+                                        Current city
+                                    </dt>
+                                    <dd className="mt-1 font-medium text-text-primary">
+                                        {selectedCity
+                                            ? `${selectedCity.name}, ${selectedCity.state}`
+                                            : "Not set"}
+                                    </dd>
+                                </div>
+
+                                <div>
+                                    <dt className="text-text-secondary">
+                                        Annual income
+                                    </dt>
+                                    <dd className="mt-1 font-medium text-text-primary">
+                                        {form.salary !== ""
+                                            ? `$${Number(form.salary).toLocaleString()}`
+                                            : "Not set"}
+                                    </dd>
+                                </div>
+                            </dl>
+                        </aside>
 
                         {/* Account -- maybe add a reset password in here?*/}
-                        <section className="pb-8">
-                            <h2 className="mb-5">Account Details</h2>
-
-                            <div className="mb-5 grid gap-5 sm:grid-cols-2">
-                                <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                    First name
-                                    <input
-                                        type="text"
-                                        value={firstName}
-                                        onChange={(e) => setFirstName(e.target.value)}
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
-                                    />
-                                </label>
-
-                                <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                    Last name
-                                    <input
-                                        type="text"
-                                        value={lastName}
-                                        onChange={(e) => setLastName(e.target.value)}
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
-                                    />
-                                </label>
+                        <section className={cardClass}>
+                            <div className="mb-5 flex items-center gap-3">
+                                <UserRound
+                                    className="h-5 w-5 text-primary"
+                                    aria-hidden="true"
+                                />
+                                <h2 className="text-xl!">Account Details</h2>
                             </div>
 
-                            <div className="grid gap-5 sm:grid-cols-2">
-                                <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                    Username
-                                    <input
-                                        type="text"
-                                        value={username}
-                                        onChange={(e) => setUsername(e.target.value)}
-                                        required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
-                                    />
-                                </label>
-
-                                <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                    Email
-                                    <input
-                                        type="email"
-                                        value={email}
-                                        onChange={(e) => setEmail(e.target.value)}
-                                        required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary"
-                                    />
-                                </label>
-                            </div>
+                            <fieldset disabled={saving} className="min-w-0">
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    {[
+                                        ["first_name", "First name", "text", "given-name"],
+                                        ["last_name", "Last name", "text", "family-name"],
+                                        ["username", "Username", "text", "username"],
+                                        ["email", "Email", "email", "email"],
+                                    ].map(([name, label, type, autoComplete]) => (
+                                        <label key={name} className={labelClass}>
+                                            {label}
+                                            <input
+                                                form="profile-form"
+                                                type={type}
+                                                autoComplete={autoComplete}
+                                                value={form[name]}
+                                                onChange={event =>
+                                                    updateField(
+                                                        name,
+                                                        event.target.value
+                                                    )
+                                                }
+                                                required={
+                                                    name === "username" ||
+                                                    name === "email"
+                                                }
+                                                className={inputClass}
+                                            />
+                                        </label>
+                                    ))}
+                                </div>
+                            </fieldset>
                         </section>
 
-                        {/* Preferences + Spending side by side */}
-                        <section className="border-t border-border py-10">
-                            <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-12">
+                        {/* Preferences */}
+                        <section className={cardClass}>
+                            <div className="mb-2 flex items-center gap-3">
+                                <MapPin
+                                    className="h-5 w-5 text-primary"
+                                    aria-hidden="true"
+                                />
+                                <h2 className="text-xl!">Preferences</h2>
+                            </div>
 
-                                {/* Preferences */}
-                                <div>
-                                    <h2 className="mb-1">Preferences</h2>
-                                    <p className="mb-5 text-sm text-text-secondary">
-                                        Used to personalize your comparisons.
-                                    </p>
+                            <p className="mb-5 text-sm">
+                                Used to personalize your comparisons.
+                            </p>
 
-                                    <div className="mb-6 grid gap-5 sm:grid-cols-2">
-                                        <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                            Current City
-                                            <div className="relative">
-                                                <input
-                                                    type="text"
-                                                    value={query}
-                                                    onChange={(e) => {
-                                                        setQuery(e.target.value);
-                                                        setSelectedCity(null);
-                                                    }}
-                                                    placeholder="Enter your city"
-                                                    required
-                                                    className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
-                                                />
-
-                                                {query && !selectedCity && (
-                                                    <div className="absolute top-full z-50 mt-2 w-full overflow-hidden rounded-xl border border-border bg-white shadow-lg">
-                                                        {filteredCities.length > 0 ? (
-                                                            filteredCities.map((city) => (
-                                                                <button
-                                                                    type="button"
-                                                                    key={city.id}
-                                                                    onClick={() => {
-                                                                        setSelectedCity(city);
-                                                                        setQuery(`${city.name}, ${city.state}`);
-                                                                    }}
-                                                                    className="block w-full cursor-pointer px-4 py-3 text-left text-base text-text-primary hover:bg-bg"
-                                                                >
-                                                                    {city.name}, {city.state}
-                                                                </button>
-                                                            ))
-                                                        ) : (
-                                                            <div className="px-4 py-3 text-sm text-text-secondary">
-                                                                No cities matching that search
-                                                            </div>
-                                                        )}
-                                                    </div>
-                                                )}
-                                            </div>
+                            <fieldset disabled={saving} className="min-w-0">
+                                <div className="grid gap-4 sm:grid-cols-2">
+                                    <div className="min-w-0">
+                                        <label
+                                            htmlFor="profile-city"
+                                            className="mb-2 block text-sm font-medium text-text-primary"
+                                        >
+                                            Current city
                                         </label>
 
-                                        <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                            Annual Household Salary
-                                            <div className="relative">
-                                                <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">$</span>
-                                                <input
-                                                    type="number"
-                                                    value={salary}
-                                                    onChange={(e) => setSalary(e.target.value)}
-                                                    min="0"
-                                                    required
-                                                    className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
-                                                />
-                                            </div>
-                                        </label>
+                                        <div className="relative">
+                                            <input
+                                                form="profile-form"
+                                                id="profile-city"
+                                                type="text"
+                                                value={query}
+                                                onChange={event => {
+                                                    setQuery(event.target.value);
+                                                    setSelectedCity(null);
+                                                    setSuccess("");
+                                                }}
+                                                placeholder="Enter your city"
+                                                autoComplete="off"
+                                                required
+                                                className={inputClass}
+                                            />
+
+                                            {query && !selectedCity && (
+                                                <div className="absolute top-full z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border bg-card shadow-lg">
+                                                    {filteredCities.length > 0 ? (
+                                                        filteredCities.map(city => (
+                                                            <button
+                                                                type="button"
+                                                                key={city.id}
+                                                                onClick={() => {
+                                                                    setSelectedCity(city);
+                                                                    setQuery(
+                                                                        `${city.name}, ${city.state}`
+                                                                    );
+                                                                }}
+                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary hover:bg-bg "
+                                                            >
+                                                                {city.name}, {city.state}
+                                                            </button>
+                                                        ))
+                                                    ) : (
+                                                        <p className="px-4 py-3 text-sm">
+                                                            {citiesError ||
+                                                                "No cities matching that search"}
+                                                        </p>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
                                     </div>
 
-                                    <div className="grid gap-4">
-                                        <div className="flex items-center gap-5">
-                                            <span className="w-20 shrink-0 text-sm font-medium text-text-primary">Adults</span>
-                                            <div className="flex gap-2">
-                                                {["1", "2"].map((n) => (
+                                    <label className={labelClass}>
+                                        Annual household salary
+                                        <div className="relative">
+                                            <span className="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary">
+                                                $
+                                            </span>
+                                            <input
+                                                form="profile-form"
+                                                type="number"
+                                                value={form.salary}
+                                                onChange={event =>
+                                                    updateField(
+                                                        "salary",
+                                                        event.target.value
+                                                    )
+                                                }
+                                                min="0"
+                                                max="9999999999.99"
+                                                step="0.01"
+                                                required
+                                                className={`${inputClass} pl-8`}
+                                            />
+                                        </div>
+                                    </label>
+                                </div>
+
+                                {citiesError && (
+                                    <p
+                                        role="alert"
+                                        className="mt-3 text-sm text-danger!"
+                                    >
+                                        {citiesError}
+                                    </p>
+                                )}
+
+                                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                    {[
+                                        ["adults", "Adults", ["1", "2"]],
+                                        ["children", "Children", ["0", "1", "2", "3", "4"]],
+                                    ].map(([name, label, options]) => (
+                                        <fieldset key={name} className="min-w-0">
+                                            <legend className="mb-2 text-sm font-medium text-text-primary">
+                                                {label}
+                                            </legend>
+
+                                            <div className="flex flex-wrap gap-2">
+                                                {options.map(number => (
                                                     <button
-                                                        key={n}
+                                                        key={number}
                                                         type="button"
-                                                        onClick={() => setAdults(n)}
-                                                        className={`h-10 w-12 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-300 ${
-                                                            adults === n
-                                                                ? "border-secondary bg-secondary text-white"
-                                                                : "border-border bg-white text-text-primary hover:border-secondary hover:bg-bg"
+                                                        aria-pressed={
+                                                            form[name] === number
+                                                        }
+                                                        onClick={() =>
+                                                            updateField(name, number)
+                                                        }
+                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition  ${
+                                                            form[name] === number
+                                                                ? "border-primary bg-primary text-white"
+                                                                : "bg-card text-text-primary hover:border-primary hover:bg-primary/5"
                                                         }`}
                                                     >
-                                                        {n}
+                                                        {number}
                                                     </button>
                                                 ))}
                                             </div>
-                                        </div>
-
-                                        <div className="flex items-center gap-5">
-                                            <span className="w-20 shrink-0 text-sm font-medium text-text-primary">Children</span>
-                                            <div className="flex gap-2">
-                                                {["0", "1", "2", "3", "4"].map((n) => (
-                                                    <button
-                                                        key={n}
-                                                        type="button"
-                                                        onClick={() => setChildren(n)}
-                                                        className={`h-10 w-12 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-300 ${
-                                                            children === n
-                                                                ? "border-secondary bg-secondary text-white"
-                                                                : "border-border bg-white text-text-primary hover:border-secondary hover:bg-bg"
-                                                        }`}
-                                                    >
-                                                        {n}
-                                                    </button>
-                                                ))}
-                                            </div>
-                                        </div>
-                                    </div>
+                                        </fieldset>
+                                    ))}
                                 </div>
-
-
-
-
-                                {/* Spending habits */}
-                                <div className="lg:border-l lg:border-border lg:pl-12">
-                                    <h2 className="mb-1">Monthly Spending</h2>
-                                    <p className="mb-5 text-sm text-text-secondary">
-                                        Roughly what you spend now. Optional.
-                                    </p>
-
-                                    <div className="grid gap-4">
-                                        <MoneyInput
-                                            label="Housing"
-                                            value={housingSpend}
-                                            onChange={setHousingSpend}
-                                            placeholder="1200"
-                                        />
-                                        <MoneyInput
-                                            label="Utilities"
-                                            value={utilitiesSpend}
-                                            onChange={setUtilitiesSpend}
-                                            placeholder="600"
-                                        />
-                                        <MoneyInput
-                                            label="Food and groceries"
-                                            value={grocerySpend}
-                                            onChange={setGrocerySpend}
-                                            placeholder="600"
-                                        />
-                                        <MoneyInput
-                                            label="Transportation"
-                                            value={transportSpend}
-                                            onChange={setTransportSpend}
-                                            placeholder="450"
-                                        />
-                                        <MoneyInput
-                                            label="Healthcare"
-                                            value={healthcareSpend}
-                                            onChange={setHealthcareSpend}
-                                            placeholder="400"
-                                        />
-                                        <MoneyInput
-                                            label="Childcare"
-                                            value={childcareSpend}
-                                            onChange={setChildcareSpend}
-                                            placeholder="1200"
-                                        />
-                                        <MoneyInput
-                                            label="Everything else"
-                                            value={otherSpend}
-                                            onChange={setOtherSpend}
-                                            placeholder="400"
-                                        />
-                                    </div>
-                                </div>
-
-                            </div>
+                            </fieldset>
                         </section>
 
-                        <div className="flex justify-end border-t border-border pt-6">
-                            <button type="submit" disabled={saving} className="btn px-6">
-                                {saving ? "Saving..." : "Save Changes"}
+                    </div>
+
+                    {/* Spending habits */}
+                    <section className={`${cardClass} min-w-0`}>
+                        <div className="mb-2 flex items-center gap-3">
+                            <Wallet
+                                className="h-5 w-5 shrink-0 text-primary"
+                                aria-hidden="true"
+                            />
+                            <h2 className="text-xl!">Monthly Spending</h2>
+                        </div>
+
+                        <p className="mb-5 text-sm">
+                            Roughly what you spend now. Optional.
+                        </p>
+
+                        <fieldset disabled={saving} className="min-w-0">
+                            <div className="grid gap-4">
+                                {spendingFields.map(
+                                    ([name, label, placeholder]) => (
+                                        <MoneyInput
+                                            key={name}
+                                            label={label}
+                                            value={form[name]}
+                                            onChange={value =>
+                                                updateField(name, value)
+                                            }
+                                            placeholder={placeholder}
+                                        />
+                                    )
+                                )}
+                            </div>
+                        </fieldset>
+                    </section>
+
+                    <form
+                        onSubmit={handlePasswordSubmit}
+                        className={`${cardClass} min-w-0 md:col-span-2`}
+                    >
+                        <div className="mb-2 flex items-center gap-3">
+                            <LockKeyhole
+                                className="h-5 w-5 text-primary"
+                                aria-hidden="true"
+                            />
+                            <h2 className="text-xl!">Change Password</h2>
+                        </div>
+
+                        <p className="mb-5 text-sm">
+                            Enter your current password to choose a new one.
+                        </p>
+
+                        <fieldset
+                            disabled={passwordSaving}
+                            className="min-w-0 space-y-4"
+                        >
+                            <div className="grid gap-4 md:grid-cols-3">
+                                {[
+                                    ["current_password", "Current password", "current-password"],
+                                    ["new_password", "New password", "new-password"],
+                                    ["confirm_password", "Confirm new password", "new-password"],
+                                ].map(([name, label, autoComplete]) => (
+                                    <label key={name} className={labelClass}>
+                                        {label}
+                                        <input
+                                            type={
+                                                showPasswords
+                                                    ? "text"
+                                                    : "password"
+                                            }
+                                            autoComplete={autoComplete}
+                                            value={passwords[name]}
+                                            onChange={event =>
+                                                updatePassword(
+                                                    name,
+                                                    event.target.value
+                                                )
+                                            }
+                                            required
+                                            className={inputClass}
+                                        />
+                                    </label>
+                                ))}
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setShowPasswords(value => !value)
+                                }
+                                aria-pressed={showPasswords}
+                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary "
+                            >
+                                {showPasswords ? (
+                                    <EyeOff size={17} aria-hidden="true" />
+                                ) : (
+                                    <Eye size={17} aria-hidden="true" />
+                                )}
+                                {showPasswords
+                                    ? "Hide passwords"
+                                    : "Show passwords"}
+                            </button>
+
+                            <p className="text-xs!">
+                                Use at least 8 characters. Avoid common passwords,
+                                personal information, and passwords made entirely
+                                of numbers.
+                            </p>
+                        </fieldset>
+
+                        <div className="mt-5 flex flex-col gap-4 border-t pt-5 sm:flex-row sm:items-center sm:justify-between">
+                            <div aria-live="polite">
+                                {passwordError && (
+                                    <p role="alert" className="text-sm text-danger!">
+                                        {passwordError}
+                                    </p>
+                                )}
+                                {passwordSuccess && (
+                                    <p role="status" className="text-sm text-success!">
+                                        {passwordSuccess}
+                                    </p>
+                                )}
+                            </div>
+
+                            <button
+                                type="submit"
+                                disabled={passwordSaving}
+                                className="btn min-h-11 shrink-0 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                                {passwordSaving
+                                    ? "Updating..."
+                                    : "Update Password"}
                             </button>
                         </div>
-                    </div>
-                </form>
-            </section>
+                    </form>
+                </div>
+            </div>
         </main>
     );
 }

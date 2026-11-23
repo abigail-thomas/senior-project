@@ -16,6 +16,7 @@ lifestyle preferences, and financial goals.
 3. Budgeting & Goal Forecasting
 4. Location Comparisons & Exploration
 5. City Affordability Score
+6. Affordability Heat Map
 
 ## Tech Stack 
 ### Frontend
@@ -24,6 +25,8 @@ lifestyle preferences, and financial goals.
 - Tailwind
 - Preline UI open-source Components
 - Utilized 'react-loading-indicators' for loading component
+- Leaflet + react-leaflet for affordability heat map
+- OpenStreetMap tiles for map background
 
 ### Backend
 - Django
@@ -41,21 +44,20 @@ no longer used to link places to metros)
 - **EPI Family Budget Calculator (2026 edition, 2025 dollars)** - annual county-level budgets for housing, food, transportation, healthcare, childcare, other necessities, and taxes, across ten household types (one or two adults with zero to four children). EPI publishes no city-level data, so each place is joined to its county.
 - **Geocorr (Missouri Census Data Center)** - place-to-CBSA and place-to-county crosswalks with population allocation factors, used to link each place to its metro area and county.
 - **Census TIGER/Line shapefiles (2024)** - geographic boundaries, retained for future map rendering.
-- **MapLibre GL JS**
+- **OpenStreetMap** - background map tiles, © OpenStreetMap contributors.
 
 ### Geographic scope
-U.S. states and the District of Columbia.
- Puerto Rico and the Island Areas are excluded, 
+U.S. states and the District of Columbia. 
+Puerto Rico and the Island Areas are excluded, 
 though the ACS does cover Puerto Rico 
 if the scope is extended later.
-
 
 ## Post-MVP Ideas
 Future features may include: 
 1. "Vacation/Travel" mode for trip planning
 2. Adding friends for group goals and affordability with roommate
 3. Gamification such as streaks and awards
-4. Interactive affordability heat map
+4. National overview map showing every metro area's average score
 
 ## Requirements
 - Python 3.12 or newer (Django 6.1)
@@ -134,9 +136,19 @@ python -m imports.map_places_to_metros
 python -m imports.map_places_to_counties
 python -m imports.import_metro_costs
 python -m imports.import_county_costs 
+python -m imports.build_state_shapes
   ```
 
-### 9. Run the project
+### 9. Build the stored budgets for the map
+After the Census and EPI data are imported, precompute every city's budget
+for all ten household types:
+
+```bash
+python manage.py build_place_budgets --dry-run   # optional: preview the row counts without saving
+python manage.py build_place_budgets
+```
+
+### 10. Run the project
 **Start the Backend:**
   ```
     python manage.py runserver

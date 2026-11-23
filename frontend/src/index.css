@@ -70,6 +70,11 @@ h2 {
 h3 {
     @apply text-text-primary font-semibold text-2xl;
 }
+
+h4 {
+    @apply text-text-primary text-xl;
+
+}
 p {
     @apply text-text-secondary;
 }
@@ -114,5 +119,56 @@ input:focus, select:focus{
     @apply transform ease-in-out hover:scale-102 duration-300;
 }
 
+/* tint the background map tan/gray so the city colors stand out */
+.leaflet-tile-pane {
+    filter: grayscale(50%) sepia(20%) brightness(1.05) contrast(0.9);
+}
 
+/*had ai style the slider to save time had to override default browser styling*/
+/* custom population slider: the same look on hover, no browser darkening */
+.range-slider {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    cursor: pointer;
+    /* the blue fill up to the thumb comes from --fill, set in the component */
+    background: linear-gradient(to right, #2563EB var(--fill), #E5E7EB var(--fill));
+}
+
+/* the round handle (Chrome, Safari, Edge) */
+.range-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #2563EB;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+    transition: transform 0.15s ease;
+}
+
+/* the round handle (Firefox) */
+.range-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: #2563EB;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+}
+
+/* a gentle grow on hover instead of darkening */
+.range-slider:hover::-webkit-slider-thumb {
+    transform: scale(1.1);
+}
+
+/* no outline when clicked with a mouse, but keep one for keyboard users */
+.range-slider:focus {
+    outline: none;
+}
+.range-slider:focus-visible {
+    outline: 2px solid #2563EB;
+    outline-offset: 4px;
+}
 

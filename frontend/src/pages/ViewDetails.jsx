@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 import { getCityCosts } from "../utils/api";
+import useFavorites from "../hooks/useFavorites";
 
 import Loader from "../components/Loader.jsx";
-import { MapPin } from "lucide-react";
+import { MapPin, Heart } from "lucide-react";
 
+import ReviewsTab from "../components/ReviewsTab.jsx";
 import OverviewTab from "../components/OverviewTab.jsx";
 import ComparisonTab from "../components/ComparisonTab.jsx"
 
@@ -15,14 +17,51 @@ function ViewDetails() {
     const [results, setResults] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
-    // default tab starts on overview
-    // may need to change this later like if a user comes from dashboard
-    // and wants to compare, they'd want to be directed right to compare tab maybe
-    const [activeTab, setActiveTab] = useState("overview");
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    function setActiveTab(tab) {
+        const nextParams = new URLSearchParams(searchParams);
+        if (tab === "overview") {
+            nextParams.delete("tab");
+        } else {
+            nextParams.set("tab", tab);
+        }
+        setSearchParams(nextParams, { replace: true });
+    }
+
+    const {
+        favorites,
+        loading: favoritesLoading,
+        pending,
+        error: favoritesError,
+        mutationError,
+        toggleFavorite,
+        token,
+    } = useFavorites();
+
+    const isFavorite = favorites.some(
+        city => city.place_ID === results?.location.placeId
+    );
+
+    function handleFavorite() {
+        toggleFavorite({
+            place_ID: results.location.placeId,
+            name: results.location.city,
+            state: results.location.state,
+        });
+    }
 
     const hometown = results?.hometown ?? null;
 
-    console.log("hometown", hometown);
+    const hometownID = results?.hometown?.place_ID ?? null;
+    const searchedCityID = results?.location?.placeId ?? null;
+    const canCompare = hometownID && searchedCityID && hometownID !== searchedCityID;
+    const requestedTab = searchParams.get("tab");
+    const activeTab = requestedTab === "reviews" || (requestedTab === "comparison" && canCompare)
+        ? requestedTab
+        : "overview";
+
+    console.log("Results:", results);
 
     // fetch whenever the id in the url changes,
     // so switching cities from this page reloads the data
@@ -46,7 +85,7 @@ function ViewDetails() {
 
     if (loading) {
         return (
-            <div className="bg-bg px-6 py-12">
+            <div className="bg-bg px-6 py-12 min-h-screen">
                 <Loader />
             </div>
         );
@@ -61,31 +100,91 @@ function ViewDetails() {
     }
 
     return (
-        <div className="bg-bg px-6 py-12 ">
+        <div className="bg-bg px-6 py-12">
 
             {/* header */}
             <div className="mx-auto max-w-7xl pb-10">
-                <div className="flex flex-wrap items-baseline gap-2">
-                    <h1 className="flex flex-wrap items-baseline gap-2">
-                        <MapPin />
-                        {results.location.city}, {results.location.state}
-                    </h1>
+                <div className="flex items-start justify-between gap-3 sm:gap-6">
+                    <div className="min-w-0 flex-1">
+                        <div className="flex items-start gap-2">
+                            <MapPin
+                                className="mt-1.5 h-6 w-6 shrink-0"
+                                aria-hidden="true"
+                            />
+                            <h1 className="min-w-0 break-words text-3xl!">
+                                {results.location.city}, {results.location.state}
+                            </h1>
+                        </div>
 
-                    <p className="pl-8 text-sm text-text-secondary lg:pl-4">
-                        {results.breakdown?.county.name}
-                        {results.location.metro &&
-                            ` - ${results.location.metro} metro`}
-                    </p>
+
+                    </div>
+
+                    <div className="flex justify-center items-center gap-2">
+                        <span className="text-xs hidden md:block">
+                            {isFavorite ? "Remove from Favorites?" : "Add to Favorites?"}
+                        </span>
+                        <button
+                            type="button"
+                            onClick={handleFavorite}
+                            disabled={
+                                !token ||
+                                favoritesLoading ||
+                                pending ||
+                                Boolean(favoritesError)
+                            }
+                            aria-pressed={isFavorite}
+                            aria-busy={favoritesLoading || pending}
+                            aria-label={`${isFavorite ? "Remove" : "Add"} ${results.location.city} ${isFavorite ? "from" : "to"} favorites`}
+                            title={
+                                token
+                                    ? "Toggle favorite city"
+                                    : "Sign in to save favorite cities"
+                            }
+                            className="shrink-0 rounded-full p-3 text-[#EF4444] transition hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                        >
+                            <Heart
+                                size={25}
+                                fill={isFavorite ? "currentColor" : "none"}
+                                aria-hidden="true"
+                            />
+                        </button>
+                    </div>
                 </div>
 
-                {results.personalScore && (
-                    <p className="ml-8 mt-2 text-text-secondary">
-                        Your income covers{" "}
-                        {(results.personalScore / 50).toFixed(2)}&times; a
-                        modest budget here.
+                {/* row 2: county and metro */}
+                <p className="pl-8 text-sm text-text-primary!">
+                    <span className="block sm:inline">
+                        {results.breakdown?.county?.name}
+                    </span>
+
+                    {results.location.metro && (
+                        <>
+                            {/* the separator only appears when both are on one line */}
+                            <span className="hidden sm:inline"> - </span>
+
+                            {/* "…" only if it's too long even at full width */}
+                            <span
+                                className="block truncate sm:inline sm:overflow-visible sm:whitespace-normal"
+                                title={`${results.location.metro} metro`}
+                            >
+                                {results.location.metro} metro
+                            </span>
+                        </>
+                    )}
+                </p>
+
+                {/* row 3: population */}
+                {results.location.population != null && (
+                    <p className="pl-8 text-xs text-text-secondary">
+                        Population: {Math.round(results.location.population).toLocaleString()}
                     </p>
                 )}
 
+                {(favoritesError || mutationError) && (
+                    <p role="alert" className="mt-2 pl-8 text-sm text-danger!">
+                        {favoritesError || mutationError}
+                    </p>
+                )}
             </div>
 
             { /* tabs */ }
@@ -98,13 +197,26 @@ function ViewDetails() {
                         }`}>
                     Overview
                 </button>
-                <button type="button" onClick={() => setActiveTab("comparison")}
-                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+
+                {canCompare && (
+                    <button type="button" onClick={() => setActiveTab("comparison")}
+                            className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
                             ${activeTab === "comparison"
+                                ? "border-b-2 !border-primary text-text-primary"
+                                : "border-transparent text-text-secondary "
+                            }`}>
+                        Comparison
+                    </button>
+                )}
+
+                <button type="button" onClick={() => setActiveTab("reviews")}
+                        aria-pressed={activeTab === "reviews"}
+                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                            ${activeTab === "reviews"
                             ? "border-b-2 !border-primary text-text-primary"
-                            : "border-transparent text-text-secondary "
+                            : "border-transparent text-text-secondary"
                         }`}>
-                    Comparison
+                    Reviews
                 </button>
             </div>
 
@@ -117,6 +229,10 @@ function ViewDetails() {
                         currentPlaceId={placeId}
                         homePlaceId={hometown}
                     />
+                )}
+
+                {activeTab === "reviews" && (
+                    <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />
                 )}
             </div>
 

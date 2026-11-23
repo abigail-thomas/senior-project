@@ -29,7 +29,9 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     // Account information
     const [username, setUsername] = useState("");
     const [password, setPassword] = useState("");
+    const [confirmPassword, setConfirmPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [email, setEmail] = useState("");
     const [firstName, setFirstName] = useState("");
     const [lastName, setLastName] = useState("");
@@ -96,6 +98,11 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
         // Step 1 validation
         if (step === 1) {
+            if (password !== confirmPassword) {
+                setError("Passwords do not match.");
+                return;
+            }
+
             const passwordError = getPasswordError(password, username);
 
             if (passwordError) {
@@ -136,6 +143,12 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
         event.preventDefault();
         setError("");
 
+        if (password !== confirmPassword) {
+            setError("Passwords do not match.");
+            setStep(1);
+            return;
+        }
+
         if (!selectedCity) {
             setError("Please select a city.");
             return;
@@ -150,6 +163,8 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
+                        first_name: firstName.trim(),
+                        last_name: lastName.trim(),
                         username,
                         email,
                         password,
@@ -199,15 +214,17 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     ];
 
     return (
-        <main className="min-h-screen bg-bg px-6 py-16 font-gabarito">
-            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-10 shadow-sm">
+        <main className="min-h-screen bg-bg px-4 py-8 font-gabarito sm:px-6 sm:py-16">
+            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-4 shadow-sm sm:p-10">
 
                 {/* Stepper */}
                 <ul className="mb-10 flex flex-row gap-x-2">
                     {steps.map((s) => (
                         <li
                             key={s.number}
-                            className="group flex shrink basis-0 flex-1 items-center gap-2"
+                            className={`group ${
+                                step === s.number ? "flex" : "hidden sm:flex"
+                            } shrink basis-0 flex-1 items-center gap-2`}
                         >
                             <div className="inline-flex shrink-0 min-h-7 items-center justify-center align-middle text-xs">
                                 <span
@@ -237,11 +254,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                             Your account
                         </p>
 
-                        <h1 className="mb-2">Create your account</h1>
-
-                        <p className="mb-8 text-text-secondary">
-                            Start by creating your account.
-                        </p>
+                        <h1 className="mb-2 text-2xl">Sign Up</h1>
                     </>
                 )}
 
@@ -357,33 +370,70 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 </label>
                             </div>
 
-                            <label className="grid gap-2 text-sm font-medium text-text-primary">
-                                Password
+                            <div className="grid gap-6 sm:grid-cols-2">
+                                <label className="grid min-w-0 gap-2 text-sm font-medium text-text-primary">
+                                    Password
 
-                                <div className="relative">
-                                    <input
-                                        type={showPassword ? "text" : "password"}
-                                        value={password}
-                                        onChange={(e) => setPassword(e.target.value)}
-                                        placeholder="Create a password"
-                                        autoComplete="new-password"
-                                        required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 pr-11 text-base text-text-primary placeholder:text-text-secondary"
-                                    />
+                                    <div className="relative">
+                                        <input
+                                            type={showPassword ? "text" : "password"}
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                            placeholder="Create a password"
+                                            autoComplete="new-password"
+                                            required
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                        />
 
-                                    <button
-                                        type="button"
-                                        onClick={() => setShowPassword(!showPassword)}
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-text-secondary hover:text-text-primary"
-                                        aria-label={showPassword ? "Hide password" : "Show password"}
-                                    >
-                                        {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
-                                    </button>
-                                </div>
-                            </label>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowPassword(value => !value)}
+                                            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                                            aria-label={showPassword ? "Hide password" : "Show password"}
+                                            aria-pressed={showPassword}
+                                        >
+                                            {showPassword
+                                                ? <EyeOff size={20} aria-hidden="true" />
+                                                : <Eye size={20} aria-hidden="true" />}
+                                        </button>
+                                    </div>
+                                </label>
 
-                            <div className="mt-2 flex justify-end">
-                                <button type="submit" className="btn px-8">
+                                <label className="grid min-w-0 gap-2 text-sm font-medium text-text-primary">
+                                    Confirm password
+
+                                    <div className="relative">
+                                        <input
+                                            type={showConfirmPassword ? "text" : "password"}
+                                            value={confirmPassword}
+                                            onChange={(e) => setConfirmPassword(e.target.value)}
+                                            placeholder="Re-enter your password"
+                                            autoComplete="new-password"
+                                            required
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                        />
+
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowConfirmPassword(value => !value)}
+                                            className="absolute right-1 top-1/2 flex h-10 w-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-lg text-text-secondary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary"
+                                            aria-label={
+                                                showConfirmPassword
+                                                    ? "Hide confirm password"
+                                                    : "Show confirm password"
+                                            }
+                                            aria-pressed={showConfirmPassword}
+                                        >
+                                            {showConfirmPassword
+                                                ? <EyeOff size={20} aria-hidden="true" />
+                                                : <Eye size={20} aria-hidden="true" />}
+                                        </button>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <div className="mt-2 flex justify-center sm:justify-end">
+                                <button type="submit" className="btn w-[95%] sm:w-32">
                                     Continue
                                 </button>
                             </div>
@@ -507,16 +557,16 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 </div>
                             </div>
 
-                            <div className="mt-2 flex justify-end gap-3">
+                            <div className="mt-2 flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-end">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
 
-                                <button type="submit" className="btn px-8">
+                                <button type="submit" className="btn w-[95%] sm:w-32">
                                     Continue
                                 </button>
                             </div>
@@ -571,11 +621,11 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 />
                             </div>
 
-                            <div className="mt-2 flex justify-end gap-3">
+                            <div className="mt-2 flex flex-col-reverse items-center gap-3 sm:flex-row sm:justify-end">
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
@@ -583,12 +633,12 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={(event) => handleSubmit(event, true)}
-                                    className="cursor-pointer rounded-xl border border-border px-6 py-2 text-base font-medium text-text-secondary transition hover:bg-bg"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
                                 >
                                     Skip for now
                                 </button>
 
-                                <button type="submit" className="btn px-8">
+                                <button type="submit" className="btn w-[95%] sm:w-32">
                                     Create Account
                                 </button>
                             </div>

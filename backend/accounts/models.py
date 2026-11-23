@@ -41,3 +41,19 @@ class FavoriteCity(models.Model):
             models.UniqueConstraint(fields=["user", "city"], name="unique_user_favorite_city")
         ]
         ordering = ["id"]
+
+class SavedBudget(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="saved_budgets",
+    )
+    name = models.CharField(max_length=100)
+    budget = models.JSONField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self):
+        return f"{self.name} - {self.user.username}"
