@@ -65,7 +65,7 @@ function TopCities( {placeId} ) {
             </span>
 
 
-            {data ? (
+            {data.metro ? (
                 <>
                     {data.rank ? (
                         <p className="pb-2 text-xs">
@@ -181,9 +181,9 @@ function TopCities( {placeId} ) {
             ): (
                 // no numbers at all
                 <EmptyState
-                    icon={<MessageCircleWarning   className="h-6 w-6" aria-hidden="true" />}
-                    title="Not Enough Local Data"
-                    message={`The Census Bureau doesn't publish housing and income figures for places as small as ${results.location.city}.`}
+                    icon={<MessageCircleWarning    className="h-6 w-6" aria-hidden="true" />}
+                    title="No nearby cities to compare"
+                    message="This place isn't linked to a metro or micro area, so there's no group of nearby cities to rank."
                 />
             )}
 

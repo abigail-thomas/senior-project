@@ -4,9 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { MapContainer, TileLayer, GeoJSON, useMap } from "react-leaflet";
 import L from "leaflet"; // only used to calculate the map's zoom area
 // leaflet is an open-source JS library for building interactive maps btw
-import { MoveRight} from "lucide-react";
+import {MessageCircleWarning, MoveRight} from "lucide-react";
 import MapLegend from "./MapLegend.jsx";
 import Loader from "./Loader.jsx";
+import EmptyState from "./EmptyState.jsx";
 
 const CITY_URL = "http://localhost:8000/api/map/city/";
 const METRO_URL = "http://localhost:8000/api/map/metro-scores/";
@@ -220,7 +221,15 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "50
 
     // loaded but no shapes matched
     if (shapes.features.length === 0) {
-        return <p>Map shapes for this area aren't available yet.</p>;
+        return (
+            <div className="flex" style={{ height: height }}>
+                <EmptyState
+                    icon={<MessageCircleWarning className="h-6 w-6" aria-hidden="true" />}
+                    title="No nearby cities to map"
+                    message="This place isn't part of a metro area, or the cities around it don't have enough data to score yet."
+                />
+            </div>
+        );
     }
 
 
@@ -393,33 +402,48 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "50
 
 
     return (
+
         <div>
-            {showMetroName && mapData.metro && (
-                <p className="mt-1 text-xs !mb-5">
-                    {mapData.metro.name} {mapData.metro.is_metro ? "Metro Area" : "Micro Area"}
-                </p>
+        {mapData && (
+            <>
+                {showMetroName && mapData.metro && (
+                    <p className="mt-1 text-xs !mb-5">
+                        {mapData.metro.name} {mapData.metro.is_metro ? "Metro Area" : "Micro Area"}
+                    </p>
+                )}
+
+                {/* relative so the legend can sit in the map's corner */}
+                <div className="relative">
+                    <MapContainer
+                        key={selectedId || metroId || level}   // a new city, metro, or level rebuilds the map
+                        {...mapStart}                          // where the map starts (see above)
+                        zoomSnap={0.25}                        // allows in-between zoom levels
+                        maxBoundsViscosity={1.0}               // makes the drag limit solid instead of springy
+                        style={{ height: height, width: "100%" }}
+                    >
+                        <TileLayer
+                            url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                            attribution='&copy; OpenStreetMap contributors'
+                        />
+                        <GeoJSON data={shapes} style={style} onEachFeature={onEachFeature} />
+
+                        {/* city level only: lock the view to the metro */}
+                        {level === "city" && <LockToMetro bounds={bounds} />}
+                    </MapContainer>
+                    <MapLegend />
+                </div>
+            </>
+        )}
+
+            {!mapData && (
+                <EmptyState
+                    icon={<MessageCircleWarning
+                        className="h-6 w-6" aria-hidden="true" />}
+                    title="Map shapes not avaliable."
+                    message={`.`}
+                />
             )}
 
-            {/* relative so the legend can sit in the map's corner */}
-            <div className="relative">
-                <MapContainer
-                    key={selectedId || metroId || level}   // a new city, metro, or level rebuilds the map
-                    {...mapStart}                          // where the map starts (see above)
-                    zoomSnap={0.25}                        // allows in-between zoom levels
-                    maxBoundsViscosity={1.0}               // makes the drag limit solid instead of springy
-                    style={{ height: height, width: "100%" }}
-                >
-                    <TileLayer
-                        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-                        attribution='&copy; OpenStreetMap contributors'
-                    />
-                    <GeoJSON data={shapes} style={style} onEachFeature={onEachFeature} />
-
-                    {/* city level only: lock the view to the metro */}
-                    {level === "city" && <LockToMetro bounds={bounds} />}
-                </MapContainer>
-                <MapLegend />
-            </div>
         </div>
     );
 }

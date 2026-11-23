@@ -15,8 +15,10 @@ const BAR_HEIGHT = 140;
 function BarChart({ results }) {
     const salary = results.personalSalary;
     const median = results.housing.medianIncome;
-    const rec = results.breakdown.adjusted_total;
+    const rec = results.breakdown?.adjusted_total;
 
+    // the chart needs all three numbers
+    const hasChartData = salary && median && rec;
     // nothing to compare if we're missing one of them
     if (!salary || !median || !rec) {
     //    return null;
@@ -33,7 +35,7 @@ function BarChart({ results }) {
             <h3 className="mb-1">Income Comparison</h3>
             </span>
 
-            {median && rec ? (
+            {hasChartData ? (
                 <>
                     <p className="mb-6 text-xs text-text-secondary">
                         Compared to the typical household in {results.location.city} and recommended annual budget

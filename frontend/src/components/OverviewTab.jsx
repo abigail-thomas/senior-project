@@ -217,14 +217,15 @@ function OverviewTab() {
                     {/* bea price level for the whole metro */}
 
                     <div className="rounded-xl border border-border bg-white p-6">
-                        <span className="flex items-baseline gap-2">
-                            <BuildingComplex className="translate-y-1 text-text-primary" />
-                            <h3>{results.location.metro}</h3>
-                        </span>
+
 
                         { results.priceParities.allItems && (
 
                             <>
+                                <span className="flex items-baseline gap-2">
+                                    <BuildingComplex className="translate-y-1 text-text-primary" />
+                                    <h3>{results.location.metro}</h3>
+                                </span>
                                 <p className="mb-4 text-xs text-text-secondary">
                                     Metro price level - BEA 2024
                                 </p>
@@ -279,6 +280,7 @@ function OverviewTab() {
 
                         { !results.priceParities.allItems && (
                             <>
+
                                 <EmptyState
                                     icon={<MessageCircleWarning
                                         className="h-6 w-6" aria-hidden="true" />}

@@ -8,10 +8,7 @@ function HometownScore( {results} ) {
     const hometown = results.hometown;
     console.log("hometown: ", hometown);
 
-    // if values are null
-    if (!hometown || !hometown.breakdown || !results.breakdown) {
-        return null;
-    }
+
     const here = results.breakdown;
     const home = hometown.breakdown;
 
