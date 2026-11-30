@@ -1,4 +1,3 @@
-import CitySearchResult from "../components/CitySearchResult";
 import { useEffect, useState } from "react";
 import { getCityCosts, getCities } from "../utils/api";
 import { Plus, X } from "lucide-react";
@@ -102,7 +101,7 @@ function CompareCities() {
                 onClick={() => pickCity(city.place_ID)}
                 className="block w-full cursor-pointer rounded-lg px-3 py-2 text-left text-sm hover:bg-bg"
             >
-                <CitySearchResult city={city} />
+                {city.name}, {city.state}
             </button>
         );
     }

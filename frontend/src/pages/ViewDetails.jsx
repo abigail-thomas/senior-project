@@ -1,10 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { getCityCosts } from "../utils/api";
 import useFavorites from "../hooks/useFavorites";
 
 import Loader from "../components/Loader.jsx";
-import { MapPin, Heart } from "lucide-react";
+import { MapPin, Heart, Star } from "lucide-react";
 
 import ReviewsTab from "../components/ReviewsTab.jsx";
 import OverviewTab from "../components/OverviewTab.jsx";
@@ -18,6 +18,13 @@ function ViewDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const updateAverageRating = useCallback((reviewedPlaceId, averageRating) => {
+        setResults(current => {
+            if (current?.location.placeId !== reviewedPlaceId || current.location.averageRating === averageRating) return current;
+            return { ...current, location: { ...current.location, averageRating } };
+        });
+    }, []);
 
     function setActiveTab(tab) {
         const nextParams = new URLSearchParams(searchParams);
@@ -180,6 +187,13 @@ function ViewDetails() {
                     </p>
                 )}
 
+                {Number.isFinite(results.location.averageRating) && (
+                    <p className="mt-1 flex items-center gap-1.5 pl-8 text-xs text-text-secondary">
+                        <Star size={14} className="shrink-0 fill-warning text-warning" aria-hidden="true" />
+                        Average Review Rating: {results.location.averageRating.toFixed(1)}
+                    </p>
+                )}
+
                 {(favoritesError || mutationError) && (
                     <p role="alert" className="mt-2 pl-8 text-sm text-danger!">
                         {favoritesError || mutationError}
@@ -232,7 +246,8 @@ function ViewDetails() {
                 )}
 
                 {activeTab === "reviews" && (
-                    <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />
+                    <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city}
+                        onAverageRatingChange={updateAverageRating} />
                 )}
             </div>
 

@@ -98,7 +98,7 @@ function Stars({ rating }) {
     );
 }
 
-export default function ReviewsTab({ placeId, cityName }) {
+export default function ReviewsTab({ placeId, cityName, onAverageRatingChange }) {
     const [data, setData] = useState({
         results: [],
         count: 0,
@@ -137,6 +137,7 @@ export default function ReviewsTab({ placeId, cityName }) {
 
                 if (!controller.signal.aborted) {
                     setData(result);
+                    onAverageRatingChange(placeId, result.average_rating);
                     setPage(result.page);
                 }
             } catch (e) {
@@ -152,7 +153,7 @@ export default function ReviewsTab({ placeId, cityName }) {
 
         load();
         return () => controller.abort();
-    }, [placeId, page, version, token, sort, ratingFilter]);
+    }, [placeId, page, version, token, sort, ratingFilter, onAverageRatingChange]);
 
     async function submit(event) {
         event.preventDefault();

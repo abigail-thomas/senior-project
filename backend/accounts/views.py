@@ -10,7 +10,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from .models import UserProfile, FavoriteCity, SavedBudget
 from rest_framework.authentication import TokenAuthentication
-from locations.models import City, city_average_rating
+from locations.models import City
 
 # Create your views here.
 User = get_user_model()
@@ -248,18 +248,13 @@ def profile(request):
 @permission_classes([IsAuthenticated])
 def favorites(request):
     # Only load favorites belonging to the signed-in user.
-    saved = (
-        FavoriteCity.objects.filter(user=request.user)
-        .select_related("city")
-        .annotate(average_rating=city_average_rating("city_id"))
-    )
+    saved = FavoriteCity.objects.filter(user=request.user).select_related("city")
     cities = []
     for favorite in saved:
         cities.append({
             "place_ID": favorite.city.place_ID,
             "name": favorite.city.name,
             "state": favorite.city.state,
-            "average_rating": favorite.average_rating,
         })
     return Response(cities)
 
