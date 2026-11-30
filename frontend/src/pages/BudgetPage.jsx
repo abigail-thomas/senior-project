@@ -18,6 +18,9 @@ const emptyBudget = {
 	otherExpenses: "",
 };
 
+const MAX_SALARY = 9999999;
+const MAX_MONTHLY_EXPENSE = 999999;
+
 const budgetPresets = [
 	{
 		name: "Low Spendning example",
@@ -216,7 +219,20 @@ function BudgetPage() {
 
 	function handleChange(event) {
 		const { name, value } = event.target;
-		setBudget((currentBudget) => ({ ...currentBudget, [name]: value }));
+
+		const maxValue = name === "yearlyIncome" ? 9999999 : 999999;
+
+		 if (value === "") {
+			setBudget((current) => ({ ...current, [name]: "" }));
+			return;
+		}
+
+		const cappedValue = Math.min(
+			Math.max(Number(value), 0),
+			maxValue
+		);
+
+		setBudget((currentBudget) => ({ ...currentBudget, [name]: String(cappedValue) }));
 	}
 
 	async function handleSaveBudget () {
@@ -241,8 +257,10 @@ function BudgetPage() {
 		try {
 			const saved = await saveBudget(budgetName.trim(), budget, token);
 			setSavedBudgets((currentBudgets) => [saved, ...currentBudgets]);
+			setSavedBudgetsError("");
 			setSaveBudgetSuccess(`"${saved.name}" saved.`);
 			setBudgetName("");
+			setIsSaveDialogOpen(false);
 		} catch (error) {
 			setSaveBudgetError(error.message);
 		} finally {
@@ -357,7 +375,7 @@ function BudgetPage() {
 			<section aria-labelledby="custom-budget-heading" className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
 				<h2 id="custom-budget-heading" className="mb-0 md:col-span-2">Custom Budget</h2>
 
-				<form className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
+				<div className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
 					<div className="grid gap-3 sm:col-span-2">
 						<button
 							type="button"
@@ -387,7 +405,7 @@ function BudgetPage() {
 						<span className="flex items-center gap-2">
 							Yearly Income
 						</span>
-						<input type="number" name="yearlyIncome" value={budget.yearlyIncome} onChange={handleChange} min="0" step="100" placeholder="e.g. 60000" className="w-full max-w-xs border border-secondary/40 p-3 text-left text-primary shadow-sm" />
+						<input type="number" name="yearlyIncome" value={budget.yearlyIncome} onChange={handleChange} min="0" max="9999999" step="100" placeholder="e.g. 60000" className="w-full max-w-xs border border-secondary/40 p-3 text-left text-primary shadow-sm" />
 					</label>
 					<div
 						aria-hidden="true"
@@ -413,7 +431,7 @@ function BudgetPage() {
 							Housing
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("housing")}</span>
 						</span>
-						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[0].color }} />
+						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[0].color }} />
 					</label>
 
 					{/* <label className="grid gap-2 text-base font-medium text-text-primary">
@@ -431,7 +449,7 @@ function BudgetPage() {
 							Food & Groceries
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("groceries")}</span>
 						</span>
-						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[2].color }} />
+						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[2].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -483,7 +501,7 @@ function BudgetPage() {
 						<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"> 
 							<div 
 								role="dialog"
-								aria-model="true"
+								aria-modal="true"
 								aria-labelledby="save-budget-heading"
 								className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg"
 							>
@@ -493,7 +511,7 @@ function BudgetPage() {
 
 								{ <form 
 									onSubmit={(event) => {
-										event.preventDefeault();
+										event.preventDefault();
 										handleSaveBudget();
 									}}
 									className="grid gap-4"
@@ -506,7 +524,7 @@ function BudgetPage() {
 											onChange={(event) => setBudgetName(event.target.value)}
 											maxLength={100}
 											placeholder="e.g. Monthly plan"
-											autofocus
+											autoFocus
 											className="w-full border border-secondary/40 p-3 text-base shadow-sm"
 										/>
 									</label>
@@ -546,7 +564,7 @@ function BudgetPage() {
 							</div>
 						</div>
 					)}
-				</form>
+				</div>
 				<aside aria-label="Additional budget information" className="min-h-48 rounded-xl border border-secondary/40 bg-white p-4 shadow-sm" >
 					<h3 className="mb-4 border-b border-secondary/40 pb-3 text-center text-lg font-semibold text-text-primary">
 						Saved budgets

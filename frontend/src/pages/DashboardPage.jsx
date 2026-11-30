@@ -1,7 +1,7 @@
 import MyReviews from '../components/MyReviews.jsx';
 import FavoriteCities from '../components/FavoriteCities.jsx';
 import { Link } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { getProfile, getCityCosts } from '../utils/api';
 import { formatDollar } from '../utils/formatters';
 import {MapPin, MoveRight, TrendingUp, UserRound} from 'lucide-react';
@@ -29,6 +29,46 @@ function amountColor(amount, reference, overLimitColor = 'text-danger!') {
   if (amountCents > referenceCents) return overLimitColor;
   if (amountCents === referenceCents) return 'text-warning!';
   return 'text-success!';
+}
+
+function AmountTooltip({ children, description }) {
+  const id = useId();
+  const [visible, setVisible] = useState(false);
+
+  return (
+    <span className="relative block">
+      <button
+        type="button"
+        className="cursor-help text-left focus-visible:outline-2 focus-visible:outline-primary"
+        aria-describedby={id}
+        onPointerEnter={event => {
+          if (event.pointerType === 'mouse') setVisible(true);
+        }}
+        onPointerLeave={event => {
+          if (event.pointerType === 'mouse') setVisible(false);
+        }}
+        onFocus={event => {
+          if (event.currentTarget.matches(':focus-visible')) setVisible(true);
+        }}
+        onBlur={() => setVisible(false)}
+        onClick={() => setVisible(open => !open)}
+        onKeyDown={event => {
+          if (event.key === 'Escape') setVisible(false);
+        }}
+      >
+        {children}
+      </button>
+      <span
+        id={id}
+        role="tooltip"
+        className={visible
+          ? 'pointer-events-none absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-borders bg-card px-3 py-2 text-left text-xs leading-snug font-medium text-text-primary shadow-lg sm:text-sm'
+          : 'sr-only'}
+      >
+        {description}
+      </span>
+    </span>
+  );
 }
 
 function DashboardPage({ username }) {
@@ -75,18 +115,39 @@ function DashboardPage({ username }) {
     ? 'text-danger!'
     : amountColor(combinedHousingCosts, monthlySalary, 'text-warning!');
 
+  const annualSalaryColor = amountColor(medianIncome, salary);
+  const monthlySalaryColor = amountColor(combinedHousingCosts, monthlySalary);
+  const housingSpendColor = amountColor(housingSpend, localHousing);
+
+  const housingSpendTooltip = {
+    'text-danger!': 'Red: Your monthly housing spending is above local monthly housing costs.',
+    'text-warning!': 'Yellow: Your monthly housing spending matches local monthly housing costs.',
+    'text-success!': 'Green: Your monthly housing spending is below local monthly housing costs.',
+  }[housingSpendColor];
+  const annualSalaryTooltip = {
+    'text-danger!': 'Red: Your annual salary is below the local median household income.',
+    'text-warning!': 'Yellow: Your annual salary matches the local median household income.',
+    'text-success!': 'Green: Your annual salary is above the local median household income.',
+  }[annualSalaryColor];
+  const monthlySalaryTooltip = {
+    'text-danger!': 'Red: Your monthly salary is below median monthly rent plus local monthly housing costs.',
+    'text-warning!': 'Yellow: Your monthly salary matches median monthly rent plus local monthly housing costs.',
+    'text-success!': 'Green: Your monthly salary is above median monthly rent plus local monthly housing costs.',
+  }[monthlySalaryColor];
+
+  const localCostTooltip = {
+    'text-danger!': 'Red: Median monthly rent alone exceeds your monthly salary.',
+    'text-warning!': 'Yellow: Rent alone fits within your monthly salary, but rent plus local housing costs meets or exceeds it.',
+    'text-success!': 'Green: Rent plus local housing costs is below your monthly salary.',
+  }[localCostColor];
+
   const overview = [
-    { label: 'Your annual salary', value: salary, detail: 'From your profile' },
-    { label: 'Your monthly salary', value: monthlySalary, detail: 'Annual salary divided by 12' },
-    { label: 'Your monthly housing spending', value: housingSpend, color: amountColor(housingSpend, localHousing), detail: housingSpend === null ? 'Add spending in Edit profile' : 'From your profile' },
-    { label: 'Median household income', value: medianIncome, color: amountColor(medianIncome, salary), detail: 'Annual · Census ACS 2020–2024' },
-    { label: 'Median monthly rent', value: medianRent, color: localCostColor, detail: 'Census ACS 2020–2024' },
-    { label: 'Local monthly housing costs', value: localHousing, color: localCostColor, detail: 'Census ACS 2020–2024' },
-  ];
-  const spending = [
-    { label: 'Food', value: number(profile?.food_spend) },
-    { label: 'Transportation', value: number(profile?.transportation_spend) },
-    { label: 'Other', value: number(profile?.other_spend) },
+    { label: 'Your annual salary', value: salary, color: annualSalaryColor, tooltip: annualSalaryTooltip, detail: 'From your profile' },
+    { label: 'Your monthly salary', value: monthlySalary, color: monthlySalaryColor, tooltip: monthlySalaryTooltip, detail: 'Annual salary divided by 12' },
+    { label: 'Your monthly housing spending', mobileLabel: 'Monthly housing costs', value: housingSpend, color: housingSpendColor, tooltip: housingSpendTooltip, detail: housingSpend === null ? 'Add spending in Edit profile' : 'From your profile' },
+    { label: 'Median household income', mobileLabel: 'Median house salary', value: medianIncome, color: annualSalaryColor, tooltip: annualSalaryTooltip, detail: 'Annual · Census ACS 2020–2024' },
+    { label: 'Median monthly rent', value: medianRent, color: localCostColor, tooltip: localCostTooltip, detail: 'Census ACS 2020–2024' },
+    { label: 'Local monthly housing costs', mobileLabel: 'Local housing costs', value: localHousing, color: localCostColor, tooltip: localCostTooltip, detail: 'Census ACS 2020–2024' },
   ];
 
   return (
@@ -116,29 +177,26 @@ function DashboardPage({ username }) {
           {error && <p role="alert" className="px-6 pt-6 text-danger sm:px-8">{error}</p>}
           {profile && (
           <div className="grid gap-6 p-3 sm:p-8 lg:grid-cols-[minmax(0,1fr)_290px]">
-            <div>
+            <div className="lg:flex lg:min-w-0 lg:flex-col">
               <h3 className="mb-3 text-xl sm:mb-1">Housing &amp; Income</h3>
-              <p className="mb-5 hidden text-sm sm:block">A quick look at your income alongside local costs.</p>
-              <div className="grid gap-2 min-[360px]:max-sm:grid-flow-col min-[360px]:max-sm:grid-cols-2 min-[360px]:max-sm:grid-rows-3 sm:grid-cols-3 sm:gap-3">
-                {overview.map(({ label, value, detail, color = 'text-text-primary!' }) => (
-                  <div key={label} className="rounded-xl border bg-bg p-3 sm:p-4">
-                    <p className="text-sm">{label}</p>
-                    <p className={`mt-2 wrap-anywhere text-xl font-bold ${color} sm:my-3 sm:text-2xl`}>{formatDollar(value === null ? null : Math.round(value))}</p>
+              <p className="mb-5 hidden text-sm sm:block lg:mb-3">A quick look at your income alongside local costs.</p>
+              <div className="grid gap-2 min-[360px]:max-sm:grid-flow-col min-[360px]:max-sm:grid-cols-2 min-[360px]:max-sm:grid-rows-[auto_auto_auto] sm:grid-cols-3 sm:gap-3 lg:flex-1 lg:auto-rows-fr lg:gap-2">
+                {overview.map(({ label, mobileLabel, value, detail, tooltip, color = 'text-text-primary!' }) => (
+                  <div key={label} className="rounded-xl border bg-bg p-2.5 max-sm:flex max-sm:flex-col max-sm:justify-between max-sm:gap-1 sm:p-4 lg:flex lg:flex-col lg:justify-center lg:p-3">
+                    <p className="text-sm max-sm:leading-tight">{mobileLabel ? (
+                      <>
+                        <span className="sm:hidden">{mobileLabel}</span>
+                        <span className="hidden sm:inline">{label}</span>
+                      </>
+                    ) : label}</p>
+                    <p className={`wrap-anywhere text-xl font-bold ${color} sm:my-3 sm:text-2xl lg:my-1.5`}>
+                      {value !== null && tooltip ? (
+                        <AmountTooltip description={tooltip}>{formatDollar(Math.round(value))}</AmountTooltip>
+                      ) : formatDollar(value === null ? null : Math.round(value))}
+                    </p>
                     <p className="hidden text-xs sm:block">{detail}</p>
                   </div>
                 ))}
-              </div>
-              <div className="mt-6 rounded-xl border p-4">
-                <h3 className="text-lg">Your Household &amp; Spending</h3>
-                <p className="mt-2 text-sm">{profile.adults} adult{profile.adults === 1 ? '' : 's'} · {profile.children} child{profile.children === 1 ? '' : 'ren'}</p>
-                <div className="mt-3 grid gap-3 sm:grid-cols-3">
-                  {spending.map(({ label, value }) => (
-                    <div key={label}>
-                      <p className="text-sm">{label} per month</p>
-                      <p className="mt-1 font-semibold text-text-primary">{value === null ? 'Not provided' : formatDollar(value)}</p>
-                    </div>
-                  ))}
-                </div>
               </div>
             </div>
             <aside className="rounded-xl border border-secondary/25 bg-secondary/5 p-5">
@@ -158,7 +216,6 @@ function DashboardPage({ username }) {
                   <p className="mt-1">{rentShare === null ? 'Not available' : `${rentShare}% of your monthly salary`}</p>
                 </div>
               </div>
-              <p className="mt-5 hidden text-xs sm:block">The income comparison uses your individual salary and the city's household median, which may include multiple earners. Monthly salary is annual salary divided by 12, without a tax adjustment.</p>
               {city.place_ID &&
                   <Link to={`/city/${city.place_ID}`}
                         className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">
@@ -175,7 +232,7 @@ function DashboardPage({ username }) {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 id="favorites-heading">Favorite cities</h2>
-              <p className="mt-2 text-sm">Saved cities will appear here as cards you can browse.</p>
+              <p className="mt-2 text-sm">Your saved cities will appear here.</p>
             </div>
             <Link to="/browse" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities
               <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
@@ -185,7 +242,15 @@ function DashboardPage({ username }) {
         </section>
 
         <section aria-labelledby="my-reviews-heading">
-          <h2 id="my-reviews-heading" className="mb-5">My Reviews</h2>
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 id="my-reviews-heading">My Reviews</h2>
+              <p className="mt-2 text-sm">Your reviewed cities will appear here</p>
+            </div>
+            <Link to="/browse" className="group inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">Explore cities
+              <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
+            </Link>
+          </div>
           <MyReviews />
         </section>
       </div>

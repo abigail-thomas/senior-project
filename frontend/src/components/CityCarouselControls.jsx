@@ -1,3 +1,4 @@
+import CitySearchResult from "./CitySearchResult";
 import { useId, useState } from 'react';
 import { ChevronLeft, ChevronRight, Search } from 'lucide-react';
 
@@ -58,7 +59,7 @@ export default function CityCarouselControls({ cities, index, onSelect, placehol
                                     <li key={savedCity.place_ID}>
                                         <button type="button" onClick={() => jumpToCity(savedCity)}
                                             className="block w-full cursor-pointer px-4 py-3 text-left text-text-primary hover:bg-bg">
-                                            {savedCity.name}, {savedCity.state}
+                                            <CitySearchResult city={savedCity} />
                                         </button>
                                     </li>
                                 ))}

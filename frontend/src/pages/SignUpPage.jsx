@@ -1,3 +1,4 @@
+import CitySearchResult from "../components/CitySearchResult";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -474,7 +475,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                                             }}
                                                             className="block w-full cursor-pointer px-4 py-3 text-left text-base text-text-primary hover:bg-bg"
                                                         >
-                                                            {city.name}, {city.state}
+                                                            <CitySearchResult city={city} />
                                                         </button>
                                                     ))
                                                 ) : (

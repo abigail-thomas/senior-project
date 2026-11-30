@@ -1,3 +1,4 @@
+import CitySearchResult from "../components/CitySearchResult";
 import { useEffect, useState } from "react";
 import {
     UserRound,
@@ -532,7 +533,7 @@ function ProfilePage({ setDisplayName }) {
                                                                 }}
                                                                 className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary hover:bg-bg "
                                                             >
-                                                                {city.name}, {city.state}
+                                                                <CitySearchResult city={city} />
                                                             </button>
                                                         ))
                                                     ) : (
