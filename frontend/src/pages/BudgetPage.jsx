@@ -241,8 +241,10 @@ function BudgetPage() {
 		try {
 			const saved = await saveBudget(budgetName.trim(), budget, token);
 			setSavedBudgets((currentBudgets) => [saved, ...currentBudgets]);
+			setSavedBudgetsError("");
 			setSaveBudgetSuccess(`"${saved.name}" saved.`);
 			setBudgetName("");
+			setIsSaveDialogOpen(false);
 		} catch (error) {
 			setSaveBudgetError(error.message);
 		} finally {
@@ -357,7 +359,7 @@ function BudgetPage() {
 			<section aria-labelledby="custom-budget-heading" className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
 				<h2 id="custom-budget-heading" className="mb-0 md:col-span-2">Custom Budget</h2>
 
-				<form className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
+				<div className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
 					<div className="grid gap-3 sm:col-span-2">
 						<button
 							type="button"
@@ -483,7 +485,7 @@ function BudgetPage() {
 						<div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"> 
 							<div 
 								role="dialog"
-								aria-model="true"
+								aria-modal="true"
 								aria-labelledby="save-budget-heading"
 								className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg"
 							>
@@ -493,7 +495,7 @@ function BudgetPage() {
 
 								{ <form 
 									onSubmit={(event) => {
-										event.preventDefeault();
+										event.preventDefault();
 										handleSaveBudget();
 									}}
 									className="grid gap-4"
@@ -506,7 +508,7 @@ function BudgetPage() {
 											onChange={(event) => setBudgetName(event.target.value)}
 											maxLength={100}
 											placeholder="e.g. Monthly plan"
-											autofocus
+											autoFocus
 											className="w-full border border-secondary/40 p-3 text-base shadow-sm"
 										/>
 									</label>
@@ -546,7 +548,7 @@ function BudgetPage() {
 							</div>
 						</div>
 					)}
-				</form>
+				</div>
 				<aside aria-label="Additional budget information" className="min-h-48 rounded-xl border border-secondary/40 bg-white p-4 shadow-sm" >
 					<h3 className="mb-4 border-b border-secondary/40 pb-3 text-center text-lg font-semibold text-text-primary">
 						Saved budgets
