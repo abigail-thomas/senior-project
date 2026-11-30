@@ -4,7 +4,7 @@ from rest_framework.authentication import TokenAuthentication
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import IsAuthenticated, IsAuthenticatedOrReadOnly
 from rest_framework.response import Response
-from .models import City, CityReview
+from .models import City, CityReview, city_average_rating
 
 
 def serialize_review(review, user):
@@ -91,7 +91,11 @@ def delete_review(request, place_id, review_id):
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def my_reviews(request):
-    reviews = CityReview.objects.filter(author=request.user).select_related("city", "author")
+    reviews = (
+        CityReview.objects.filter(author=request.user)
+        .select_related("city", "author")
+        .annotate(average_rating=city_average_rating("city_id"))
+    )
     return Response([
         {
             **serialize_review(review, request.user),
@@ -99,6 +103,7 @@ def my_reviews(request):
                 "place_ID": review.city.place_ID,
                 "name": review.city.name,
                 "state": review.city.state,
+                "average_rating": review.average_rating,
             },
         }
         for review in reviews

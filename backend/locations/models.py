@@ -198,3 +198,13 @@ class CityReview(models.Model):
             ),
             models.UniqueConstraint(fields=["city", "author"], name="unique_city_review_per_author"),
         ]
+
+
+def city_average_rating(city_id_field):
+    return models.Subquery(
+        CityReview.objects.filter(city_id=models.OuterRef(city_id_field))
+        .order_by()
+        .values("city_id")
+        .annotate(average_rating=models.Avg("rating"))
+        .values("average_rating")
+    )
