@@ -18,6 +18,9 @@ const emptyBudget = {
 	otherExpenses: "",
 };
 
+const MAX_SALARY = 9999999;
+const MAX_MONTHLY_EXPENSE = 999999;
+
 const budgetPresets = [
 	{
 		name: "Low Spendning example",
@@ -216,7 +219,20 @@ function BudgetPage() {
 
 	function handleChange(event) {
 		const { name, value } = event.target;
-		setBudget((currentBudget) => ({ ...currentBudget, [name]: value }));
+
+		const maxValue = name === "yearlyIncome" ? 9999999 : 999999;
+
+		 if (value === "") {
+			setBudget((current) => ({ ...current, [name]: "" }));
+			return;
+		}
+
+		const cappedValue = Math.min(
+			Math.max(Number(value), 0),
+			maxValue
+		);
+
+		setBudget((currentBudget) => ({ ...currentBudget, [name]: String(cappedValue) }));
 	}
 
 	async function handleSaveBudget () {
@@ -389,7 +405,7 @@ function BudgetPage() {
 						<span className="flex items-center gap-2">
 							Yearly Income
 						</span>
-						<input type="number" name="yearlyIncome" value={budget.yearlyIncome} onChange={handleChange} min="0" step="100" placeholder="e.g. 60000" className="w-full max-w-xs border border-secondary/40 p-3 text-left text-primary shadow-sm" />
+						<input type="number" name="yearlyIncome" value={budget.yearlyIncome} onChange={handleChange} min="0" max="9999999" step="100" placeholder="e.g. 60000" className="w-full max-w-xs border border-secondary/40 p-3 text-left text-primary shadow-sm" />
 					</label>
 					<div
 						aria-hidden="true"
@@ -415,7 +431,7 @@ function BudgetPage() {
 							Housing
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("housing")}</span>
 						</span>
-						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[0].color }} />
+						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[0].color }} />
 					</label>
 
 					{/* <label className="grid gap-2 text-base font-medium text-text-primary">
@@ -433,7 +449,7 @@ function BudgetPage() {
 							Food & Groceries
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("groceries")}</span>
 						</span>
-						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[2].color }} />
+						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[2].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
