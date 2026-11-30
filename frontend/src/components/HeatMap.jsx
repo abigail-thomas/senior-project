@@ -8,9 +8,10 @@ import {MessageCircleWarning, MoveRight} from "lucide-react";
 import MapLegend from "./MapLegend.jsx";
 import Loader from "./Loader.jsx";
 import EmptyState from "./EmptyState.jsx";
+import { API_BASE_URL } from "../utils/api.js";
 
-const CITY_URL = "http://localhost:8000/api/map/city/";
-const METRO_URL = "http://localhost:8000/api/map/metro-scores/";
+const CITY_URL = `${API_BASE_URL}/api/map/city/`;
+const METRO_URL = `${API_BASE_URL}/api/map/metro-scores/`;
 
 // leaflet needs hex values bruh
 function scoreColor(score) {

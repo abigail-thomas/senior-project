@@ -4,11 +4,12 @@ import {Trophy, ExternalLink, MoveRight, BuildingComplexPlus, MousePointerClick}
 import {Link, useNavigate} from "react-router-dom";
 
 import Loader from "./Loader.jsx"
+import { API_BASE_URL } from "../utils/api.js";
 
 //const CITY_URL = "http://localhost:8000/api/map/city/";
 //const METRO_URL = "http://localhost:8000/api/map/metro-scores/";
 // combined it
-const TOP_URL = "http://localhost:8000/api/map/top-cities/";
+const TOP_URL = `${API_BASE_URL}/api/map/top-cities/`;
 
 // im thinking maybe to make a modal/pop up for filtering?
 // not sure idk currently just 2 exclusive pills (bth cannot be on simaltanously)

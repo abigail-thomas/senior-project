@@ -10,6 +10,19 @@ import {
 import MoneyInput from "../components/MoneyInput.jsx";
 import { API_BASE_URL } from "../utils/api.js";
 
+const spendingFields = [
+    ["housing_spend", "Housing", "e.g. 1500"],
+    ["utilities_spend", "Utilities", "e.g. 200"],
+    ["food_spend", "Food", "e.g. 500"],
+    ["transportation_spend", "Transportation", "e.g. 300"],
+    ["healthcare_spend", "Healthcare", "e.g. 200"],
+    ["childcare_spend", "Childcare", "e.g. 0"],
+    ["other_spend", "Other", "e.g. 250"],
+];
+const cardClass = "rounded-xl border border-border bg-white p-6";
+const labelClass = "grid gap-2 text-sm font-medium text-text-primary";
+const inputClass = "min-h-11 w-full rounded-xl border border-border bg-bg p-3 text-text-primary";
+
 function ProfilePage({ setDisplayName }) {
     const [form, setForm] = useState({
         first_name: "",
@@ -121,7 +134,7 @@ function ProfilePage({ setDisplayName }) {
 
             try {
                 const response = await fetch(
-                    "http://127.0.0.1:8000/api/accounts/profile/",
+                    `${API_BASE_URL}/api/accounts/profile/`,
                     {
                         headers: {
                             Authorization: `Token ${token}`,
@@ -208,7 +221,7 @@ function ProfilePage({ setDisplayName }) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/api/accounts/profile/",
+                `${API_BASE_URL}/api/accounts/profile/`,
                 {
                     method: "PUT",
                     headers: {
@@ -216,21 +229,21 @@ function ProfilePage({ setDisplayName }) {
                         Authorization: `Token ${token}`,
                     },
                     body: JSON.stringify({
-                        username,
-                        email,
-                        first_name: firstName,
-                        last_name: lastName,
+                        username: form.username,
+                        email: form.email,
+                        first_name: form.first_name,
+                        last_name: form.last_name,
                         city_id: selectedCity.id,
-                        salary,
-                        adults,
-                        children,
-                        housing_spend: housingSpend,
-                        utilities_spend: utilitiesSpend,
-                        food_spend: grocerySpend,
-                        transportation_spend: transportSpend,
-                        healthcare_spend: healthcareSpend,
-                        childcare_spend: childcareSpend,
-                        other_spend: otherSpend,
+                        salary: form.salary,
+                        adults: form.adults,
+                        children: form.children,
+                        housing_spend: form.housing_spend,
+                        utilities_spend: form.utilities_spend,
+                        food_spend: form.food_spend,
+                        transportation_spend: form.transportation_spend,
+                        healthcare_spend: form.healthcare_spend,
+                        childcare_spend: form.childcare_spend,
+                        other_spend: form.other_spend,
                     }),
                 }
             );
@@ -272,7 +285,7 @@ function ProfilePage({ setDisplayName }) {
         setPasswordSaving(true);
 
         try {
-            const response = await fetch(`${ACCOUNT_URL}/change-password/`, {
+            const response = await fetch(`${API_BASE_URL}/api/accounts/change-password/`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

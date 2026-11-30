@@ -53,7 +53,7 @@ export async function getProfile() {
 
 export async function getMyReviews(signal) {
     const token = localStorage.getItem("authToken");
-    const res = await fetch(`${BASE_URL}/api/reviews/mine/`, {
+    const res = await fetch(`${API_BASE_URL}/api/reviews/mine/`, {
         signal,
         headers: token ? { Authorization: `Token ${token}` } : {},
     });
@@ -64,7 +64,7 @@ export async function getMyReviews(signal) {
 export async function reviewRequest(placeId, { page = 1, sort = "newest", ratingFilter = "", rating, method = "GET", body, reviewId, signal } = {}) {
     const token = localStorage.getItem("authToken");
     const suffix = reviewId == null ? `?${new URLSearchParams({ page, sort, rating: ratingFilter })}` : `${reviewId}/`;
-    const res = await fetch(`${BASE_URL}/api/cities/${encodeURIComponent(placeId)}/reviews/${suffix}`, {
+    const res = await fetch(`${API_BASE_URL}/api/cities/${encodeURIComponent(placeId)}/reviews/${suffix}`, {
         method, signal,
         headers: {
             ...(token ? { Authorization: `Token ${token}` } : {}),
@@ -83,7 +83,7 @@ export async function reviewRequest(placeId, { page = 1, sort = "newest", rating
 }
 
 export async function getSavedBudgets(token) {
-    const res = await fetch(`${BASE_URL}/api/accounts/budgets/`, {
+    const res = await fetch(`${API_BASE_URL}/api/accounts/budgets/`, {
         headers: { Authorization: `Token ${token}` },
     });
 
@@ -97,7 +97,7 @@ export async function getSavedBudgets(token) {
 }
 
 export async function saveBudget(name, budget, token) {
-    const res = await fetch(`${BASE_URL}/api/accounts/budgets/`, {
+    const res = await fetch(`${API_BASE_URL}/api/accounts/budgets/`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
