@@ -65,7 +65,7 @@ function HometownCompare({ results }) {
                         <h3 className="mb-1">{results.location.city} vs {hometown.name}</h3>
                     </span>
                     <p className="text-xs text-text-secondary">
-                        Monthly costs comparison for same household size
+                        Monthly costs comparison for same household size.
                     </p>
                 </div>
 

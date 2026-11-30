@@ -65,10 +65,12 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
     const handleSignOut = () => {
         localStorage.removeItem("authToken")
         localStorage.removeItem("username")
+        localStorage.removeItem("compareCities")
         setUsername("");
         setFirstName("");
         setLastName("");
         setIsAuthenticated(false);
+
         closeMenus();
 
         navigate("/")

@@ -6,7 +6,7 @@ function EmptyState({ icon, title, message }) {
             <span className="flex h-12 w-12 items-center justify-center rounded-full bg-bg">
                 {icon}
             </span>
-            <p className="text-sm font-medium text-text-primary">{title}</p>
+            <p className="text-sm font-medium">{title}</p>
             <p className="max-w-64 text-xs">{message}</p>
         </div>
     );
