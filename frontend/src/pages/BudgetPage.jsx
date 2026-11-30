@@ -112,7 +112,6 @@ function BudgetPage() {
 	const [budgetName, setBudgetName] = useState("");
 	const [savingBudget, setSavingBudget] = useState(false);
 	const [saveBudgetError, setSaveBudgetError] = useState("");
-	const [saveBudgetSuccess, setSaveBudgetSuccess] = useState("");
 	const [isSaveDialogOpen, setIsSaveDialogOpen] = useState(false);
 	// profileCity supplies the city place_ID; cityCosts stores the matching benchmark response.
 	const [profileCity, setProfileCity] = useState(null);
@@ -240,25 +239,21 @@ function BudgetPage() {
 
 		if (!token) {
 			setSaveBudgetError("Sign in to save a budget.");
-			setSaveBudgetSuccess("");
 			return;
 		}
 
 		if (!budgetName.trim()) {
 			setSaveBudgetError("Enter a name for this budget.");
-			setSaveBudgetSuccess("");
 			return;
 		}
 
 		setSavingBudget(true);
 		setSaveBudgetError("");
-		setSaveBudgetSuccess("");
 
 		try {
 			const saved = await saveBudget(budgetName.trim(), budget, token);
 			setSavedBudgets((currentBudgets) => [saved, ...currentBudgets]);
 			setSavedBudgetsError("");
-			setSaveBudgetSuccess(`"${saved.name}" saved.`);
 			setBudgetName("");
 			setIsSaveDialogOpen(false);
 		} catch (error) {
@@ -381,7 +376,6 @@ function BudgetPage() {
 							type="button"
 							onClick={() => {
 								setSaveBudgetError("");
-								setSaveBudgetSuccess("");
 								setIsSaveDialogOpen(true);
 							}}
 							className="inline-flex items-center justify-center gap-2 justify-self-end rounded-xl border border-secondary/40 px-3 py-2 text-sm text-text-primary hover:border-secondary disabled:opacity-50"
@@ -389,17 +383,14 @@ function BudgetPage() {
 							Save Budget
 						</button>
 
-						{saveBudgetError && (
-							<p role="alert" className="text-sm text-danger sm:col-span-2">
-								{saveBudgetError}
-							</p>
-						)}
+						<div className="min-h-5 text-right">
+							{saveBudgetError && (
+								<p role="alert" className="text-sm text-danger">
+									{saveBudgetError}
+								</p>
+							)}
 
-						{saveBudgetSuccess && (
-							<p role="status" className="text-sm text-success sm:col-span-2">
-								{saveBudgetSuccess}
-							</p>
-						)}
+						</div>
 					</div>
 					<label className="grid justify-items-center gap-2 text-center text-lg font-medium text-text-primary sm:col-span-2">
 						<span className="flex items-center gap-2">
@@ -458,7 +449,7 @@ function BudgetPage() {
 							Gas & Auto
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("transportation")}</span>
 						</span>
-						<input type="number" name="transportation" value={budget.transportation} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[3].color }} />
+						<input type="number" name="transportation" value={budget.transportation} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[3].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -467,7 +458,7 @@ function BudgetPage() {
 							Healthcare
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("healthcare")}</span>
 						</span>
-						<input type="number" name="healthcare" value={budget.healthcare} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[4].color }} />
+						<input type="number" name="healthcare" value={budget.healthcare} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[4].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -476,7 +467,7 @@ function BudgetPage() {
 							Taxes
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("taxes")}</span>
 						</span>
-						<input type="number" name="taxes" value={budget.taxes} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[6].color }} />
+						<input type="number" name="taxes" value={budget.taxes} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[6].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -485,7 +476,7 @@ function BudgetPage() {
 							Other necessities
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("otherExpenses")}</span>
 						</span>
-						<input type="number" name="otherExpenses" value={budget.otherExpenses} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[7].color }} />
+						<input type="number" name="otherExpenses" value={budget.otherExpenses} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[7].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -494,7 +485,7 @@ function BudgetPage() {
 							Childcare
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("childcare")}</span>
 						</span>
-						<input type="number" name="childcare" value={budget.childcare} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[5].color }} />
+						<input type="number" name="childcare" value={budget.childcare} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[5].color }} />
 					</label>
 
 					{isSaveDialogOpen && (
@@ -532,12 +523,6 @@ function BudgetPage() {
 									{saveBudgetError && (
 										<p role="alert" className="text-sm text-danger">
 											{saveBudgetError}
-										</p>
-									)}
-
-									{saveBudgetSuccess && (
-										<p role="status" className="text-sm textsuccess">
-											{saveBudgetSuccess}
 										</p>
 									)}
 
