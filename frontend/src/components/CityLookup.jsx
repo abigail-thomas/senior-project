@@ -1,3 +1,4 @@
+import CitySearchResult from "./CitySearchResult";
 import {useEffect, useState} from 'react'
 import CityCard from "./CityCard.jsx";
 import useFavorites from "../hooks/useFavorites";
@@ -125,7 +126,7 @@ function CityLookup() {
                                             setQuery(`${city.name}, ${city.state}`)
                                         }}
                                         className="block text-left w-full cursor-pointer px-4 py-3 hover:bg-gray-100" >
-                                        {city.name}, {city.state}
+                                        <CitySearchResult city={city} />
                                     </button>
                                 ))
                             ) : (

@@ -27,8 +27,8 @@ export default function MyReviews() {
         <div className="rounded-xl border border-dashed bg-white px-6 py-12 text-center sm:py-16">
             <MessageSquare className="mx-auto mb-4 text-primary" size={32} aria-hidden="true" />
             <h3 className="text-xl">No reviews yet</h3>
-            <p className="mx-auto mt-2 max-w-md text-sm">Reviews you post from a city's Reviews tab will appear here.</p>
-            <Link to="/browse" className="btn mt-6 inline-flex">Explore cities</Link>
+            <p className="mx-auto mt-2 max-w-md text-sm">Post a review.</p>
+            <Link to="/" className="btn mt-6 inline-flex">Search for a city</Link>
         </div>
     );
 
