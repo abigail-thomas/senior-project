@@ -38,7 +38,7 @@ function BarChart({ results }) {
             {hasChartData ? (
                 <>
                     <p className="mb-6 text-xs text-text-secondary">
-                        Compared to the typical household in {results.location.city} and recommended annual budget
+                        Compared to the typical household in {results.location.city} and recommended annual budget.
 
                     </p>
 
