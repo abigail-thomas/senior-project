@@ -218,17 +218,15 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
             <section className="mx-auto max-w-2xl rounded-3xl bg-white p-4 shadow-sm sm:p-10">
 
                 {/* Stepper */}
-                <ul className="mb-10 flex flex-row gap-x-2">
+                <ul className="mb-10 flex flex-row gap-x-1 min-[600px]:gap-x-2">
                     {steps.map((s) => (
                         <li
                             key={s.number}
-                            className={`group ${
-                                step === s.number ? "flex" : "hidden sm:flex"
-                            } shrink basis-0 flex-1 items-center gap-2`}
+                            className="group flex min-w-0 basis-0 flex-1 items-center gap-1 min-[600px]:gap-2"
                         >
-                            <div className="inline-flex shrink-0 min-h-7 items-center justify-center align-middle text-xs">
+                            <div className="inline-flex min-w-0 min-h-6 items-center justify-center align-middle text-[10px] min-[600px]:min-h-7 min-[600px]:text-xs">
                                 <span
-                                    className={`flex size-7 shrink-0 items-center justify-center rounded-full font-medium ${
+                                    className={`flex size-6 shrink-0 items-center justify-center rounded-full font-medium min-[600px]:size-7 ${
                                         step >= s.number
                                             ? "bg-primary text-white"
                                             : "bg-bg text-text-secondary"
@@ -237,7 +235,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     {s.number}
                                 </span>
 
-                                    <span className="ms-2 block text-sm font-medium text-text-primary">
+                                    <span className="ms-1 block min-w-0 text-[10px] leading-tight font-medium text-text-primary min-[600px]:ms-2 min-[600px]:text-sm">
                                     {s.label}
                                 </span>
                             </div>
@@ -322,7 +320,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="First Name"
                                         autoComplete="given-name"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
                                     />
                                 </label>
 
@@ -335,7 +333,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Last Name"
                                         autoComplete="family-name"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
                                     />
                                 </label>
                             </div>
@@ -351,7 +349,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Enter your username"
                                         autoComplete="username"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
                                     />
                                 </label>
 
@@ -365,7 +363,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Enter your email"
                                         autoComplete="email"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
                                     />
                                 </label>
                             </div>
@@ -382,7 +380,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             placeholder="Create a password"
                                             autoComplete="new-password"
                                             required
-                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base focus:border-primary focus:ring-2 focus:ring-primary/15"
                                         />
 
                                         <button
@@ -410,7 +408,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             placeholder="Re-enter your password"
                                             autoComplete="new-password"
                                             required
-                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base focus:border-primary focus:ring-2 focus:ring-primary/15"
                                         />
 
                                         <button
@@ -457,7 +455,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             }}
                                             placeholder="Enter your city"
                                             required
-                                            className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
+                                            className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
                                         />
 
                                         {/* City search results */}
@@ -502,7 +500,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             placeholder="60000"
                                             min="0"
                                             required
-                                            className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary placeholder:text-text-secondary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                            className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                         />
                                     </div>
                                 </label>
