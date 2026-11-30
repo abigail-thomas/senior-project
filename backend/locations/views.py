@@ -93,7 +93,7 @@ def cost_of_living(request):
 
     # from affordability score:
     # gives details of what went into making the score
-    breakdown = None
+    breakdown = scoring.breakdown(place)
     hometown = None
 
     spending = None # optional to add your spending habits so this is likely to stay at None
