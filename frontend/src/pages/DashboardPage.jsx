@@ -62,7 +62,7 @@ function AmountTooltip({ children, description }) {
         id={id}
         role="tooltip"
         className={visible
-          ? 'pointer-events-none absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-borders bg-card px-3 py-2 text-left text-xs leading-snug font-medium text-text-primary shadow-lg sm:text-sm'
+          ? 'pointer-events-none absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-border bg-card px-3 py-2 text-left text-xs leading-snug font-medium text-text-primary shadow-lg sm:text-sm'
           : 'sr-only'}
       >
         {description}

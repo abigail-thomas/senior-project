@@ -208,7 +208,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[0].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[0].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -230,7 +230,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[1].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[1].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -254,7 +254,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[2].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[2].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -277,7 +277,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[3].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[3].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -300,7 +300,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[4].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[4].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -321,7 +321,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                                 topTen[5].score >= 70 ? "text-success" :
                                                     "text-warning"
                                         }`}>{topTen[5].score}</span>
-                                        <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                                        <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                                     </span>
                     </Link>
                 )}
@@ -342,7 +342,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                         topTen[6].score >= 70 ? "text-success" :
                                             "text-warning"
                                 }`}>{topTen[6].score}</span>
-                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                             </span>
                     </Link>
                 )}
@@ -364,7 +364,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[7].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[7].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -388,7 +388,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[8].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[8].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -409,7 +409,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[9].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[9].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}

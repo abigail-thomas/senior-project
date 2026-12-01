@@ -385,7 +385,7 @@ function ProfilePage({ setDisplayName }) {
                         {/* Summary */}
                         <aside className={cardClass}>
                             <div className="flex items-center gap-4">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-md font-light text-secondary">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/15 font-light text-secondary">
                                     {initials}
                                 </div>
 

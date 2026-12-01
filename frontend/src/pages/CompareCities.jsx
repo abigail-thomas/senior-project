@@ -338,7 +338,7 @@ function CompareCities() {
                         className="group ml-auto inline-flex items-center gap-1 text-sm font-semibold text-primary"
                     >
                         View details
-                        <MoveRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        <MoveRight className="h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                     </Link>
                 </div>
             </div>

@@ -47,7 +47,7 @@ function ScoreLegend({ open, onClose }) {
 
                 <div className="grid gap-3">
                     <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-lg bg-danger/15 px-3 py-1 text-sm font-medium text-danger">
+                        <span className="inline-flex items-center gap-2 rounded-lg bg-danger/10 px-3 py-1 text-sm font-medium text-danger">
                             <TrendingDown className="h-4 w-4" />
                             <span className="w-12 whitespace-nowrap">0 - 49</span>
                         </span>
@@ -58,7 +58,7 @@ function ScoreLegend({ open, onClose }) {
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-lg bg-warning/15 px-3 py-1 text-sm font-medium text-warning">
+                        <span className="inline-flex items-center gap-2 rounded-lg bg-warning/10 px-3 py-1 text-sm font-medium text-warning">
                             <TrendingUpDown className="h-4 w-4" />
                             <span className="w-12 whitespace-nowrap">50 - 69</span>
                         </span>
@@ -69,7 +69,7 @@ function ScoreLegend({ open, onClose }) {
                     </div>
 
                     <div className="flex items-center gap-3">
-                        <span className="inline-flex items-center gap-2 rounded-lg bg-success/15 px-3 py-1 text-sm font-medium text-success">
+                        <span className="inline-flex items-center gap-2 rounded-lg bg-success/10 px-3 py-1 text-sm font-medium text-success">
                             <TrendingUp className="h-4 w-4" />
                             <span className="w-12 whitespace-nowrap">70 - 100</span>
                         </span>

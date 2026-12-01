@@ -2,7 +2,7 @@
 // the color key in the corner of the map
 function MapLegend() {
     return (
-        <div className="absolute bottom-3 left-3 z-[1000] bg-white p-2 rounded-xl shadow text-xs">
+        <div className="absolute bottom-3 left-3 z-[1000] bg-white p-2 rounded-xl shadow-sm text-xs">
             <p className="font-semibold mb-1">Your affordability</p>
 
             <div className="grid grid-cols-1 gap-2">

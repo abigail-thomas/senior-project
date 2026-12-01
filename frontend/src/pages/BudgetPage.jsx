@@ -360,7 +360,7 @@ function BudgetPage() {
         });
     }
 
-	barStops.push(`var(--color-borders) ${filledPercent}% 100%`);
+	barStops.push(`var(--color-border) ${filledPercent}% 100%`);
     const barBackground = `linear-gradient(to right, ${barStops.join(", ")})`;
 
 	

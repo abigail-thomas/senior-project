@@ -95,7 +95,7 @@ function TopCities( {placeId} ) {
                                     data.top_cities[0].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[0].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
@@ -114,7 +114,7 @@ function TopCities( {placeId} ) {
                                     data.top_cities[1].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[1].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
@@ -133,7 +133,7 @@ function TopCities( {placeId} ) {
                                     data.top_cities[2].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[2].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
@@ -152,7 +152,7 @@ function TopCities( {placeId} ) {
                                     data.top_cities[3].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[3].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
@@ -171,7 +171,7 @@ function TopCities( {placeId} ) {
                                     data.top_cities[4].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[4].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
