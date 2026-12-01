@@ -49,7 +49,7 @@ function AuthPage({ setIsAuthenticated, setDisplayName }) {
                     Sign in to continue exploring affordable places to live.
                 </p>
 
-                {error && <p role="alert" className="mb-4 text-sm text-[#EF4444]">{error}</p>}
+                {error && <p role="alert" className="mb-4 text-sm text-danger">{error}</p>}
 
                 <form onSubmit={handleSubmit} className="grid gap-6">
                     <label className="grid gap-2 text-sm font-medium text-text">

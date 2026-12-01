@@ -8,7 +8,7 @@ function MapLegend() {
             <div className="grid grid-cols-1 gap-2">
 
                 <div className="flex  gap-1">
-                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full  " style={{ background: "#22C55E" }} />
+                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full bg-success" />
                     <div>
                         <p className=" ">70–100</p>
                         <p className="text-[10px] ">Comfortable Lifestyle</p>
@@ -16,7 +16,7 @@ function MapLegend() {
                 </div>
 
                 <div className="flex gap-1">
-                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full  " style={{ background: "#F59E0B" }} />
+                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full bg-warning" />
                     <div>
                         <p className=" ">50–69</p>
                         <p className="text-[10px] ">Covers the Basics</p>
@@ -24,7 +24,7 @@ function MapLegend() {
                 </div>
 
                 <div className="flex gap-1">
-                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full " style={{ background: "#EF4444" }} />
+                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full bg-danger" />
                     <div>
                         <p className="">Under 50</p>
                         <p className="text-[10px] ">Below Budget</p>
@@ -33,7 +33,7 @@ function MapLegend() {
 
                 {/* i took out no data for now
                 <div className="flex gap-1">
-                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full  " style={{ background: "#7b807f" }} />
+                    <span className="w-2.5 h-2.5 mt-0.5 rounded-full bg-other" />
                     <div>
                         <p className="font-medium ">No data</p>
                     </div>

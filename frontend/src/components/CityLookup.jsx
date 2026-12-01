@@ -124,7 +124,7 @@ function CityLookup() {
                                             setSelectedCity(city)
                                             setQuery(`${city.name}, ${city.state}`)
                                         }}
-                                        className="block text-left w-full cursor-pointer px-4 py-3 hover:bg-gray-100" >
+                                        className="block text-left w-full cursor-pointer px-4 py-3 hover:bg-bg" >
                                         {city.name}, {city.state}
                                     </button>
                                 ))

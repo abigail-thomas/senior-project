@@ -38,7 +38,7 @@ function FavoriteCitySlide({ city, selected, pending, onRemove }) {
                     <p role="alert" className="text-danger">{error}</p>
                     <button type="button" onClick={onRemove} disabled={pending}
                         className="mt-4 flex items-center gap-2 rounded-xl border p-3 cursor-pointer disabled:opacity-50">
-                        <Heart className="text-[#EF4444]" fill="currentColor" size={20} aria-hidden="true" /> Remove from favorites
+                        <Heart className="text-danger" fill="currentColor" size={20} aria-hidden="true" /> Remove from favorites
                     </button>
                 </div>
             ) : <p role="status" className="min-h-[520px] p-6">Loading city data...</p>}
@@ -57,7 +57,7 @@ export default function FavoriteCities() {
     if (error) return <p role="alert" className="text-danger">{error}</p>;
     if (!favorites.length) return (
         <div className="rounded-xl border border-dashed bg-white px-6 py-12 text-center sm:py-16">
-            <Heart className="mx-auto mb-4 text-[#EF4444]" size={32} aria-hidden="true" />
+            <Heart className="mx-auto mb-4 text-danger" size={32} aria-hidden="true" />
             <h3 className="text-xl">No favorite cities yet</h3>
             <p className="mx-auto mt-2 max-w-md text-sm">Click the heart on a city card to save it here.</p>
             <Link to="/" className="btn mt-6 inline-flex">Search for a city</Link>

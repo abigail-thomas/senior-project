@@ -147,7 +147,7 @@ function ViewDetails() {
                                     ? "Toggle favorite city"
                                     : "Sign in to save favorite cities"
                             }
-                            className="shrink-0 rounded-full p-3 text-[#EF4444] transition duration-200 hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            className="shrink-0 rounded-full p-3 text-danger transition duration-200 hover:bg-danger/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                             <Heart
                                 size={25}
