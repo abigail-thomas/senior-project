@@ -233,7 +233,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                 />
             )}
 
-            <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <div className="rounded-xl border border-border bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
                     <MessageSquare
                         className="text-text-primary"
@@ -417,7 +417,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                     <p role="status">Loading reviews...</p>
                 ) : error && !data.results.length ? null : (
                     data.results.length === 0 ? (
-                        <p className="rounded-2xl border border-border bg-white p-8 text-text-secondary">
+                        <p className="rounded-xl border border-border bg-white p-8 text-text-secondary">
                             {ratingFilter
                                 ? "No reviews match this rating."
                                 : `No reviews yet. Be the first to share your experience in ${cityName}.`}
@@ -426,7 +426,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                         data.results.map(review => (
                             <article
                                 key={review.id}
-                                className="rounded-2xl border border-border bg-white p-6"
+                                className="rounded-xl border border-border bg-white p-6"
                             >
                                 <div className="flex items-start justify-between gap-4">
                                     <div>

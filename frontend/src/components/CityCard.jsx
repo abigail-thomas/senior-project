@@ -29,12 +29,12 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:p-4 p-1 rounded bg-white animate-fade-up">
+            <div className="grid grid-cols-1 lg:p-4 p-1 rounded-xlskip bg-white animate-fade-up">
 
                 {/* Census */}
                 {hasCensusData && (
                     <>
-                        <div className="rounded bg-white lg:px-6 lg:py-4 py-2">
+                        <div className="rounded-xl bg-white lg:px-6 lg:py-4 py-2">
                             <h3 className="lg:px-0 px-2">Housing & Income</h3>
                             <p className="lg:px-0 px-2 mb-1">Census ACS 2020-2024 data</p>
 

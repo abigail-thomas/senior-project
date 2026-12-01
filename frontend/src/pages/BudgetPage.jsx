@@ -578,7 +578,7 @@ function BudgetPage() {
 										<button
 											type="button"
 											onClick={() => setBudget(getPresetBudget(preset, profileSalaryNumber))}
-											className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+											className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 										>
 											<span className="block font-medium">{preset.name}</span>
 											<span className="mt-1 block text-xs text-text-secondary">{preset.description}</span>
@@ -628,7 +628,7 @@ function BudgetPage() {
 												...saved.budget,
 											});
 										}}
-										className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+										className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 									>
 										{saved.name}
 									</button>

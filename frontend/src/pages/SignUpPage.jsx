@@ -214,7 +214,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
     return (
         <main className="min-h-screen bg-bg px-4 py-8 font-gabarito sm:px-6 sm:py-16">
-            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-4 shadow-sm sm:p-10">
+            <section className="mx-auto max-w-2xl rounded-xl bg-white p-4 shadow-sm sm:p-10">
 
                 {/* Stepper */}
                 <ul className="mb-10 flex flex-row gap-x-2">
@@ -291,14 +291,14 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                 {/* General Error */}
                 {error && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm text-danger">
+                    <p className="mb-6 rounded-lg bg-red-50 p-3 text-sm text-danger">
                         {error}
                     </p>
                 )}
 
                 {/* City Loading Error */}
                 {citiesError && step === 2 && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm text-danger">
+                    <p className="mb-6 rounded-lg bg-red-50 p-3 text-sm text-danger">
                         {citiesError}
                     </p>
                 )}

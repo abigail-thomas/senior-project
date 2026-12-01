@@ -463,7 +463,7 @@ function CompareCities() {
             } else if (value === lowest && valueCount > 1) {
                 cells.push(
                     <span key={i} className="text-right">
-                        <span className="rounded-md bg-success/10 px-1.5 py-0.5 font-semibold text-success sm:px-2">
+                        <span className="rounded-lg bg-success/10 px-1.5 py-0.5 font-semibold text-success sm:px-2">
                             {formatDollar(value)}
                         </span>
                     </span>

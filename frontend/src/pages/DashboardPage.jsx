@@ -164,7 +164,7 @@ function DashboardPage({ username }) {
           </Link>
         </header>
 
-        <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-2xl border bg-white ">
+        <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-xl border bg-white ">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-4 py-5 sm:px-8 sm:py-6">
             <div>
               <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin size={17} aria-hidden="true" /> YOUR CURRENT CITY</div>

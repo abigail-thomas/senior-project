@@ -27,7 +27,7 @@ const inputClass =
 const labelClass =
     "grid min-w-0 gap-2 text-sm font-medium text-text-primary";
 
-const cardClass = "rounded-2xl border bg-card p-5 sm:p-6";
+const cardClass = "rounded-xl border bg-card p-5 sm:p-6";
 
 function ProfilePage({ setDisplayName }) {
     const [form, setForm] = useState({
