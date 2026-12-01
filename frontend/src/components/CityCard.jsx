@@ -78,7 +78,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                                 <div className="card border lg:p-3 p-2">
                                     <p className="text-sm!">Metro Housing Price Level</p>
                                     <h3 className={formatRPP(results.priceParities.housing).color} >{formatRPP(results.priceParities.housing).percent}</h3>
-                                    <p className="lg:text-xs text-[10px]">{formatRPP(results.priceParities.housing).direction}</p>
+                                    <p className="lg:text-xs text-tiny">{formatRPP(results.priceParities.housing).direction}</p>
                                 </div>
                             </div>
                         </div>

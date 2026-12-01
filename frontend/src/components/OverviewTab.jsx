@@ -111,9 +111,9 @@ function OverviewTab() {
                     <div className="flex flex-col rounded-xl border border-border bg-white p-6">
                         {/* the heading always shows */}
                         <span className="flex items-baseline gap-2">
-        <House className="h-6 w-6 translate-y-1 text-text-primary" />
-        <h3 className="mb-1">Housing & Income</h3>
-    </span>
+                            <House className="h-6 w-6 translate-y-1 text-text-primary" />
+                            <h3 className="mb-1">Housing & Income</h3>
+                        </span>
                         <p className="text-xs text-text-secondary">Census ACS 2020–2024 data</p>
 
                         {hasCensusData ? (
@@ -175,7 +175,7 @@ function OverviewTab() {
                                 type="button"
                                 onClick={() => setShowScoreLegend(true)}
                                 aria-label="What does this score mean?"
-                                className="cursor-pointer text-text-secondary transition duration-200 hover:text-text-primary">
+                                className="cursor-pointertext-text-primary">
 
                                 <Info className="h-6 w-6 translate-y-1" />
 

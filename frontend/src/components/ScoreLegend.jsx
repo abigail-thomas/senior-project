@@ -35,7 +35,7 @@ function ScoreLegend({ open, onClose }) {
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="absolute right-3 top-3 cursor-pointer rounded-full p-1 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
+                    className="absolute right-3 top-3 cursor-pointer rounded-full p-1 text-text-secondary transition duration-200  hover:text-text-primary"
                 >
                     <X className="h-5 w-5" />
                 </button>

@@ -4,7 +4,6 @@
 @theme {
     /* color */
     --color-bg: #F8FAFC;
-    --color-card: #FFFFFF;
 
     --color-primary: #2563EB;
     --color-secondary: #14B8A6;
@@ -18,6 +17,9 @@
     --color-text-primary: #1E293B;
     --color-text-secondary: #64748B;
     --font-gabarito: "Gabarito", sans-serif;
+
+    /* text-tiny: smaller than text-xs (12px) for legends and fine print */
+    --text-tiny: 10px;
 
     /* epi categories for view details page
     we can resuse these colors too */
@@ -79,7 +81,6 @@ h4 {
 p {
     @apply text-text-secondary;
 }
-
 input {
     @apply bg-bg rounded-xl border text-text-primary placeholder:text-text-secondary focus:outline-none;
 }
@@ -95,7 +96,7 @@ input:focus, select:focus{
 }
 
 .btn {
-    @apply border-solid py-2 px-4 rounded-xl bg-primary text-white cursor-pointer hover:bg-secondary transition ease-in-out duration-300 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-primary
+    @apply border-solid py-2 px-4 rounded-xl bg-primary text-white cursor-pointer hover:bg-secondary transition ease-in-out duration-300
 }
 
 /* tailwind v4 gives buttons the default arrow cursor; make every enabled button show the pointer */
@@ -105,7 +106,7 @@ button:not(:disabled) {
 
 /* maybe add a shadow-sm to cards later? or forms or something like that */
 .card {
-    @apply bg-card rounded-xl grid grid-flow-row ;
+    @apply bg-white rounded-xl grid grid-flow-row ;
 }
 
 .card .material-symbols-outlined{

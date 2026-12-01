@@ -114,7 +114,7 @@ function CityLookup() {
 
                     {/* city dropdown */}
                     {query && !selectedCity && (
-                        <div className="absolute mt-3 top-full z-100 w-full bg-white rounded-xl shadow-lg border">
+                        <div className="absolute mt-3 top-full z-20 w-full bg-white rounded-xl shadow-lg border">
                             {filteredCities.length > 0 ? (
                                 filteredCities.map((city) => (
                                     <button
@@ -141,7 +141,7 @@ function CityLookup() {
 
                     <button
                         type="submit"
-                        className="btn px-4! py-3!"
+                        className="btn px-4! py-3! "
                         aria-label="Analyze costs"
                     >
                         {/* mobile is just the icon */}
@@ -157,7 +157,7 @@ function CityLookup() {
             {(favoritesError || mutationError) && <p role="alert" className="text-center text-danger">{favoritesError || mutationError}</p>}
             {results && !token && <p className="text-center text-sm">Sign in to save favorite cities.</p>}
             {(loading || error || results) && (
-                <div className="my-6 rounded-xl bg-card border mx-auto max-w-6xl">
+                <div className="my-6 rounded-xl bg-white border mx-auto max-w-6xl">
 
                 {loading && <Loader city={selectedCity} />}
 

@@ -27,7 +27,7 @@ const inputClass =
 const labelClass =
     "grid min-w-0 gap-2 text-sm font-medium text-text-primary";
 
-const cardClass = "rounded-xl border bg-card p-5 sm:p-6";
+const cardClass = "rounded-xl border bg-white p-5 sm:p-6";
 
 function ProfilePage({ setDisplayName }) {
     const [form, setForm] = useState({
@@ -509,7 +509,7 @@ function ProfilePage({ setDisplayName }) {
                                             />
 
                                             {query && !selectedCity && (
-                                                <div className="absolute top-full z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border bg-card shadow-lg">
+                                                <div className="absolute top-full z-20 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border bg-white shadow-lg">
                                                     {filteredCities.length > 0 ? (
                                                         filteredCities.map(city => (
                                                             <button
@@ -596,7 +596,7 @@ function ProfilePage({ setDisplayName }) {
                                                         className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition duration-200  ${
                                                             form[name] === number
                                                                 ? "border-primary bg-primary text-white"
-                                                                : "bg-card text-text-primary hover:border-primary hover:bg-primary/5"
+                                                                : "bg-white text-text-primary hover:border-primary hover:bg-primary/5"
                                                         }`}
                                                     >
                                                         {number}

@@ -261,7 +261,7 @@ function CompareCities() {
                             </h4>
                             {/* md and up: the best fit pill next to the name */}
                             {isBest && (
-                                <span className="hidden items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary whitespace-nowrap md:inline-flex">
+                                <span className="hidden items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary whitespace-nowrap md:inline-flex">
                             <Sparkles className="h-3 w-3 "/> Best fit for you
                                 </span>
                             )}
@@ -272,7 +272,7 @@ function CompareCities() {
                     <div className="flex shrink-0 items-start gap-1">
                         {/* phones: just the score number in the corner*/}
                         {score != null && (
-                            <span className={`text-[32px] font-bold leading-none md:hidden ${style.text}`}>{score}</span>
+                            <span className={`text-3xl font-bold leading-none md:hidden ${style.text}`}>{score}</span>
                         )}
                         <button
                             type="button"
@@ -288,7 +288,7 @@ function CompareCities() {
                 {/* md and up: the score and its label below the name */}
                 {score != null ? (
                     <div className="hidden items-baseline gap-2 md:flex">
-                        <span className={`text-[44px] font-bold leading-none ${style.text}`}>{score}</span>
+                        <span className={`text-5xl font-bold leading-none ${style.text}`}>{score}</span>
                         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${style.pill}`}>{style.label}</span>
                     </div>
                 ) : (
@@ -327,7 +327,7 @@ function CompareCities() {
                 {/* bottom row: the best fit pill on the left (phones only), the link on the right */}
                 <div className="flex items-center justify-between gap-2">
                     {isBest ? (
-                        <span className="flex gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-semibold text-primary whitespace-nowrap md:hidden">
+                        <span className="flex gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary whitespace-nowrap md:hidden">
                             <Sparkles className="h-3 w-3 translate-y-[1.8px]"/> Best fit for you
                         </span>
                     ) : (
@@ -836,7 +836,7 @@ function CompareCities() {
                                         </p>
                                     </div>
                                     <div className="flex items-baseline gap-2">
-                                        <span className={`text-[40px] font-bold leading-none ${bestStyle.text}`}>{best.personalScore}</span>
+                                        <span className={`text-4xl font-bold leading-none ${bestStyle.text}`}>{best.personalScore}</span>
                                         <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${bestStyle.pill}`}>{bestStyle.label}</span>
                                     </div>
                                 </div>

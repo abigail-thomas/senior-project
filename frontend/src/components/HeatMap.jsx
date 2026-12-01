@@ -415,6 +415,7 @@ function HeatMap( { level = "city", placeId, metroId, onMetroClick, height = "50
                 {/* relative so the legend can sit in the map's corner */}
                 <div className="relative">
                     <MapContainer
+                        className="isolate"                    // keeps Leaflet's internal z-indexes (400-1000) inside the map
                         key={selectedId || metroId || level}   // a new city, metro, or level rebuilds the map
                         {...mapStart}                          // where the map starts (see above)
                         zoomSnap={0.25}                        // allows in-between zoom levels

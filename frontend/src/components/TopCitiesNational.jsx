@@ -161,7 +161,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                         style={{ "--fill": `${(popStep / (POP_SLIDER.length - 1)) * 100}%` }}
                     />
 
-                    <div className="flex justify-between text-[10px] text-text-secondary">
+                    <div className="flex justify-between text-tiny text-text-secondary">
                         <span>Any</span>
                         <span>10k</span>
                         <span>25k</span>

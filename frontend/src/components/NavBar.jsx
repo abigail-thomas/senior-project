@@ -211,7 +211,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     {isMobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                 </button>
                 {isMobileOpen && (
-                    <div className="md:hidden absolute inset-x-0 top-full z-5000 border-b bg-white shadow-lg px-4 pt-2 pb-4 space-y-1">
+                    <div className="md:hidden absolute inset-x-0 top-full z-50 border-b bg-white shadow-lg px-4 pt-2 pb-4 space-y-1">
                         <Link to="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><House className="h-5 w-5" /> Home</Link>
 
                         {isAuthenticated ? (

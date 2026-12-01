@@ -49,7 +49,7 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                         trigger.current.focus();
                         setOpen(!open);
                     }}
-                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl bg-white px-2 text-text-primary shadow-sm transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
+                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl border bg-white px-2 text-text-primary transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
                     <span className="grid text-left">
                         <span aria-hidden="true" className="invisible col-start-1 row-start-1">{widestLabel}</span>
                         <span id={`${id}-value`} className="col-start-1 row-start-1">{selected.label}</span>
