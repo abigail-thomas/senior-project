@@ -9,7 +9,7 @@
     --color-primary: #2563EB;
     --color-secondary: #14B8A6;
 
-    --color-borders: #E2E8F0;
+    --color-border: #E2E8F0;
 
     --color-success: #22C55E;
     --color-warning: #F59E0B;
@@ -43,14 +43,15 @@
 }
 
 * {
-    border-color: var(--color-borders);
+    border-color: var(--color-border);
     outline: none;
 }
+
 html {
     scrollbar-gutter: stable;
     overflow-y: scroll;
-
 }
+
 
 body {
     @apply bg-bg m-0 font-gabarito ;
@@ -145,7 +146,7 @@ input:focus, select:focus{
     background: #2563EB;
     border: 2px solid #FFFFFF;
     box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
-    transition: transform 0.15s ease;
+    transition: transform 0.2s ease;
 }
 
 /* the round handle (Firefox) */
@@ -171,4 +172,7 @@ input:focus, select:focus{
     outline: 2px solid #2563EB;
     outline-offset: 4px;
 }
+
+
+
 

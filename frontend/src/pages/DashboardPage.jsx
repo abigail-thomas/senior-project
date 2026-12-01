@@ -159,7 +159,7 @@ function DashboardPage({ username }) {
             <h1>{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
             <p className="mt-3">Your budget and the places you want to compare.</p>
           </div>
-          <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition hover:border-secondary hover:text-secondary">
+          <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition duration-200 hover:border-secondary hover:text-secondary">
             <UserRound size={18} aria-hidden="true" /> Edit profile
           </Link>
         </header>

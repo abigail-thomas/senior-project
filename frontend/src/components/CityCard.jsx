@@ -24,7 +24,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                     aria-pressed={isFavorite}
                     aria-label={`${isFavorite ? 'Remove' : 'Add'} ${results.location.city} ${isFavorite ? 'from' : 'to'} favorites`}
                     title={favoriteTitle}
-                    className="rounded-full p-3 text-[#EF4444] transition hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                    className="rounded-full p-3 text-[#EF4444] transition duration-200 hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
                     <Heart size={25} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
                 </button>
             </div>

@@ -15,19 +15,23 @@ function Home({isAuthenticated}) {
 
     return (
         <div className="">
-            <div className="bg-bg lg:pt-24 pt-18">
-                <p className="text-center text-xs font-medium uppercase  ">
-                    Cost of living, personalized
-                </p>
-                <h1 className="text-center p-4">New city. New budget.</h1>
-                <p className="text-center px-4">
-                    See how far your salary goes in any U.S. city before you make the move.
-                </p>
+            <div className="flex flex-col min-h-[calc(100svh-4rem-1px)]">
+
+                {/* grows to take all leftover space and centers its content */}
+                <div className="flex-1 flex flex-col justify-center bg-bg pt-20">
+                    <p className="text-center text-xs font-medium uppercase">
+                        Cost of living, personalized
+                    </p>
+                    <h1 className="text-center p-4">New city. New budget.</h1>
+                    <p className="text-center px-4">
+                        See how far your salary goes in any U.S. city before you make the move.
+                    </p>
+
+                    <CityLookup/>
+                </div>
+
+                <Stats />
             </div>
-
-                <CityLookup/>
-
-            <Stats />
 
                 <StepsHome/>
                 <ScoreHome/>

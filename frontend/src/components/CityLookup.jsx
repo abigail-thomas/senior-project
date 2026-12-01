@@ -93,7 +93,7 @@ function CityLookup() {
 
     return (
 
-        <div className={`px-4 bg-bg transition-all duration-300 my-auto ${results || loading ? "py-8" : "py-12"}`}>
+        <div className={`px-4 bg-bg transition-all duration-300  ${results || loading ? "py-8" : "py-12"}`}>
 
             {/* form for cities */}
                 <form className="flex xl:max-w-4xl max-w-xl mb-2 p-4 bg-white mx-auto items-center gap-4 rounded-xl border"

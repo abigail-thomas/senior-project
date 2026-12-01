@@ -593,7 +593,7 @@ function ProfilePage({ setDisplayName }) {
                                                         onClick={() =>
                                                             updateField(name, number)
                                                         }
-                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition  ${
+                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition duration-200  ${
                                                             form[name] === number
                                                                 ? "border-primary bg-primary text-white"
                                                                 : "bg-card text-text-primary hover:border-primary hover:bg-primary/5"

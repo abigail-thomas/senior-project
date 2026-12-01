@@ -520,7 +520,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                                 key={n}
                                                 type="button"
                                                 onClick={() => setAdults(n)}
-                                                className={`h-11 flex-1 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-400 ${
+                                                className={`h-11 flex-1 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-200 ${
                                                     adults === n
                                                         ? "bg-secondary text-white"
                                                         : " bg-primary text-white  hover:bg-secondary"
@@ -543,7 +543,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                                 key={n}
                                                 type="button"
                                                 onClick={() => setChildren(n)}
-                                                className={`h-11 flex-1 rounded-xl  text-base font-medium cursor-pointer transition ease-in-out duration-300 ${
+                                                className={`h-11 flex-1 rounded-xl  text-base font-medium cursor-pointer transition ease-in-out duration-200 ${
                                                     children === n
                                                         ? "bg-secondary text-white"
                                                         : " bg-primary text-white  hover:bg-secondary"
@@ -560,7 +560,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition duration-200 hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
@@ -624,7 +624,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition duration-200 hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
@@ -632,7 +632,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={(event) => handleSubmit(event, true)}
-                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition duration-200 hover:bg-bg sm:w-32"
                                 >
                                     Skip for now
                                 </button>

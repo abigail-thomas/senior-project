@@ -147,7 +147,7 @@ function ViewDetails() {
                                     ? "Toggle favorite city"
                                     : "Sign in to save favorite cities"
                             }
-                            className="shrink-0 rounded-full p-3 text-[#EF4444] transition hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            className="shrink-0 rounded-full p-3 text-[#EF4444] transition duration-200 hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
                             <Heart
                                 size={25}
@@ -204,7 +204,7 @@ function ViewDetails() {
             { /* tabs */ }
             <div className="mx-auto max-w-7xl mb-6 pl-8 flex gap-4 border-b border-border">
                 <button type="button" onClick={() => setActiveTab("overview")}
-                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "overview"
                             ? "border-b-2 !border-primary text-text-primary"
                             : "border-transparent text-text-secondary"
@@ -214,7 +214,7 @@ function ViewDetails() {
 
                 {canCompare && (
                     <button type="button" onClick={() => setActiveTab("comparison")}
-                            className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                            className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "comparison"
                                 ? "border-b-2 !border-primary text-text-primary"
                                 : "border-transparent text-text-secondary "
@@ -225,7 +225,7 @@ function ViewDetails() {
 
                 <button type="button" onClick={() => setActiveTab("reviews")}
                         aria-pressed={activeTab === "reviews"}
-                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "reviews"
                             ? "border-b-2 !border-primary text-text-primary"
                             : "border-transparent text-text-secondary"

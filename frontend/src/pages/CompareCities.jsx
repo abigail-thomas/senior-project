@@ -355,7 +355,7 @@ function CompareCities() {
                     type="button"
                     onClick={() => setIsAdding(true)}
                     className="flex min-h-[120px] md:min-h-[320px] h-full cursor-pointer flex-col items-center justify-center
-                    gap-2 rounded-xl border-2 border-dashed border-border text-text-secondary transition hover:border-primary hover:bg-white"
+                    gap-2 rounded-xl border-2 border-dashed border-border text-text-secondary transition duration-200 hover:border-primary hover:bg-white"
                 >
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary">
                         <Plus className="h-5 w-5" aria-hidden="true" />
@@ -730,7 +730,7 @@ function CompareCities() {
                                     {formatDollar(yearlySalary)} / year
                                 </span>
                             )}
-                            <Link to="/profile" className="font-medium text-primary"><Pencil className="h-4 w-4 transistion duration-300 ease-in-out hover:text-secondary"/></Link>
+                            <Link to="/profile" className="font-medium text-primary"><Pencil className="h-4 w-4 transition duration-300 ease-in-out hover:text-secondary"/></Link>
                         </>
                     ) : (
                         <>

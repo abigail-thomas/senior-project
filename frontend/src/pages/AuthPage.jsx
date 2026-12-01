@@ -84,7 +84,7 @@ function AuthPage({ setIsAuthenticated, setDisplayName }) {
 
                 <a
                     href="/signup"
-                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors hover:text-accent2 focus:outline-none"
+                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors duration-200 hover:text-accent2 focus:outline-none"
                 >Don't have an account? Sign up here</a>
                 
             </section>
