@@ -97,7 +97,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                     className="logo"
                 >
                 <div className="flex items-center gap-2">
-                    <Component className="text-primary" />
+                    <Component className="h-6 w-6 text-primary" />
                         Cost Hunter
                 </div>
                 </a>
@@ -156,7 +156,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
                                 className="
                                 relative flex items-center justify-center gap-2
-                                cursor-pointer text-sm text-text-secondary
+                                cursor-pointer text-sm text-text-secondary transition duration-200 hover:text-text-primary
                                 "
                             >
                                 <span>
@@ -168,7 +168,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                                     {(firstName[0] || "") + (lastName[0] || "")}
                                 </div>
 
-                                <ChevronDown size={16} className={`transition-transform duration-200 ${ isDropdownOpen ? "rotate-180" : "" }`} />
+                                <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${ isDropdownOpen ? "rotate-180" : "" }`} />
                             </button>
 
                             {/* Dropdown menu */}
@@ -180,14 +180,14 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                                     onClick={() => setIsDropdownOpen(false)}
                                     className=" flex items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
                                     hover:bg-bg hover:text-text-primary transition duration-200" >
-                                    <User size={17} /> Profile </Link>
+                                    <User className="h-4 w-4" /> Profile </Link>
 
                             {/* Divider */} <div className="my-1 border-t" />
                             {/* Sign out */}
                                     <button onClick={handleSignOut}
                                     className=" flex w-full items-center gap-3 px-4 py-2.5 text-sm text-text-secondary
                                     hover:bg-bg hover:text-danger transition duration-200 " >
-                                    <LogOut size={17} /> Sign Out
+                                    <LogOut className="h-4 w-4" /> Sign Out
                                     </button> </div> )}
 
 
@@ -206,22 +206,22 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
 
                 <button
                     onClick={() => setIsMobileOpen(!isMobileOpen)}
-                    className="md:hidden relative z-50 flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary hover:bg-bg"
+                    className="md:hidden relative z-50 flex h-10 w-10 items-center justify-center rounded-lg text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
                 >
-                    {isMobileOpen ? <X size={22} /> : <Menu size={22} />}
+                    {isMobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
                 </button>
                 {isMobileOpen && (
                     <div className="md:hidden absolute inset-x-0 top-full z-5000 border-b bg-white shadow-lg px-4 pt-2 pb-4 space-y-1">
-                        <Link to="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg"><House size={18} /> Home</Link>
+                        <Link to="/" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><House className="h-5 w-5" /> Home</Link>
 
                         {isAuthenticated ? (
                             <>
-                                <Link to="/browse" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg"><MapPinned size={18} /> Browse</Link>
-                                <Link to="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg"><LayoutDashboard size={18} /> Dashboard</Link>
-                                <Link to="/compare" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg"><Scale size={18} /> Compare Cities</Link>
-                                <Link to="/budget" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg"><HandCoins size={18} /> Budget</Link>
-                                <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg"><User size={18} /> Profile</Link>
-                                <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary hover:bg-bg hover:text-danger"><LogOut size={18} /> Sign Out</button>
+                                <Link to="/browse" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><MapPinned className="h-5 w-5" /> Browse</Link>
+                                <Link to="/dashboard" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><LayoutDashboard className="h-5 w-5" /> Dashboard</Link>
+                                <Link to="/compare" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><Scale className="h-5 w-5" /> Compare Cities</Link>
+                                <Link to="/budget" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><HandCoins className="h-5 w-5" /> Budget</Link>
+                                <Link to="/profile" onClick={() => setIsMobileOpen(false)} className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg"><User className="h-5 w-5" /> Profile</Link>
+                                <button onClick={handleSignOut} className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-text-secondary transition-colors duration-200 hover:bg-bg hover:text-danger"><LogOut className="h-5 w-5" /> Sign Out</button>
                             </>
                         ) : (
                             <button onClick={() => { setIsMobileOpen(false); handleRedirect(); }} className="btn w-full mt-2">Sign In</button>

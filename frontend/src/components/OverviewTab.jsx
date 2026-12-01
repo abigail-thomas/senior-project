@@ -111,7 +111,7 @@ function OverviewTab() {
                     <div className="flex flex-col rounded-xl border border-border bg-white p-6">
                         {/* the heading always shows */}
                         <span className="flex items-baseline gap-2">
-        <House className="translate-y-1 text-text-primary" />
+        <House className="h-6 w-6 translate-y-1 text-text-primary" />
         <h3 className="mb-1">Housing & Income</h3>
     </span>
                         <p className="text-xs text-text-secondary">Census ACS 2020–2024 data</p>
@@ -175,9 +175,9 @@ function OverviewTab() {
                                 type="button"
                                 onClick={() => setShowScoreLegend(true)}
                                 aria-label="What does this score mean?"
-                                className="cursor-pointer text-text-secondary hover:text-text-primary">
+                                className="cursor-pointer text-text-secondary transition duration-200 hover:text-text-primary">
 
-                                <Info className="translate-y-1 text-text-primary" />
+                                <Info className="h-6 w-6 translate-y-1" />
 
                             </button>
                             <h3 className="">Affordability Score</h3>
@@ -223,7 +223,7 @@ function OverviewTab() {
 
                             <>
                                 <span className="flex items-baseline gap-2">
-                                    <BuildingComplex className="translate-y-1 text-text-primary" />
+                                    <BuildingComplex className="h-6 w-6 translate-y-1 text-text-primary" />
                                     <h3>{results.location.metro}</h3>
                                 </span>
                                 <p className="mb-4 text-xs text-text-secondary">

@@ -149,8 +149,7 @@ function ViewDetails() {
                             }
                             className="shrink-0 rounded-full p-3 text-danger transition duration-200 hover:bg-danger/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
                         >
-                            <Heart
-                                size={25}
+                            <Heart className="h-6 w-6"
                                 fill={isFavorite ? "currentColor" : "none"}
                                 aria-hidden="true"
                             />
@@ -189,7 +188,7 @@ function ViewDetails() {
 
                 {Number.isFinite(results.location.averageRating) && (
                     <p className="mt-1 flex items-center gap-1.5 pl-8 text-xs text-text-secondary">
-                        <Star size={14} className="shrink-0 fill-warning text-warning" aria-hidden="true" />
+                        <Star className="h-4 w-4 shrink-0 fill-warning text-warning" aria-hidden="true" />
                         Average Review Rating: {results.location.averageRating.toFixed(1)}
                     </p>
                 )}
@@ -207,7 +206,7 @@ function ViewDetails() {
                         className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "overview"
                             ? "border-b-2 !border-primary text-text-primary"
-                            : "border-transparent text-text-secondary"
+                            : "border-transparent text-text-secondary hover:text-text-primary"
                         }`}>
                     Overview
                 </button>
@@ -217,7 +216,7 @@ function ViewDetails() {
                             className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "comparison"
                                 ? "border-b-2 !border-primary text-text-primary"
-                                : "border-transparent text-text-secondary "
+                                : "border-transparent text-text-secondary hover:text-text-primary"
                             }`}>
                         Comparison
                     </button>
@@ -228,7 +227,7 @@ function ViewDetails() {
                         className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "reviews"
                             ? "border-b-2 !border-primary text-text-primary"
-                            : "border-transparent text-text-secondary"
+                            : "border-transparent text-text-secondary hover:text-text-primary"
                         }`}>
                     Reviews
                 </button>

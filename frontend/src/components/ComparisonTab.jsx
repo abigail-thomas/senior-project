@@ -98,7 +98,7 @@ function ComparisonTab() {
 
                     <div className="order-1 bg-white rounded-xl border-border border p-6">
                 <span className=" flex items-baseline gap-2">
-                    <Scale className="translate-y-1 text-text-primary" />
+                    <Scale className="h-6 w-6 translate-y-1 text-text-primary" />
                     <h3>Score Insights</h3>
                 </span>
 
@@ -131,7 +131,7 @@ function ComparisonTab() {
                     )}
                 </div>
                 <div className="order-5 flex flex-col rounded-xl border border-border bg-white p-6 xl:flex-1">                    <span className="flex items-baseline gap-2">
-                        <MapPlus className="translate-y-1 text-text-primary"/>
+                        <MapPlus className="h-6 w-6 translate-y-1 text-text-primary"/>
                         <h3 className="mb-1">Compare to Nearby Cities</h3>
                     </span>
                     <HeatMap placeId={placeId} className=""/>

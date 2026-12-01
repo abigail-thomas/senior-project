@@ -60,7 +60,7 @@ function TopCities( {placeId} ) {
     return (
         <div className="bg-white rounded-xl border-border border p-6 flex-1 flex flex-col">
             <span className="flex items-baseline gap-2">
-                <Trophy className="translate-y-1 text-text-primary" />
+                <Trophy className="h-6 w-6 translate-y-1 text-text-primary" />
                 <h3 className="mb-2">Nearby Cities for You</h3>
             </span>
 
@@ -81,7 +81,7 @@ function TopCities( {placeId} ) {
 
 
                     <Link to={`/city/${data.top_cities[0].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">1. {data.top_cities[0].name}
                             </span>
@@ -100,7 +100,7 @@ function TopCities( {placeId} ) {
                     </Link>
 
                     <Link to={`/city/${data.top_cities[1].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">2. {data.top_cities[1].name}
                             </span>
@@ -119,7 +119,7 @@ function TopCities( {placeId} ) {
                     </Link>
 
                     <Link to={`/city/${data.top_cities[2].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">3. {data.top_cities[2].name}
                             </span>
@@ -138,7 +138,7 @@ function TopCities( {placeId} ) {
                     </Link>
 
                     <Link to={`/city/${data.top_cities[3].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">4. {data.top_cities[3].name}
                             </span>
@@ -157,7 +157,7 @@ function TopCities( {placeId} ) {
                     </Link>
 
                     <Link to={`/city/${data.top_cities[4].place_ID}`}
-                          className="group flex items-center justify-between gap-3  py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3  py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">5. {data.top_cities[4].name}
                             </span>

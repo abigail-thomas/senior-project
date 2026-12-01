@@ -31,7 +31,7 @@ export default function CityCarouselControls({ cities, index, onSelect, placehol
                     Jump to city
                 </label>
                 <div className="relative">
-                    <Search size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary" />
+                    <Search aria-hidden="true" className="h-5 w-5 pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-text-secondary" />
                     <input id={`${id}-search`} type="search" value={query}
                         placeholder={placeholder}
                         autoComplete="off"
@@ -57,7 +57,7 @@ export default function CityCarouselControls({ cities, index, onSelect, placehol
                                 {filteredCities.map(savedCity => (
                                     <li key={savedCity.place_ID}>
                                         <button type="button" onClick={() => jumpToCity(savedCity)}
-                                            className="block w-full cursor-pointer px-4 py-3 text-left text-text-primary hover:bg-bg">
+                                            className="block w-full cursor-pointer px-4 py-3 text-left text-text-primary transition-colors duration-200 hover:bg-bg">
                                             {savedCity.name}, {savedCity.state}
                                         </button>
                                     </li>
@@ -72,13 +72,13 @@ export default function CityCarouselControls({ cities, index, onSelect, placehol
                 <div className="flex gap-2">
                     <button type="button" aria-label={`Previous ${itemLabel}`} disabled={index === 0}
                         onClick={() => onSelect(index - 1)}
-                        className="rounded-xl border bg-white p-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-text-secondary">
-                        <ChevronLeft aria-hidden="true" className="text-text-primary" />
+                        className="rounded-xl border bg-white p-2 cursor-pointer text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed">
+                        <ChevronLeft aria-hidden="true" className="h-5 w-5" />
                     </button>
                     <button type="button" aria-label={`Next ${itemLabel}`} disabled={index === cities.length - 1}
                         onClick={() => onSelect(index + 1)}
-                        className="rounded-xl border bg-white p-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed text-text-secondary">
-                        <ChevronRight aria-hidden="true" className="text-text-primary" />
+                        className="rounded-xl border bg-white p-2 cursor-pointer text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary disabled:opacity-40 disabled:cursor-not-allowed">
+                        <ChevronRight aria-hidden="true" className="h-5 w-5" />
                     </button>
                 </div>
             </div>

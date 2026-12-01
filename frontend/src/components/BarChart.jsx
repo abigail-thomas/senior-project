@@ -31,7 +31,7 @@ function BarChart({ results }) {
     return (
         <div className="bg-white rounded-xl p-6 border border-border">
             <span className="flex gap-2 items-baseline">
-                <ChartColumnBig className="text-text-primary translate-y-1"/>
+                <ChartColumnBig className="h-6 w-6 text-text-primary translate-y-1"/>
             <h3 className="mb-1">Income Comparison</h3>
             </span>
 

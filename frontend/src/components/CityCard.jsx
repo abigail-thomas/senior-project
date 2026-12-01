@@ -25,7 +25,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                     aria-label={`${isFavorite ? 'Remove' : 'Add'} ${results.location.city} ${isFavorite ? 'from' : 'to'} favorites`}
                     title={favoriteTitle}
                     className="rounded-full p-3 text-danger transition duration-200 hover:bg-danger/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
-                    <Heart size={25} fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
+                    <Heart className="h-6 w-6" fill={isFavorite ? 'currentColor' : 'none'} aria-hidden="true" />
                 </button>
             </div>
 
@@ -88,7 +88,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
 
                 {!hasCensusData && (
                     <div className="lg:m-2 m-2 flex items-start justify-center gap-4 rounded-xl ">
-                        <Info className="mt-0.5 h-5 w-5 text-primary" aria-hidden="true" />
+                        <Info className="h-4 w-4 mt-0.5 text-primary" aria-hidden="true" />
                         <div>
                             <p className="text-sm! font-medium ">
                                 The Census doesn't publish detailed figures for {results.location.city}.
@@ -106,7 +106,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
             <button
                 onClick={() => navigate(`/city/${results.location.placeId}`)}
                 type="button"
-                className="group flex text-center justify-center w-full md:w-auto items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
+                className="group flex text-center justify-center w-full md:w-auto items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm cursor-pointer transition duration-300 ease-in-out hover:border-primary hover:text-primary">
             View details
                 <MoveRight className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
             </button>

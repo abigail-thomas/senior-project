@@ -187,7 +187,7 @@ function CompareCities() {
                 key={city.id}
                 type="button"
                 onClick={() => pickCity(city.place_ID)}
-                className="block w-full cursor-pointer px-3 py-2 text-left text-sm hover:bg-bg"
+                className="block w-full cursor-pointer px-3 py-2 text-left text-sm transition-colors duration-200 hover:bg-bg"
             >
                 {city.name}, {city.state}
             </button>
@@ -278,7 +278,7 @@ function CompareCities() {
                             type="button"
                             onClick={() => removeCity(id)}
                             aria-label={`Remove ${city.location.city}`}
-                            className="-mr-2 -mt-1 shrink-0 cursor-pointer rounded-full p-2 text-text-secondary hover:text-text-primary"
+                            className="-mr-2 -mt-1 shrink-0 cursor-pointer rounded-full p-2 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
                         >
                             <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -335,7 +335,7 @@ function CompareCities() {
                     )}
                     <Link
                         to={`/city/${id}`}
-                        className="group ml-auto inline-flex items-center gap-1 text-sm font-semibold text-primary"
+                        className="group ml-auto inline-flex items-center gap-1 text-sm font-semibold text-primary transition duration-300 ease-in-out hover:text-secondary"
                     >
                         View details
                         <MoveRight className="h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
@@ -355,7 +355,7 @@ function CompareCities() {
                     type="button"
                     onClick={() => setIsAdding(true)}
                     className="flex min-h-[120px] md:min-h-[320px] h-full cursor-pointer flex-col items-center justify-center
-                    gap-2 rounded-xl border-2 border-dashed border-border text-text-secondary transition duration-200 hover:border-primary hover:bg-white"
+                    gap-2 rounded-xl border-2 border-dashed border-border text-text-secondary transition duration-200 hover:border-primary hover:bg-primary/5"
                 >
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary">
                         <Plus className="h-5 w-5" aria-hidden="true" />
@@ -373,7 +373,7 @@ function CompareCities() {
                             type="button"
                             onClick={closeSearch}
                             aria-label="Cancel adding a city"
-                            className="cursor-pointer rounded-full p-1.5 text-text-secondary hover:bg-bg"
+                            className="cursor-pointer rounded-full p-1.5 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
                         >
                             <X className="h-4 w-4" aria-hidden="true" />
                         </button>
@@ -751,7 +751,7 @@ function CompareCities() {
                 {/* monthly costs table: placeholder until there are two cities */}
                 <div className="mt-6 flex min-h-[200px] md:min-h-[420px] flex-col rounded-xl border border-border bg-white p-6">
                     <span className="flex items-baseline gap-2">
-                            <ArrowLeftRight className="shrink-0 translate-y-1 text-text-primary" />
+                            <ArrowLeftRight className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                         <h3 className="mb-1">Breakdown by Category</h3>
                         </span>
                     <p className="mb-4 text-xs text-text-secondary">
@@ -787,7 +787,7 @@ function CompareCities() {
                     {/* left over each month */}
                     <div className=" rounded-xl border border-border bg-white p-6">
                         <span className="flex items-baseline gap-2">
-                            <PiggyBank className="shrink-0 translate-y-1 text-text-primary" />
+                            <PiggyBank className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                             <h3 className="mb-1">What's Left Over</h3>
                         </span>
                         <p className="mb-4 text-xs ">
@@ -819,7 +819,7 @@ function CompareCities() {
                     {/* takeaways: the best fit city, and why */}
                     <div className=" rounded-xl border border-border bg-white p-6">
                         <span className="flex items-baseline gap-2">
-                            <Lightbulb className="shrink-0 translate-y-1 text-text-primary" />
+                            <Lightbulb className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                         <h3 className="mb-1">Takeaways</h3>
 
                         </span>

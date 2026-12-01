@@ -35,13 +35,13 @@ function ScoreLegend({ open, onClose }) {
                     type="button"
                     onClick={onClose}
                     aria-label="Close"
-                    className="absolute right-4 top-4 cursor-pointer text-text-secondary hover:text-text-primary"
+                    className="absolute right-3 top-3 cursor-pointer rounded-full p-1 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
                 >
                     <X className="h-5 w-5" />
                 </button>
 
                 <span className="flex items-baseline gap-2">
-                    <Scale className="translate-y-1 text-text-primary" />
+                    <Scale className="h-6 w-6 translate-y-1 text-text-primary" />
                     <h3 className="mb-3">What your score means</h3>
                 </span>
 

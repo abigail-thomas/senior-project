@@ -521,7 +521,7 @@ function ProfilePage({ setDisplayName }) {
                                                                         `${city.name}, ${city.state}`
                                                                     );
                                                                 }}
-                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary hover:bg-bg "
+                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary transition-colors duration-200 hover:bg-bg"
                                                             >
                                                                 {city.name}, {city.state}
                                                             </button>
@@ -699,12 +699,12 @@ function ProfilePage({ setDisplayName }) {
                                     setShowPasswords(value => !value)
                                 }
                                 aria-pressed={showPasswords}
-                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary "
+                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary transition duration-300 ease-in-out hover:text-secondary"
                             >
                                 {showPasswords ? (
-                                    <EyeOff size={17} aria-hidden="true" />
+                                    <EyeOff className="h-4 w-4" aria-hidden="true" />
                                 ) : (
-                                    <Eye size={17} aria-hidden="true" />
+                                    <Eye className="h-4 w-4" aria-hidden="true" />
                                 )}
                                 {showPasswords
                                     ? "Hide passwords"

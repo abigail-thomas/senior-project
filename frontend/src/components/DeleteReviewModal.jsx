@@ -64,7 +64,7 @@ export default function DeleteReviewModal({
                 onClick={onClose}
                 disabled={pending}
                 aria-label="Close"
-                className="absolute right-4 top-4 cursor-pointer text-text-secondary hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                className="absolute right-3 top-3 cursor-pointer rounded-full p-1 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary disabled:cursor-not-allowed disabled:opacity-50"
             >
                 <X className="h-5 w-5" aria-hidden="true" />
             </button>
@@ -109,7 +109,7 @@ export default function DeleteReviewModal({
                     type="button"
                     disabled={pending}
                     onClick={onClose}
-                    className="cursor-pointer rounded-xl border border-border bg-white px-4 py-2 font-medium hover:bg-bg focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer rounded-xl border border-border bg-white px-4 py-2 font-medium transition duration-300 ease-in-out hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     Cancel
                 </button>
@@ -120,7 +120,7 @@ export default function DeleteReviewModal({
                     onClick={onConfirm}
                     className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-danger px-4 py-2 font-medium text-white! hover:bg-danger/90 focus-visible:outline-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50"
                 >
-                    <Trash2 size={16} aria-hidden="true" />
+                    <Trash2 className="h-4 w-4" aria-hidden="true" />
                     {pending ? "Deleting..." : "Delete review"}
                 </button>
             </div>

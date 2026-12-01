@@ -22,7 +22,7 @@ function CityBreakdown({ breakdown }) {
     return (
         <div className="rounded-xl border border-border bg-white p-6">
             <span className="flex gap-2 items-baseline">
-                <Landmark className="text-text-primary translate-y-1"/>
+                <Landmark className="h-6 w-6 text-text-primary translate-y-1"/>
             <h3 className="mb-1">What It Costs to Live Here</h3>
             </span>
             {breakdown && (

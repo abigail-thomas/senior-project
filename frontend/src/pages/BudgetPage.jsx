@@ -378,7 +378,7 @@ function BudgetPage() {
 								setSaveBudgetError("");
 								setIsSaveDialogOpen(true);
 							}}
-							className="inline-flex items-center justify-center gap-2 justify-self-end rounded-xl border border-secondary/40 px-3 py-2 text-sm text-text-primary hover:border-secondary disabled:opacity-50"
+							className="inline-flex items-center justify-center gap-2 justify-self-end rounded-xl border px-3 py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary disabled:opacity-50"
 						>
 							Save Budget
 						</button>
@@ -530,7 +530,7 @@ function BudgetPage() {
 										<button
 											type="button"
 											onClick={() => setIsSaveDialogOpen(false)}
-											className="rounded-xl border border-secondary/40 px-4 py-2 text-text-primary hover:border-secondary"
+											className="rounded-xl border px-4 py-2 text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary"
 										>
 											Cancel
 										</button>
@@ -538,7 +538,7 @@ function BudgetPage() {
 										<button 
 											type="submit"
 											disabled={savingBudget}
-											className="rounded-xl border border-secondary/40 px-4 py-2 text-text-primary hover:border-secondary"
+											className="rounded-xl border px-4 py-2 text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary"
 										>
 											{savingBudget ? "Saving..." : "Save"}
 										</button>
@@ -578,7 +578,7 @@ function BudgetPage() {
 										<button
 											type="button"
 											onClick={() => setBudget(getPresetBudget(preset, profileSalaryNumber))}
-											className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+											className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 										>
 											<span className="block font-medium">{preset.name}</span>
 											<span className="mt-1 block text-xs text-text-secondary">{preset.description}</span>
@@ -628,7 +628,7 @@ function BudgetPage() {
 												...saved.budget,
 											});
 										}}
-										className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+										className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 									>
 										{saved.name}
 									</button>

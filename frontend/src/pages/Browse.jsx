@@ -44,7 +44,7 @@ function Browse() {
             <div className="grid lg:grid-cols-3 grid-cols-1 gap-4">
                 <div className="lg:col-span-2 col-span-1 rounded-xl border border-border bg-white p-6">
                 <span className="flex items-baseline gap-2">
-                <MapPinned className="translate-y-1 text-text-primary" />
+                <MapPinned className="h-6 w-6 translate-y-1 text-text-primary" />
                 <h3 className="mb-1">Your Affordability Map</h3>
                 </span>
                     {metroId ? (
@@ -53,7 +53,7 @@ function Browse() {
                             <button
                                 type="button"
                                 onClick={closeMetro}
-                                className="group inline-flex  cursor-pointer items-center gap-1 font-medium text-primary"
+                                className="group inline-flex  cursor-pointer items-center gap-1 font-medium text-primary transition duration-300 ease-in-out hover:text-secondary"
                             >
                                 <MoveLeft className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:-translate-x-1" />
                                 All metros

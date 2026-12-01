@@ -159,15 +159,15 @@ function DashboardPage({ username }) {
             <h1>{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
             <p className="mt-3">Your budget and the places you want to compare.</p>
           </div>
-          <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition duration-200 hover:border-secondary hover:text-secondary">
-            <UserRound size={18} aria-hidden="true" /> Edit profile
+          <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary">
+            <UserRound className="h-4 w-4" aria-hidden="true" /> Edit profile
           </Link>
         </header>
 
         <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-xl border bg-white ">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-4 py-5 sm:px-8 sm:py-6">
             <div>
-              <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin size={17} aria-hidden="true" /> YOUR CURRENT CITY</div>
+              <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin className="h-4 w-4" aria-hidden="true" /> YOUR CURRENT CITY</div>
               <h2 id="current-city-heading">{city ? `${city.name}, ${city.state} overview` : loading ? 'Loading city...' : 'City overview'}</h2>
               <p className="mt-2 hidden text-sm sm:block">Your saved profile alongside local housing and income figures.</p>
             </div>
@@ -200,7 +200,7 @@ function DashboardPage({ username }) {
               </div>
             </div>
             <aside className="rounded-xl border border-secondary/25 bg-secondary/5 p-5">
-              <TrendingUp className="mb-4 text-secondary" size={24} aria-hidden="true" />
+              <TrendingUp className="h-6 w-6 mb-4 text-secondary" aria-hidden="true" />
               <h3 className="text-xl">How do you compare?</h3>
               <div className="mt-5 space-y-4 border-t pt-4 text-sm">
                 <div>
@@ -218,7 +218,7 @@ function DashboardPage({ username }) {
               </div>
               {city.place_ID &&
                   <Link to={`/city/${city.place_ID}`}
-                        className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">
+                        className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition duration-300 ease-in-out hover:text-secondary">
                     View city details
                 <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
               </Link>}

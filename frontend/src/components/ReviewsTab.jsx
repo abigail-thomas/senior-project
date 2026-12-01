@@ -49,12 +49,12 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                         trigger.current.focus();
                         setOpen(!open);
                     }}
-                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl bg-white px-2 text-text-primary shadow-sm hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
+                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl bg-white px-2 text-text-primary shadow-sm transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
                     <span className="grid text-left">
                         <span aria-hidden="true" className="invisible col-start-1 row-start-1">{widestLabel}</span>
                         <span id={`${id}-value`} className="col-start-1 row-start-1">{selected.label}</span>
                     </span>
-                    <ChevronDown size={14} aria-hidden="true" />
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </button>
                 {expanded && (
                     <ul id={`${id}-options`} aria-labelledby={`${id}-label`}
@@ -67,7 +67,7 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                                         closeAndFocus();
                                         onChange(option.value);
                                     }}
-                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary hover:bg-bg focus-visible:bg-bg focus-visible:outline-none aria-pressed:bg-bg">
+                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary transition-colors duration-200 hover:bg-bg focus-visible:bg-bg focus-visible:outline-none aria-pressed:bg-bg">
                                     {option.label}
                                 </button>
                             </li>
@@ -82,14 +82,13 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
 function Stars({ rating }) {
     return (
         <span
-            className="inline-flex gap-1 text-amber-500"
+            className="inline-flex gap-1 text-warning"
             role="img"
             aria-label={`${rating} out of 5 stars`}
         >
             {[1, 2, 3, 4, 5].map(n => (
-                <Star
+                <Star className="h-5 w-5"
                     key={n}
-                    size={18}
                     fill={n <= rating ? "currentColor" : "none"}
                     aria-hidden="true"
                 />
@@ -236,7 +235,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
             <div className="rounded-xl border border-border bg-white p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
                     <MessageSquare
-                        className="text-text-primary"
+                        className="h-6 w-6 text-text-primary"
                         aria-hidden="true"
                     />
                     <h2 className="text-2xl!">Life in {cityName}</h2>
@@ -244,8 +243,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                     {!loading && (
                         <span className="inline-flex items-center gap-2 rounded-full bg-bg px-3 py-2 text-sm">
                             <Star
-                                size={18}
-                                className="text-amber-500"
+                                className="h-4 w-4 text-warning"
                                 fill="currentColor"
                                 aria-hidden="true"
                             />
@@ -299,8 +297,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                                             }`}
                                         />
                                         <Star
-                                            size={28}
-                                            className="text-amber-500"
+                                            className="h-7 w-7 text-warning"
                                             fill={
                                                 n <= rating
                                                     ? "currentColor"
@@ -357,7 +354,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                     <p className="mt-5 rounded-xl bg-bg p-4">
                         <Link
                             to="/auth"
-                            className="font-medium text-primary underline"
+                            className="font-medium text-primary underline transition duration-300 ease-in-out hover:text-secondary"
                         >
                             Sign in
                         </Link>{" "}
@@ -376,7 +373,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                     <button
                         type="button"
                         onClick={() => setVersion(v => v + 1)}
-                        className="underline cursor-pointer"
+                        className="underline cursor-pointer transition-opacity duration-300 ease-in-out hover:opacity-80"
                     >
                         Refresh reviews
                     </button>
@@ -457,10 +454,9 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                                                 setReviewToDelete(review);
                                             }}
                                             aria-label="Delete your review"
-                                            className="flex items-center gap-1 text-sm text-danger! cursor-pointer disabled:opacity-50"
+                                            className="flex items-center gap-1 text-sm text-danger! cursor-pointer transition-opacity duration-300 ease-in-out hover:opacity-80 disabled:opacity-50"
                                         >
-                                            <Trash2
-                                                size={16}
+                                            <Trash2 className="h-4 w-4"
                                                 aria-hidden="true"
                                             />
                                             Delete
