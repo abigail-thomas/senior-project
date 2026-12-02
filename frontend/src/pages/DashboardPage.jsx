@@ -157,7 +157,7 @@ function DashboardPage({ username }) {
           <div>
             <p className="uppercase-label">Your dashboard</p>
             <h1 className="mt-2">{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
-            <p className="mt-2">Your budget and the places you want to compare.</p>
+            <p className="mt-2">Keep track of the cities you want to compare.</p>
           </div>
           <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary">
             <UserRound className="h-4 w-4" aria-hidden="true" /> Edit profile

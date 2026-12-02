@@ -4,7 +4,7 @@ import { getCityCosts } from "../utils/api";
 import useFavorites from "../hooks/useFavorites";
 
 import Loader from "../components/Loader.jsx";
-import { MapPin, Heart, Star } from "lucide-react";
+import { MapPin, Heart } from "lucide-react";
 
 import ReviewsTab from "../components/ReviewsTab.jsx";
 import OverviewTab from "../components/OverviewTab.jsx";
@@ -187,8 +187,7 @@ function ViewDetails() {
                 )}
 
                 {Number.isFinite(results.location.averageRating) && (
-                    <p className="mt-1 flex items-center gap-1.5 pl-8 text-xs text-text-secondary">
-                        <Star className="h-4 w-4 shrink-0 fill-warning text-warning" aria-hidden="true" />
+                    <p className="mt-1 pl-8 text-xs text-text-secondary">
                         Average Review Rating: {results.location.averageRating.toFixed(1)}
                     </p>
                 )}

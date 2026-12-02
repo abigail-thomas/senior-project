@@ -3,6 +3,8 @@ import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 import MoneyInput from "../components/MoneyInput.jsx";
 
+const REGISTER_URL = "http://127.0.0.1:8000/api/accounts/register/";
+
 // Basic client-side password checks that mirror Django's default
 // AUTH_PASSWORD_VALIDATORS as closely as is practical in the browser.
 function getPasswordError(password, username) {
@@ -53,6 +55,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     const [childcareSpend, setChildcareSpend] = useState("");
     const [otherSpend, setOtherSpend] = useState("");
 
+    const [validatingAccount, setValidatingAccount] = useState(false);
     const [error, setError] = useState("");
     const [citiesError, setCitiesError] = useState("");
     const navigate = useNavigate();
@@ -90,23 +93,59 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
         })
         .slice(0, 10);
 
+    const account = {
+        first_name: firstName.trim(),
+        last_name: lastName.trim(),
+        username: username.trim(),
+        email: email.trim(),
+        password,
+    };
+
     // Move to the next step
-    function handleNext(event) {
+    async function handleNext(event) {
         event.preventDefault();
         setError("");
 
-        // Step 1 validation
         if (step === 1) {
+            if (validatingAccount) return;
+
+            if (!account.first_name || !account.last_name || !account.username || !account.email) {
+                setError("Please fill in all account fields.");
+                return;
+            }
+
             if (password !== confirmPassword) {
                 setError("Passwords do not match.");
                 return;
             }
 
-            const passwordError = getPasswordError(password, username);
+            const passwordError = getPasswordError(password, account.username);
 
             if (passwordError) {
                 setError(passwordError);
                 return;
+            }
+
+            setValidatingAccount(true);
+            try {
+                const response = await fetch(`${REGISTER_URL}?validate_account=1`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(account),
+                });
+
+                if (response.status !== 204) {
+                    const data = await response.json();
+                    const details = Array.isArray(data.details) ? ` ${data.details.join(" ")}` : "";
+                    setError(data.error ? `${data.error}${details}` : "Could not validate your account details.");
+                    return;
+                }
+            } catch (e) {
+                console.error(e);
+                setError("Could not connect to the backend server.");
+                return;
+            } finally {
+                setValidatingAccount(false);
             }
         }
 
@@ -155,18 +194,14 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
         try {
             const response = await fetch(
-                "http://127.0.0.1:8000/api/accounts/register/",
+                REGISTER_URL,
                 {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        first_name: firstName.trim(),
-                        last_name: lastName.trim(),
-                        username,
-                        email,
-                        password,
+                        ...account,
                         city_id: selectedCity.id,
                         salary,
                         adults,
@@ -189,6 +224,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                     ? `${data.error} ${data.details.join(" ")}`
                     : data.error || "Registration failed.";
 
+                if (data.step === "account") setStep(1);
                 setError(message);
                 return;
             }
@@ -291,7 +327,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                 {/* General Error */}
                 {error && (
-                    <p className="mb-6 rounded-lg bg-red-50 p-3 text-sm text-danger">
+                    <p role="alert" className="mb-6 rounded-lg bg-red-50 p-3 text-sm text-danger">
                         {error}
                     </p>
                 )}
@@ -310,7 +346,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                     {/* ================= STEP 1 ================= */}
                     {step === 1 && (
-                        <>
+                        <fieldset disabled={validatingAccount} className="grid min-w-0 gap-6">
                             <div className="grid gap-6 sm:grid-cols-2">
                                 <label className="grid gap-2 text-sm font-medium text-text-primary">
                                     First name
@@ -433,10 +469,10 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                             <div className="mt-2 flex justify-center sm:justify-end">
                                 <button type="submit" className="btn w-[95%] sm:w-32">
-                                    Continue
+                                    {validatingAccount ? "Checking…" : "Continue"}
                                 </button>
                             </div>
-                        </>
+                        </fieldset>
                     )}
 
                     {/* ================= STEP 2 ================= */}
