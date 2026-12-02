@@ -220,7 +220,7 @@ function CompareCities() {
         if (!city) {
             // still loading so shows the cards shape with gray placeholders
             cards.push(
-                <div key={id} className="flex md:min-h-[320px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-4 sm:p-6">
+                <div key={id} className="flex md:min-h-[325px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-4 sm:p-6">
                     <div className="h-5 w-32 rounded bg-bg" />
                     <div className="h-3 w-44 rounded bg-bg" />
                     <div className="h-11 w-16 rounded bg-bg" />
@@ -250,7 +250,7 @@ function CompareCities() {
         const isBest = id === bestId && scoredCount >= 2;
 
         cards.push(
-            <div key={id} className="flex md:min-h-[320px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-4 sm:p-6">
+            <div key={id} className="flex md:min-h-[325px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-4 sm:p-6">
 
                 {/* name, area, the score on phones, and x button */}
                 <div className="flex items-start justify-between gap-2">
@@ -266,6 +266,7 @@ function CompareCities() {
                                 </span>
                             )}
                         </div>
+
                         {place && <p className="md:min-h-8 text-xs ">{place}</p>}
                     </div>
 
@@ -354,7 +355,7 @@ function CompareCities() {
                     key="add"
                     type="button"
                     onClick={() => setIsAdding(true)}
-                    className="flex min-h-[120px] md:min-h-[320px] h-full cursor-pointer flex-col items-center justify-center
+                    className="flex min-h-[120px] md:min-h-[325px] h-full cursor-pointer flex-col items-center justify-center
                     gap-2 rounded-xl border-2 border-dashed border-border text-text-secondary transition duration-200 hover:border-primary hover:bg-primary/5"
                 >
                     <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary">
@@ -366,7 +367,7 @@ function CompareCities() {
         } else {
             // searching
             cards.push(
-                <div key="add" className="flex md:min-h-[320px] h-full flex-col gap-3 rounded-xl border border-border bg-white p-4 sm:p-6">
+                <div key="add" className="flex md:min-h-[325px] h-full flex-col gap-3 rounded-xl border border-border bg-white p-4 sm:p-6">
                     <div className="flex items-center justify-between">
                         <span className="font-semibold">Add a city</span>
                         <button
@@ -710,16 +711,25 @@ function CompareCities() {
 
     return (
         <div className="bg-bg px-6 py-12 min-h-screen">
+
             <div className="mx-auto max-w-7xl">
-                <div className="pb-2">
-                    <h1 className="text-3xl!">Compare Cities</h1>
-                </div>
+                <header className="flex flex-wrap items-end justify-between gap-5">
+                    <div>
+                        <p className="uppercase-label">
+                            Compare Cities
+                        </p>
+                        <h1 className="mt-2">Find Your Best Fit</h1>
+
+                    </div>
+
+                </header>
+
 
                 {/* who the scores are for: the space is always there, so the cards never move */}
-                <div className="mb-6 flex min-h-8 flex-wrap items-center gap-2 text-sm text-text-secondary">
+                <div className="mb-10 mt-2 flex min-h-8 flex-wrap items-center gap-2  text-text-secondary">
                     {(household || yearlySalary) ? (
                         <>
-                            <span>Comparing for</span>
+                            <span className="">Comparing for</span>
                             {household && (
                                 <span className="rounded-full border border-border bg-white px-3 py-1 font-medium text-text-primary">
                                     {formatHousehold(household)}
@@ -734,12 +744,14 @@ function CompareCities() {
                         </>
                     ) : (
                         <>
-                            <p className="text-sm">Add up to 4 cities to find your best fit.</p>
+                            <p className="mt-2">Add up to 4 cities to see how far your budget goes for each.</p>
 
                         </>
                     )
                     }
                 </div>
+
+
 
                 {/* shown if a city failed to load */}
                 {error && <p className="mb-4 text-sm text-danger">{error}</p>}
@@ -747,6 +759,8 @@ function CompareCities() {
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
                     {cards}
                 </div>
+
+
 
                 {/* monthly costs table: placeholder until there are two cities */}
                 <div className="mt-6 flex min-h-[200px] md:min-h-[420px] flex-col rounded-xl border border-border bg-white p-4 sm:p-6">

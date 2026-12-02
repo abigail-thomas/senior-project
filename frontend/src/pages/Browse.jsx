@@ -29,7 +29,7 @@ function Browse() {
         <div className="mx-auto grid max-w-7xl">
             <header className="flex flex-wrap items-end justify-between gap-5">
                 <div>
-                    <p className="eyebrow">
+                    <p className="uppercase-label">
                         Browse
                     </p>
                     <h1 className="mt-2">Find Your Next City</h1>

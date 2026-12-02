@@ -114,8 +114,8 @@ button:not(:disabled) {
 
 
 /* small all-caps label that sits above a page heading */
-.eyebrow {
-    @apply text-sm font-semibold uppercase tracking-[0.18em] text-primary;
+.uppercase-label {
+    @apply text-sm font-medium uppercase tracking-[0.08em] text-primary;
 }
 
 .logo {

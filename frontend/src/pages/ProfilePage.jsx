@@ -341,7 +341,7 @@ function ProfilePage({ setDisplayName }) {
         <main className="bg-bg px-6 py-12 min-h-screen">
             <div className="mx-auto max-w-7xl">
                 <header className="mb-8">
-                    <p className="mb-2 eyebrow">
+                    <p className="mb-2 uppercase-label">
                         Your account
                     </p>
 

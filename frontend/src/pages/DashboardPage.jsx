@@ -155,9 +155,9 @@ function DashboardPage({ username }) {
       <div className="mx-auto max-w-7xl space-y-10">
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="mb-2 eyebrow">Your dashboard</p>
-            <h1>{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
-            <p className="mt-3">Your budget and the places you want to compare.</p>
+            <p className="uppercase-label">Your dashboard</p>
+            <h1 className="mt-2">{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
+            <p className="mt-2">Your budget and the places you want to compare.</p>
           </div>
           <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary">
             <UserRound className="h-4 w-4" aria-hidden="true" /> Edit profile
@@ -167,7 +167,7 @@ function DashboardPage({ username }) {
         <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-xl border bg-white ">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-4 py-5 sm:px-8 sm:py-6">
             <div>
-              <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin className="h-4 w-4" aria-hidden="true" /> YOUR CURRENT CITY</div>
+              <div className="mb-2 flex items-center gap-1 text-sm font-semibold text-primary uppercase-label"><MapPin className="h-4 w-4 translate-y-[-0.05em]" aria-hidden="true" /> Your Current City</div>
               <h2 id="current-city-heading">{city ? `${city.name}, ${city.state} overview` : loading ? 'Loading city...' : 'City overview'}</h2>
               <p className="mt-2 hidden text-sm sm:block">Your saved profile alongside local housing and income figures.</p>
             </div>
