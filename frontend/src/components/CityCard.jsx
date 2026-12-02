@@ -29,7 +29,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
                 </button>
             </div>
 
-            <div className="grid grid-cols-1 lg:p-4 p-1 rounded-xlskip bg-white animate-fade-up">
+            <div className="grid grid-cols-1 lg:p-4 p-1 rounded-xl bg-white animate-fade-up">
 
                 {/* Census */}
                 {hasCensusData && (
@@ -106,7 +106,7 @@ function CityCard({ results, isFavorite, onToggleFavorite, favoriteDisabled, fav
             <button
                 onClick={() => navigate(`/city/${results.location.placeId}`)}
                 type="button"
-                className="group flex text-center justify-center w-full md:w-auto items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm cursor-pointer transition duration-300 ease-in-out hover:border-primary hover:text-primary">
+                className="group flex text-center justify-center w-full md:w-auto items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm cursor-pointer">
             View details
                 <MoveRight className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
             </button>

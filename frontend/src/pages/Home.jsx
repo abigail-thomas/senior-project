@@ -19,7 +19,7 @@ function Home({isAuthenticated}) {
 
                 {/* grows to take all leftover space and centers its content */}
                 <div className="flex-1 flex flex-col justify-center bg-bg pt-20">
-                    <p className="text-center text-xs font-medium uppercase">
+                    <p className="text-center eyebrow">
                         Cost of living, personalized
                     </p>
                     <h1 className="text-center p-4">New city. New budget.</h1>

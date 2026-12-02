@@ -57,7 +57,7 @@ export default function DeleteReviewModal({
                     onClose();
                 }
             }}
-            className="fixed inset-0 m-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-3rem)] max-w-lg overflow-y-auto rounded-xl border border-border bg-white p-6 text-text-primary backdrop:bg-black/40"
+            className="fixed inset-0 m-auto max-h-[calc(100dvh-3rem)] w-[calc(100%-3rem)] max-w-lg overflow-y-auto rounded-xl border border-border bg-white p-4 sm:p-6 text-text-primary backdrop:bg-black/40"
         >
             <button
                 type="button"
@@ -109,7 +109,7 @@ export default function DeleteReviewModal({
                     type="button"
                     disabled={pending}
                     onClick={onClose}
-                    className="cursor-pointer rounded-xl border border-border bg-white px-4 py-2 font-medium transition duration-300 ease-in-out hover:border-primary hover:text-primary focus-visible:outline-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50"
+                    className="cursor-pointer rounded-xl border border-border bg-white px-4 py-2 font-medium transition duration-300 ease-in-out hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     Cancel
                 </button>
@@ -118,7 +118,7 @@ export default function DeleteReviewModal({
                     type="button"
                     disabled={pending}
                     onClick={onConfirm}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-danger px-4 py-2 font-medium text-white! hover:bg-danger/90 focus-visible:outline-2 focus-visible:outline-danger disabled:cursor-not-allowed disabled:opacity-50"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-danger px-4 py-2 font-medium text-white! hover:bg-danger/90 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     {pending ? "Deleting..." : "Delete review"}

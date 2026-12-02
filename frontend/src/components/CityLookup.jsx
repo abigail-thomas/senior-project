@@ -157,7 +157,7 @@ function CityLookup() {
             {(favoritesError || mutationError) && <p role="alert" className="text-center text-danger">{favoritesError || mutationError}</p>}
             {results && !token && <p className="text-center text-sm">Sign in to save favorite cities.</p>}
             {(loading || error || results) && (
-                <div className="my-6 rounded-xl bg-white border mx-auto max-w-6xl">
+                <div className="my-6 rounded-xl bg-white border mx-auto max-w-7xl">
 
                 {loading && <Loader city={selectedCity} />}
 

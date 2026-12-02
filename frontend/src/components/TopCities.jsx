@@ -58,7 +58,7 @@ function TopCities( {placeId} ) {
 
 
     return (
-        <div className="bg-white rounded-xl border-border border p-6 flex-1 flex flex-col">
+        <div className="bg-white rounded-xl border-border border p-4 sm:p-6 flex-1 flex flex-col">
             <span className="flex items-baseline gap-2">
                 <Trophy className="h-6 w-6 translate-y-1 text-text-primary" />
                 <h3 className="mb-2">Nearby Cities for You</h3>

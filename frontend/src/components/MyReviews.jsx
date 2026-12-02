@@ -65,7 +65,7 @@ export default function MyReviews() {
                 </div>
                 <div className="flex justify-end p-4 pt-0">
                     <Link to={`/city/${encodeURIComponent(city.place_ID)}?tab=reviews`}
-                        className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm transition duration-300 ease-in-out hover:border-primary hover:text-primary">
+                        className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm">
                         View details
                         <MoveRight aria-hidden="true" className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                     </Link>

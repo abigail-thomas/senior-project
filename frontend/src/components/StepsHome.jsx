@@ -3,7 +3,7 @@ import { Search, Gauge, ArrowLeftRight } from "lucide-react";
 function StepsHome() {
     return (
         <div className="bg-bg  lg:py-20 py-10">
-            <div className="px-4 mx-auto max-w-6xl">
+            <div className="px-4 mx-auto max-w-7xl">
                 <h2>Simple Steps</h2>
                 <p className="mt-2 ">From searching to saving in three steps.</p>
 
@@ -11,7 +11,7 @@ function StepsHome() {
                     <div className="card border p-6">
                         <span className="flex items-center gap-2">
                             <Search className="h-6 w-6 icon mb-1 " />
-                             <p className="text-xs font-semibold uppercase">Step 1</p>
+                             <p className="eyebrow">Step 1</p>
                         </span>
                         <h3 className="mt-4">Search Any City</h3>
                         <p className="mt-2 text-sm">Big cities, small towns, and the communities in between.</p>
@@ -19,7 +19,7 @@ function StepsHome() {
                     <div className="card border p-6">
                         <span className="flex items-center gap-2">
                             <Gauge className="h-6 w-6 icon mb-1 " />
-                             <p className="text-xs font-semibold uppercase">Step 2</p>
+                             <p className="eyebrow">Step 2</p>
                         </span>
 
                         <h3 className="mt-4">Get Your Score</h3>
@@ -28,7 +28,7 @@ function StepsHome() {
                     <div className="card border p-6">
                         <span className="flex items-center gap-2">
                             <ArrowLeftRight className="h-6 w-6 icon mb-1 " />
-                             <p className="text-xs font-semibold uppercase">Step 3</p>
+                             <p className="eyebrow">Step 3</p>
                         </span>
                         <h3 className="mt-4">Compare & Budget</h3>
                         <p className="mt-2 text-sm">See it next to your hometown, explore nearby cities on the map, and start a budget.</p>

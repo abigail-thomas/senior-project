@@ -89,7 +89,7 @@ function NavBar({ isAuthenticated, setIsAuthenticated, username, setUsername }) 
                 />
             )}
 
-            <div className="mx-auto max-w-6xl flex justify-between items-center gap-6 px-6 py-3">
+            <div className="mx-auto max-w-7xl flex justify-between items-center gap-6 px-6 py-3">
 
                 {/* logo */}
                 <a

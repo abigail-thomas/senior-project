@@ -220,7 +220,7 @@ function CompareCities() {
         if (!city) {
             // still loading so shows the cards shape with gray placeholders
             cards.push(
-                <div key={id} className="flex md:min-h-[320px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-5">
+                <div key={id} className="flex md:min-h-[320px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-4 sm:p-6">
                     <div className="h-5 w-32 rounded bg-bg" />
                     <div className="h-3 w-44 rounded bg-bg" />
                     <div className="h-11 w-16 rounded bg-bg" />
@@ -250,7 +250,7 @@ function CompareCities() {
         const isBest = id === bestId && scoredCount >= 2;
 
         cards.push(
-            <div key={id} className="flex md:min-h-[320px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-5">
+            <div key={id} className="flex md:min-h-[320px] h-full flex-col gap-4 rounded-xl border border-border bg-white p-4 sm:p-6">
 
                 {/* name, area, the score on phones, and x button */}
                 <div className="flex items-start justify-between gap-2">
@@ -366,7 +366,7 @@ function CompareCities() {
         } else {
             // searching
             cards.push(
-                <div key="add" className="flex md:min-h-[320px] h-full flex-col gap-3 rounded-xl border border-border bg-white p-5">
+                <div key="add" className="flex md:min-h-[320px] h-full flex-col gap-3 rounded-xl border border-border bg-white p-4 sm:p-6">
                     <div className="flex items-center justify-between">
                         <span className="font-semibold">Add a city</span>
                         <button
@@ -749,7 +749,7 @@ function CompareCities() {
                 </div>
 
                 {/* monthly costs table: placeholder until there are two cities */}
-                <div className="mt-6 flex min-h-[200px] md:min-h-[420px] flex-col rounded-xl border border-border bg-white p-6">
+                <div className="mt-6 flex min-h-[200px] md:min-h-[420px] flex-col rounded-xl border border-border bg-white p-4 sm:p-6">
                     <span className="flex items-baseline gap-2">
                             <ArrowLeftRight className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                         <h3 className="mb-1">Breakdown by Category</h3>
@@ -785,7 +785,7 @@ function CompareCities() {
 
                 <div className="mt-6 grid gap-4 lg:grid-cols-2">
                     {/* left over each month */}
-                    <div className=" rounded-xl border border-border bg-white p-6">
+                    <div className=" rounded-xl border border-border bg-white p-4 sm:p-6">
                         <span className="flex items-baseline gap-2">
                             <PiggyBank className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                             <h3 className="mb-1">What's Left Over</h3>
@@ -817,7 +817,7 @@ function CompareCities() {
                     </div>
 
                     {/* takeaways: the best fit city, and why */}
-                    <div className=" rounded-xl border border-border bg-white p-6">
+                    <div className=" rounded-xl border border-border bg-white p-4 sm:p-6">
                         <span className="flex items-baseline gap-2">
                             <Lightbulb className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                         <h3 className="mb-1">Takeaways</h3>

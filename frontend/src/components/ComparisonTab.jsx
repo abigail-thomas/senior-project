@@ -96,7 +96,7 @@ function ComparisonTab() {
             {/* left side */}
             <div className="contents xl:flex xl:min-w-0 xl:flex-col xl:gap-4">
 
-                    <div className="order-1 bg-white rounded-xl border-border border p-6">
+                    <div className="order-1 bg-white rounded-xl border-border border p-4 sm:p-6">
                 <span className=" flex items-baseline gap-2">
                     <Scale className="h-6 w-6 translate-y-1 text-text-primary" />
                     <h3>Score Insights</h3>
@@ -122,7 +122,7 @@ function ComparisonTab() {
 
             {/* right side */}
             <div className="contents xl:col-span-2 xl:flex xl:min-w-0 xl:flex-col xl:gap-4">
-                <div className="order-3 rounded-xl border border-border bg-white p-6">
+                <div className="order-3 rounded-xl border border-border bg-white p-4 sm:p-6">
                     {results.location.placeId === results.hometown.place_ID ? (
                         <h3>This is your hometown.</h3>
                     ) : (
@@ -130,7 +130,7 @@ function ComparisonTab() {
 
                     )}
                 </div>
-                <div className="order-5 flex flex-col rounded-xl border border-border bg-white p-6 xl:flex-1">                    <span className="flex items-baseline gap-2">
+                <div className="order-5 flex flex-col rounded-xl border border-border bg-white p-4 sm:p-6 xl:flex-1">                    <span className="flex items-baseline gap-2">
                         <MapPlus className="h-6 w-6 translate-y-1 text-text-primary"/>
                         <h3 className="mb-1">Compare to Nearby Cities</h3>
                     </span>

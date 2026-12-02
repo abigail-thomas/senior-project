@@ -20,7 +20,7 @@ function CityBreakdown({ breakdown }) {
     const total = shown.reduce((sum, c) => sum + amounts[c.key], 0);
 
     return (
-        <div className="rounded-xl border border-border bg-white p-6">
+        <div className="rounded-xl border border-border bg-white p-4 sm:p-6">
             <span className="flex gap-2 items-baseline">
                 <Landmark className="h-6 w-6 text-text-primary translate-y-1"/>
             <h3 className="mb-1">What It Costs to Live Here</h3>

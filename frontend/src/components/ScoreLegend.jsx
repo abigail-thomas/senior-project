@@ -28,7 +28,7 @@ function ScoreLegend({ open, onClose }) {
         >
             {/* the panel, clicks inside shouldn't close it */}
             <div
-                className="relative w-full max-w-lg rounded-xl border border-border bg-white p-6"
+                className="relative w-full max-w-lg rounded-xl border border-border bg-white p-4 sm:p-6"
                 onClick={(e) => e.stopPropagation()}
             >
                 <button

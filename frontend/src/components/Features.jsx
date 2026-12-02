@@ -3,7 +3,7 @@ import { BarChart3, BanknoteArrowUp, Building2, MapPinCheck, UserStar } from "lu
 function Features() {
     return (
         <div className="bg-bg border-t border-border py-10">
-            <div id="features" className="px-4 mx-auto max-w-6xl lg:py-20 py-10">
+            <div id="features" className="px-4 mx-auto max-w-7xl lg:py-20 py-10">
 
                 <h2 className="">Features</h2>
                 <p className="mt-2">

@@ -39,7 +39,7 @@ function AmountTooltip({ children, description }) {
     <span className="relative block">
       <button
         type="button"
-        className="cursor-help text-left focus-visible:outline-2 focus-visible:outline-primary"
+        className="cursor-help text-left"
         aria-describedby={id}
         onPointerEnter={event => {
           if (event.pointerType === 'mouse') setVisible(true);
@@ -151,11 +151,11 @@ function DashboardPage({ username }) {
   ];
 
   return (
-    <main className="min-h-screen bg-bg px-5 py-10 sm:px-6 lg:py-14">
-      <div className="mx-auto max-w-6xl space-y-10">
+    <main className="min-h-screen bg-bg px-6 py-12">
+      <div className="mx-auto max-w-7xl space-y-10">
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">Your dashboard</p>
+            <p className="mb-2 eyebrow">Your dashboard</p>
             <h1>{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
             <p className="mt-3">Your budget and the places you want to compare.</p>
           </div>

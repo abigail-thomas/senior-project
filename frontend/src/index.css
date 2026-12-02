@@ -113,6 +113,11 @@ button:not(:disabled) {
 }
 
 
+/* small all-caps label that sits above a page heading */
+.eyebrow {
+    @apply text-sm font-semibold uppercase tracking-[0.18em] text-primary;
+}
+
 .logo {
     @apply text-text-primary font-bold text-xl;
 }
@@ -164,16 +169,3 @@ button:not(:disabled) {
 .range-slider:hover::-webkit-slider-thumb {
     transform: scale(1.1);
 }
-
-/* no outline when clicked with a mouse, but keep one for keyboard users */
-.range-slider:focus {
-    outline: none;
-}
-.range-slider:focus-visible {
-    outline: 2px solid #2563EB;
-    outline-offset: 4px;
-}
-
-
-
-

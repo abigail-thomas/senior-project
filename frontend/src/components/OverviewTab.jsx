@@ -108,7 +108,7 @@ function OverviewTab() {
                     <CityBreakdown breakdown={results.breakdown} />
 
                     {/* census figures, measured for this city */}
-                    <div className="flex flex-col rounded-xl border border-border bg-white p-6">
+                    <div className="flex flex-col rounded-xl border border-border bg-white p-4 sm:p-6">
                         {/* the heading always shows */}
                         <span className="flex items-baseline gap-2">
                             <House className="h-6 w-6 translate-y-1 text-text-primary" />
@@ -169,7 +169,7 @@ function OverviewTab() {
                 {/* sidebar */}
                 <div className="grid gap-4">
 
-                    <div className="rounded-xl border border-border bg-white px-6 pt-6 ">
+                    <div className="rounded-xl border border-border bg-white px-4 pt-4 sm:px-6 sm:pt-6 ">
                         <span className="flex items-baseline gap-2">
                             <button
                                 type="button"
@@ -216,7 +216,7 @@ function OverviewTab() {
 
                     {/* bea price level for the whole metro */}
 
-                    <div className="rounded-xl border border-border bg-white p-6">
+                    <div className="rounded-xl border border-border bg-white p-4 sm:p-6">
 
 
                         { results.priceParities.allItems && (

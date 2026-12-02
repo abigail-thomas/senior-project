@@ -49,7 +49,7 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                         trigger.current.focus();
                         setOpen(!open);
                     }}
-                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl border bg-white px-2 text-text-primary transition-colors duration-200 hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
+                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl border bg-white px-2 text-text-primary transition-colors duration-200 hover:bg-bg disabled:cursor-not-allowed disabled:opacity-50">
                     <span className="grid text-left">
                         <span aria-hidden="true" className="invisible col-start-1 row-start-1">{widestLabel}</span>
                         <span id={`${id}-value`} className="col-start-1 row-start-1">{selected.label}</span>
@@ -67,7 +67,7 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                                         closeAndFocus();
                                         onChange(option.value);
                                     }}
-                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary transition-colors duration-200 hover:bg-bg focus-visible:bg-bg focus-visible:outline-none aria-pressed:bg-bg">
+                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary transition-colors duration-200 hover:bg-bg focus-visible:bg-bg aria-pressed:bg-bg">
                                     {option.label}
                                 </button>
                             </li>
@@ -232,7 +232,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                 />
             )}
 
-            <div className="rounded-xl border border-border bg-white p-6 sm:p-8">
+            <div className="rounded-xl border border-border bg-white p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3">
                     <MessageSquare
                         className="h-6 w-6 text-text-primary"
@@ -282,7 +282,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                                 {[1, 2, 3, 4, 5].map(n => (
                                     <label
                                         key={n}
-                                        className="cursor-pointer rounded-lg p-1 hover:bg-bg focus-within:outline-2 focus-within:outline-primary"
+                                        className="cursor-pointer rounded-lg p-1 hover:bg-bg"
                                     >
                                         <input
                                             type="radio"
@@ -332,7 +332,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                             rows={5}
                             disabled={pending}
                             placeholder="What should someone know before moving here?"
-                            className="w-full resize-y rounded-xl border border-border bg-bg p-4 focus:outline-2 focus:outline-primary"
+                            className="w-full resize-y rounded-xl border border-border bg-bg p-4"
                         />
 
                         <div className="flex items-center justify-between gap-4">
@@ -414,7 +414,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                     <p role="status">Loading reviews...</p>
                 ) : error && !data.results.length ? null : (
                     data.results.length === 0 ? (
-                        <p className="rounded-xl border border-border bg-white p-8 text-text-secondary">
+                        <p className="rounded-xl border border-border bg-white p-4 sm:p-6 text-text-secondary">
                             {ratingFilter
                                 ? "No reviews match this rating."
                                 : `No reviews yet. Be the first to share your experience in ${cityName}.`}
@@ -423,7 +423,7 @@ export default function ReviewsTab({ placeId, cityName, onAverageRatingChange })
                         data.results.map(review => (
                             <article
                                 key={review.id}
-                                className="rounded-xl border border-border bg-white p-6"
+                                className="rounded-xl border border-border bg-white p-4 sm:p-6"
                             >
                                 <div className="flex items-start justify-between gap-4">
                                     <div>

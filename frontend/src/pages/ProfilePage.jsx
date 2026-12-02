@@ -12,13 +12,13 @@ import MoneyInput from "../components/MoneyInput.jsx";
 const ACCOUNT_URL = "http://127.0.0.1:8000/api/accounts";
 
 const spendingFields = [
-    ["housing_spend", "Housing", "1200"],
+    ["housing_spend", "Rent/Housing", "1200"],
     ["utilities_spend", "Utilities", "200"],
-    ["food_spend", "Food and groceries", "600"],
-    ["transportation_spend", "Transportation", "450"],
+    ["food_spend", "Food & Groceries", "600"],
+    ["transportation_spend", "Gas & Auto", "450"],
     ["healthcare_spend", "Healthcare", "400"],
     ["childcare_spend", "Childcare", "1200"],
-    ["other_spend", "Everything else", "400"],
+    ["other_spend", "Other", "400"],
 ];
 
 const inputClass =
@@ -27,7 +27,7 @@ const inputClass =
 const labelClass =
     "grid min-w-0 gap-2 text-sm font-medium text-text-primary";
 
-const cardClass = "rounded-xl border bg-white p-5 sm:p-6";
+const cardClass = "rounded-xl border bg-white p-4 sm:p-6";
 
 function ProfilePage({ setDisplayName }) {
     const [form, setForm] = useState({
@@ -338,10 +338,10 @@ function ProfilePage({ setDisplayName }) {
         (form.first_name[0] || "") + (form.last_name[0] || "");
 
     return (
-        <main className="bg-bg px-4 py-8 sm:px-6 sm:py-12 min-h-screen">
-            <div className="mx-auto max-w-5xl">
+        <main className="bg-bg px-6 py-12 min-h-screen">
+            <div className="mx-auto max-w-7xl">
                 <header className="mb-8">
-                    <p className="mb-2 text-xs! font-semibold uppercase tracking-widest text-primary!">
+                    <p className="mb-2 eyebrow">
                         Your account
                     </p>
 

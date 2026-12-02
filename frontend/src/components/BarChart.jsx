@@ -29,7 +29,7 @@ function BarChart({ results }) {
     const difference_rec = Math.abs(salary - rec);
 
     return (
-        <div className="bg-white rounded-xl p-6 border border-border">
+        <div className="bg-white rounded-xl p-4 sm:p-6 border border-border">
             <span className="flex gap-2 items-baseline">
                 <ChartColumnBig className="h-6 w-6 text-text-primary translate-y-1"/>
             <h3 className="mb-1">Income Comparison</h3>
