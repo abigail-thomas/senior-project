@@ -23,7 +23,7 @@ const MAX_MONTHLY_EXPENSE = 999999;
 
 const budgetPresets = [
 	{
-		name: "Low Spendning example",
+		name: "Low Spending example",
 		description: "",
 		percentages: {
 			housing: 25,
@@ -494,7 +494,7 @@ function BudgetPage() {
 								role="dialog"
 								aria-modal="true"
 								aria-labelledby="save-budget-heading"
-								className="w-full max-w-md rounded-xl bg-white p-6"
+								className="w-full max-w-md rounded-xl border border-border bg-white p-6"
 							>
 								<h3 id="save-budget-heading" className="mb-4 text-lg font-semibold text-text-primary">
 									Save Budget

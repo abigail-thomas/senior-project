@@ -104,7 +104,6 @@ button:not(:disabled) {
     cursor: pointer;
 }
 
-/* maybe add a shadow-sm to cards later? or forms or something like that */
 .card {
     @apply bg-white rounded-xl grid grid-flow-row ;
 }

@@ -691,8 +691,8 @@ function CompareCities() {
                 Even your best fit is below budget for your income. Browse for more affordable cities nearby.
             </p>
         ) : best && best.personalScore < 70 ? (
-            <p className="mt-4 flex gap-2 rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning">
-                <TriangleAlert className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <p className="mt-4 flex gap-2 rounded-lg bg-warning/10 px-3 py-2 text-xs text-warning!">
+                <TriangleAlert className="h-4 w-4 shrink-0 " aria-hidden="true" />
                 Your best fit covers the basics, but leaves less room for savings and extras.
             </p>
         ) : null;
@@ -826,7 +826,7 @@ function CompareCities() {
                         {best ? (
                             <>
                                 {/* the best fit, big */}
-                                <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+                                <div className="mt-1 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
                                     <div className="min-w-0">
                                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
                                             <Sparkles className="h-3 w-3" aria-hidden="true" /> Your best fit
