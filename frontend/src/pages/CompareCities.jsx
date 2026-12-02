@@ -270,7 +270,7 @@ function CompareCities() {
                             type="button"
                             onClick={() => removeCity(id)}
                             aria-label={`Remove ${city.location.city}`}
-                            className="-mr-2 -mt-1 shrink-0 cursor-pointer rounded-full p-2 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
+                            className="-mr-2 -mt-1 shrink-0 cursor-pointer rounded-full p-2 text-text-secondary transition duration-200  hover:text-text-primary"
                         >
                             <X className="h-4 w-4" aria-hidden="true" />
                         </button>
