@@ -255,18 +255,9 @@ function CompareCities() {
                 {/* name, area, the score on phones, and x button */}
                 <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                            <h4 className="text-lg font-semibold text-text-primary">
-                                {city.location.city}, {city.location.state}
-                            </h4>
-                            {/* md and up: the best fit pill next to the name */}
-                            {isBest && (
-                                <span className="hidden items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary whitespace-nowrap md:inline-flex">
-                            <Sparkles className="h-3 w-3 "/> Best fit for you
-                                </span>
-                            )}
-                        </div>
-
+                        <h4 className="text-lg font-semibold text-text-primary">
+                            {city.location.city}, {city.location.state}
+                        </h4>
                         {place && <p className="md:min-h-8 text-xs ">{place}</p>}
                     </div>
 
@@ -286,11 +277,18 @@ function CompareCities() {
                     </div>
                 </div>
 
-                {/* md and up: the score and its label below the name */}
+                {/* md and up: the score, with the best fit pill stacked above its label */}
                 {score != null ? (
-                    <div className="hidden items-baseline gap-2 md:flex">
+                    <div className="hidden items-end gap-2 md:flex">
                         <span className={`text-5xl font-bold leading-none ${style.text}`}>{score}</span>
-                        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${style.pill}`}>{style.label}</span>
+                        <div className="flex flex-col items-start gap-1">
+                            {isBest && (
+                                <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary whitespace-nowrap">
+                                    <Sparkles className="h-3 w-3" aria-hidden="true" /> Best fit for you
+                                </span>
+                            )}
+                            <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${style.pill}`}>{style.label}</span>
+                        </div>
                     </div>
                 ) : (
                     <p className="text-sm ">
@@ -328,8 +326,8 @@ function CompareCities() {
                 {/* bottom row: the best fit pill on the left (phones only), the link on the right */}
                 <div className="flex items-center justify-between gap-2">
                     {isBest ? (
-                        <span className="flex gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary whitespace-nowrap md:hidden">
-                            <Sparkles className="h-3 w-3 translate-y-[1.8px]"/> Best fit for you
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary/10 px-2 py-0.5 text-xs font-semibold text-primary whitespace-nowrap md:hidden">
+                            <Sparkles className="h-3 w-3" aria-hidden="true" /> Best fit for you
                         </span>
                     ) : (
                         <span />
@@ -374,7 +372,7 @@ function CompareCities() {
                             type="button"
                             onClick={closeSearch}
                             aria-label="Cancel adding a city"
-                            className="cursor-pointer rounded-full p-1.5 text-text-secondary transition duration-200 hover:bg-bg hover:text-text-primary"
+                            className="cursor-pointer rounded-full p-1.5 text-text-secondary transition duration-200 hover:text-text-primary"
                         >
                             <X className="h-4 w-4" aria-hidden="true" />
                         </button>
