@@ -95,6 +95,7 @@ def get_epi_budget(place, household=default_household):
 
 
 # swap out the epi income for the census income so its more accurate at a city level
+# also fix the rent to scale with household growth
 def adjusted_budget(place, household=default_household):
 
     budget = get_epi_budget(place, household)
@@ -105,6 +106,16 @@ def adjusted_budget(place, household=default_household):
     if budget.total is None or budget.housing is None:
         return None
 
+    # single adult, no kids
+    base = get_epi_budget(place, default_household)
+    if base is None or not base.housing:
+        return None
+    # base.hosuing is 1p0c
+
+    # how much the EPI grows for this household
+    scale = budget.housing / base.housing
+
+
 
     census = CensusCost.objects.filter(
         place=place,
@@ -114,10 +125,10 @@ def adjusted_budget(place, household=default_household):
     if census is not None:
         if census.median_rent is not None:
             # epi figures are annual so change census data to annual
-            annual_rent = census.median_rent * 12
+            annual_rent = census.median_rent * 12 * scale
         elif census.housing_costs is not None:
             # if the place does not have enough rent info, fallback to housing costs
-            annual_rent = census.housing_costs * 12
+            annual_rent = census.housing_costs * 12 * scale
         else:
             return None
     else:
@@ -176,13 +187,24 @@ def breakdown(place, household=default_household):
     budget = get_epi_budget(place, household)
     census = CensusCost.objects.filter(place=place, year=CENSUS_YEAR).first()
 
+
     if budget is None or census is None:
         return None
 
+    # single adult, no kids
+    base = get_epi_budget(place, default_household)
+    if base is None or not base.housing:
+        return None
+        # base.housing is 1p0c
+
+    # how much the EPI grows for this household
+    scale = budget.housing / base.housing
+
+
     if census.median_rent is not None:
-        annual_rent = census.median_rent * 12
+        annual_rent = census.median_rent * 12 * scale
     elif census.housing_costs is not None:
-        annual_rent = census.housing_costs * 12
+        annual_rent = census.housing_costs * 12 * scale
     else:
         annual_rent = None
 
