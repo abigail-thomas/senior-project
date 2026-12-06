@@ -832,7 +832,9 @@ function CompareCities() {
                                     {rentReason}
                                 </ul>
 
-                                {caveat}
+                                <div className="mx-auto flex justify-center">
+                                    {caveat}
+                                </div>
                             </>
                         ) : (
                             <p className="text-xs ">
