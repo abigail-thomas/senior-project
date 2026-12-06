@@ -795,38 +795,7 @@ function CompareCities() {
                     )}
                 </div>
 
-                <div className="mt-6 grid gap-4 lg:grid-cols-2">
-                    {/* left over each month */}
-                    <div className=" rounded-xl border border-border bg-white p-4 sm:p-6">
-                        <span className="flex items-baseline gap-2">
-                            <PiggyBank className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
-                            <h3 className="mb-1">What's Left Over</h3>
-                        </span>
-                        <p className="mb-4 text-xs ">
-                            Your monthly income minus each city's budget.
-                        </p>
-                        {canCompare ? (
-                            <div className="flex flex-col gap-4">
-                                {leftOverBars}
-                            </div>
-                        ) : (
-                            <div className="flex flex-col gap-4">
-                                {/* empty bars in the same shape */}
-                                <div className="flex flex-col gap-1.5">
-                                    <div className="h-4 w-24 rounded bg-bg" />
-                                    <div className="h-3 rounded-full bg-bg" />
-                                </div>
-                                <div className="flex flex-col gap-1.5">
-                                    <div className="h-4 w-20 rounded bg-bg" />
-                                    <div className="h-3 rounded-full bg-bg" />
-                                </div>
-                                <div className="flex flex-col gap-1.5">
-                                    <div className="h-4 w-28 rounded bg-bg" />
-                                    <div className="h-3 rounded-full bg-bg" />
-                                </div>
-                            </div>
-                        )}
-                    </div>
+                <div className="mt-6 grid gap-4 lg:grid-cols-1">
 
                     {/* takeaways: the best fit city, and why */}
                     <div className=" rounded-xl border border-border bg-white p-4 sm:p-6">
@@ -838,14 +807,14 @@ function CompareCities() {
                         {best ? (
                             <>
                                 {/* the best fit, big */}
-                                <div className="mt-1 flex flex-wrap items-end justify-between gap-3 border-b border-border pb-4">
+                                <div className="mt-1 flex flex-wrap items-end justify-between gap-2 border-b border-border pb-2">
                                     <div className="min-w-0">
                                         <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary">
                                             <Sparkles className="h-3 w-3" aria-hidden="true" /> Your best fit
                                         </span>
-                                        <p className="text-2xl font-bold text-text-primary sm:text-3xl">
+                                        <h4 className="font-bold text-text-primary sm:text-3xl">
                                             {best.location.city}, {best.location.state}
-                                        </p>
+                                        </h4>
                                     </div>
                                     <div className="flex items-baseline gap-2">
                                         <span className={`text-4xl font-bold leading-none ${bestStyle.text}`}>{best.personalScore}</span>
