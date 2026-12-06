@@ -25,10 +25,11 @@ function Browse() {
 
     return (
 
-        <div className="mx-auto grid max-w-7xl px-6 py-12">
+        <div className="bg-bg px-6 py-12 min-h-screen">
+        <div className="mx-auto grid max-w-7xl">
             <header className="flex flex-wrap items-end justify-between gap-5">
                 <div>
-                    <p className="text-sm font-semibold uppercase  uppercase tracking-[0.18em]  ">
+                    <p className="uppercase-label">
                         Browse
                     </p>
                     <h1 className="mt-2">Find Your Next City</h1>
@@ -42,9 +43,9 @@ function Browse() {
             </div>
 
             <div className="grid lg:grid-cols-3 grid-cols-1 gap-4">
-                <div className="lg:col-span-2 col-span-1 rounded-xl border border-border bg-white p-6">
+                <div className="lg:col-span-2 col-span-1 rounded-xl border border-border bg-white p-4 sm:p-6">
                 <span className="flex items-baseline gap-2">
-                <MapPinned className="translate-y-1 text-text-primary" />
+                <MapPinned className="h-6 w-6 translate-y-1 text-text-primary" />
                 <h3 className="mb-1">Your Affordability Map</h3>
                 </span>
                     {metroId ? (
@@ -53,7 +54,7 @@ function Browse() {
                             <button
                                 type="button"
                                 onClick={closeMetro}
-                                className="group inline-flex  cursor-pointer items-center gap-1 font-medium text-primary"
+                                className="group inline-flex  cursor-pointer items-center gap-1 font-medium text-primary transition duration-300 ease-in-out hover:text-secondary"
                             >
                                 <MoveLeft className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:-translate-x-1" />
                                 All metros
@@ -78,6 +79,7 @@ function Browse() {
 
                 <TopCitiesNational  metroId={metroId}/>
             </div>
+        </div>
         </div>
     )
 

@@ -23,7 +23,7 @@ const MAX_MONTHLY_EXPENSE = 999999;
 
 const budgetPresets = [
 	{
-		name: "Low Spendning example",
+		name: "Low Spending example",
 		description: "",
 		percentages: {
 			housing: 25,
@@ -360,17 +360,28 @@ function BudgetPage() {
         });
     }
 
-	barStops.push(`var(--color-borders) ${filledPercent}% 100%`);
+	barStops.push(`var(--color-border) ${filledPercent}% 100%`);
     const barBackground = `linear-gradient(to right, ${barStops.join(", ")})`;
 
 	
 
 	return (
 		<main className="min-h-screen bg-bg px-6 py-12 font-gabarito">
-			<section aria-labelledby="custom-budget-heading" className="mx-auto grid max-w-6xl gap-6 md:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
-				<h2 id="custom-budget-heading" className="mb-0 md:col-span-2">Custom Budget</h2>
+			<section aria-labelledby="custom-budget-heading" className="mx-auto grid max-w-7xl gap-6 md:grid-cols-[minmax(0,3fr)_minmax(16rem,1fr)]">
+				<header id="custom-budget-heading" className="mb-0 md:col-span-2">
+						<div>
+							<p className="uppercase-label">
+								Start Saving
+							</p>
+							<h1 className="mt-2">Personalized Budget</h1>
+							<p className="mt-2 ">
+								Get individualized budgeting for your hometown.
+							</p>
+						</div>
 
-				<div className="grid grid-cols-1 gap-6 rounded-xl bg-white p-6 shadow-sm sm:grid-cols-2 sm:p-8">
+				</header>
+
+				<div className="grid grid-cols-1 gap-6 rounded-xl border border-secondary/40 bg-white p-4 sm:grid-cols-2 sm:p-6">
 					<div className="grid gap-3 sm:col-span-2">
 						<button
 							type="button"
@@ -378,7 +389,7 @@ function BudgetPage() {
 								setSaveBudgetError("");
 								setIsSaveDialogOpen(true);
 							}}
-							className="inline-flex items-center justify-center gap-2 justify-self-end rounded-xl border border-secondary/40 px-3 py-2 text-sm text-text-primary hover:border-secondary disabled:opacity-50"
+							className="inline-flex items-center justify-center gap-2 justify-self-end rounded-xl border px-3 py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary disabled:opacity-50"
 						>
 							Save Budget
 						</button>
@@ -396,11 +407,11 @@ function BudgetPage() {
 						<span className="flex items-center gap-2">
 							Yearly Income
 						</span>
-						<input type="number" name="yearlyIncome" value={budget.yearlyIncome} onChange={handleChange} min="0" max="9999999" step="100" placeholder="e.g. 60000" className="w-full max-w-xs border border-secondary/40 p-3 text-left text-primary shadow-sm" />
+						<input type="number" name="yearlyIncome" value={budget.yearlyIncome} onChange={handleChange} min="0" max="9999999" step="100" placeholder="e.g. 60000" className="w-full max-w-xs border border-secondary/40 p-3 text-left text-primary" />
 					</label>
 					<div
 						aria-hidden="true"
-						className="h-6 w-full overflow-hidden rounded-xl border border-secondary/40 shadow-sm sm:col-span-2"
+						className="h-6 w-full overflow-hidden rounded-xl border border-secondary/40 sm:col-span-2"
                         style={{ background: barBackground }}
 					/>
 					{yearlyIncome > 0 && (
@@ -419,10 +430,10 @@ function BudgetPage() {
 					<label className="grid gap-2 text-base font-medium text-text-primary">
 						<span className="flex items-center gap-2">
 							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[0].color }} />
-							Housing
+							Rent/Housing
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("housing")}</span>
 						</span>
-						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[0].color }} />
+						<input type="number" name="housing" value={budget.housing} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[0].color }} />
 					</label>
 
 					{/* <label className="grid gap-2 text-base font-medium text-text-primary">
@@ -431,7 +442,7 @@ function BudgetPage() {
 							Utilities
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("utilities")}</span>
 						</span>
-						<input type="number" name="utilities" value={budget.utilities} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[1].color }} />
+						<input type="number" name="utilities" value={budget.utilities} onChange={handleChange} min="0" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[1].color }} />
 					</label> */}
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -440,7 +451,7 @@ function BudgetPage() {
 							Food & Groceries
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("groceries")}</span>
 						</span>
-						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[2].color }} />
+						<input type="number" name="groceries" value={budget.groceries} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[2].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -449,7 +460,7 @@ function BudgetPage() {
 							Gas & Auto
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("transportation")}</span>
 						</span>
-						<input type="number" name="transportation" value={budget.transportation} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[3].color }} />
+						<input type="number" name="transportation" value={budget.transportation} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[3].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -458,7 +469,7 @@ function BudgetPage() {
 							Healthcare
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("healthcare")}</span>
 						</span>
-						<input type="number" name="healthcare" value={budget.healthcare} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[4].color }} />
+						<input type="number" name="healthcare" value={budget.healthcare} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[4].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -467,16 +478,16 @@ function BudgetPage() {
 							Taxes
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("taxes")}</span>
 						</span>
-						<input type="number" name="taxes" value={budget.taxes} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[6].color }} />
+						<input type="number" name="taxes" value={budget.taxes} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[6].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
 						<span className="flex items-center gap-2">
 							<span aria-hidden="true" className="size-4 rounded-sm" style={{ backgroundColor: expenseCategories[7].color }} />
-							Other necessities
+							Other
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("otherExpenses")}</span>
 						</span>
-						<input type="number" name="otherExpenses" value={budget.otherExpenses} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[7].color }} />
+						<input type="number" name="otherExpenses" value={budget.otherExpenses} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[7].color }} />
 					</label>
 
 					<label className="grid gap-2 text-base font-medium text-text-primary">
@@ -485,7 +496,7 @@ function BudgetPage() {
 							Childcare
 							<span className="ml-auto text-sm font-normal text-text-secondary">{percentageOfIncome("childcare")}</span>
 						</span>
-						<input type="number" name="childcare" value={budget.childcare} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3 shadow-sm" style={{ color: expenseCategories[5].color }} />
+						<input type="number" name="childcare" value={budget.childcare} onChange={handleChange} min="0" max="999999" step="1" placeholder="0.00" className="w-full border border-secondary/40 p-3" style={{ color: expenseCategories[5].color }} />
 					</label>
 
 					{isSaveDialogOpen && (
@@ -494,7 +505,7 @@ function BudgetPage() {
 								role="dialog"
 								aria-modal="true"
 								aria-labelledby="save-budget-heading"
-								className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg"
+								className="w-full max-w-md rounded-xl border border-border bg-white p-4 sm:p-6"
 							>
 								<h3 id="save-budget-heading" className="mb-4 text-lg font-semibold text-text-primary">
 									Save Budget
@@ -516,7 +527,7 @@ function BudgetPage() {
 											maxLength={100}
 											placeholder="e.g. Monthly plan"
 											autoFocus
-											className="w-full border border-secondary/40 p-3 text-base shadow-sm"
+											className="w-full border border-secondary/40 p-3 text-base"
 										/>
 									</label>
 
@@ -530,7 +541,7 @@ function BudgetPage() {
 										<button
 											type="button"
 											onClick={() => setIsSaveDialogOpen(false)}
-											className="rounded-xl border border-secondary/40 px-4 py-2 text-text-primary hover:border-secondary"
+											className="rounded-xl border px-4 py-2 text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary"
 										>
 											Cancel
 										</button>
@@ -538,7 +549,7 @@ function BudgetPage() {
 										<button 
 											type="submit"
 											disabled={savingBudget}
-											className="rounded-xl border border-secondary/40 px-4 py-2 text-text-primary hover:border-secondary"
+											className="rounded-xl border px-4 py-2 text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary"
 										>
 											{savingBudget ? "Saving..." : "Save"}
 										</button>
@@ -550,7 +561,7 @@ function BudgetPage() {
 						</div>
 					)}
 				</div>
-				<aside aria-label="Additional budget information" className="min-h-48 rounded-xl border border-secondary/40 bg-white p-4 shadow-sm" >
+				<aside aria-label="Additional budget information" className="min-h-48 rounded-xl border border-secondary/40 bg-white p-4 sm:p-6" >
 					<h3 className="mb-4 border-b border-secondary/40 pb-3 text-center text-lg font-semibold text-text-primary">
 						Saved budgets
 					</h3>
@@ -578,7 +589,7 @@ function BudgetPage() {
 										<button
 											type="button"
 											onClick={() => setBudget(getPresetBudget(preset, profileSalaryNumber))}
-											className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary transition duration-150 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+											className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 active:scale-[0.98]"
 										>
 											<span className="block font-medium">{preset.name}</span>
 											<span className="mt-1 block text-xs text-text-secondary">{preset.description}</span>
@@ -628,7 +639,7 @@ function BudgetPage() {
 												...saved.budget,
 											});
 										}}
-										className="w-full rounded-lg border border-border p-3 text-left text-sm text-text-primary transition duration-150 ease-in-out hover:border-primary hover:bg-primary/5 hover:shadow-sm active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+										className="w-full rounded-xl border border-border p-3 text-left text-sm text-text-primary transition duration-200 ease-in-out hover:border-primary hover:bg-primary/5 active:scale-[0.98]"
 									>
 										{saved.name}
 									</button>
@@ -641,7 +652,7 @@ function BudgetPage() {
 
 			</section>
 
-			<div className="mx-auto mt-6 max-w-6xl rounded-xl border border-secondary/40 bg-white p-4 shadow-sm">
+			<div className="mx-auto mt-6 max-w-7xl rounded-xl border border-secondary/40 bg-white p-4 sm:p-6">
 					<h3 className="mb-1 text-lg font-semibold text-text-primary">
 						Your saved city
 					</h3>
@@ -683,7 +694,7 @@ function BudgetPage() {
 					)}
 
 					{breakdown && (
-						<div className="mt-4 rounded-xl border border-secondary/40 bg-white p-5">
+						<div className="mt-4 rounded-xl border border-secondary/40 bg-white p-4 sm:p-6">
 							<h3 className="text-lg font-semibold text-text-primary">
 								What it costs to live here
 							</h3>
@@ -704,7 +715,7 @@ function BudgetPage() {
 									<tbody>
 										{/* Each row pairs one monthly benchmark with the matching custom-budget field. */}
 										<tr className="border-b border-secondary/20">
-											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Rent</th>
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Rent/Housing</th>
 											<td className="py-3 px-4 text-text-primary">{rentEstimate == null ? "Unavailable" : `$${rentEstimate.toLocaleString()} / month`}</td>
 											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.housing)}</td>
 											<td className={`py-3 pl-4 text-text-secondary ${costColor(rentEstimateDifference)}`}>{formatMonthlyDifference(rentEstimateDifference)}</td>
@@ -716,7 +727,7 @@ function BudgetPage() {
 											<td className={`py-3 pl-4 text-text-secondary ${costColor(foodEstimateDifference)}`}>{formatMonthlyDifference(foodEstimateDifference)}</td>
 										</tr>
 										<tr className="border-b border-secondary/20">
-											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Transportation</th>
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Gas & Auto</th>
 											<td className="py-3 px-4 text-text-primary">{transportationEstimate == null ? "Unavailable" : `$${transportationEstimate.toLocaleString()} / month`}</td>
 											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.transportation)}</td>
 											<td className={`py-3 pl-4 text-text-secondary ${costColor(transportationEstimateDifference)}`}>{formatMonthlyDifference(transportationEstimateDifference)}</td>
@@ -740,7 +751,7 @@ function BudgetPage() {
 											<td className={`py-3 pl-4 text-text-secondary ${costColor(taxesEstimateDifference)}`}>{formatMonthlyDifference(taxesEstimateDifference)}</td>
 										</tr>
 										<tr>
-											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Other necessities</th>
+											<th scope="row" className="py-3 pr-4 font-medium text-text-primary">Other</th>
 											<td className="py-3 px-4 text-text-primary">{otherNecessitiesEstimate == null ? "Unavailable" : `$${otherNecessitiesEstimate.toLocaleString()} / month`}</td>
 											<td className="py-3 pl-4 text-text-secondary">{formatMonthlyBudget(budget.otherExpenses)}</td>
 											<td className={`py-3 pl-4 text-text-secondary ${costColor(otherNecessitiesEstimateDifference)}`}>{formatMonthlyDifference(otherNecessitiesEstimateDifference)}</td>

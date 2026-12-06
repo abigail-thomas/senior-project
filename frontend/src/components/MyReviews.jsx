@@ -25,7 +25,7 @@ export default function MyReviews() {
     if (!reviews) return <p role="status">Loading your reviews...</p>;
     if (!reviews.length) return (
         <div className="rounded-xl border border-dashed bg-white px-6 py-12 text-center sm:py-16">
-            <MessageSquare className="mx-auto mb-4 text-primary" size={32} aria-hidden="true" />
+            <MessageSquare className="h-8 w-8 mx-auto mb-4 text-primary" aria-hidden="true" />
             <h3 className="text-xl">No reviews yet</h3>
             <p className="mx-auto mt-2 max-w-md text-sm">Post a review.</p>
             <Link to="/" className="btn mt-6 inline-flex">Search for a city</Link>
@@ -48,7 +48,7 @@ export default function MyReviews() {
                                 <>
                                     <span className="inline-flex gap-1" aria-hidden="true">
                                         {Array.from({ length: rating }, (_, index) => (
-                                            <Star key={index} size={16} className="fill-warning text-warning" />
+                                            <Star key={index} className="h-4 w-4 fill-warning text-warning" />
                                         ))}
                                     </span>
                                     {rating} out of 5 stars
@@ -65,7 +65,7 @@ export default function MyReviews() {
                 </div>
                 <div className="flex justify-end p-4 pt-0">
                     <Link to={`/city/${encodeURIComponent(city.place_ID)}?tab=reviews`}
-                        className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm hover:cursor-pointer">
+                        className="group flex items-center gap-2 border rounded-xl text-text-primary px-4 py-2 text-sm">
                         View details
                         <MoveRight aria-hidden="true" className="w-4 h-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                     </Link>

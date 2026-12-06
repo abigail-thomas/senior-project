@@ -4,7 +4,7 @@ import { Component } from "lucide-react";
 function Footer() {
     return (
         <footer className="bg-white border-t border-border py-4  ">
-            <div className="mx-auto max-w-6xl flex flex-col justify-between  items-center  text-center gap-6 px-6 py-3
+            <div className="mx-auto max-w-7xl flex flex-col justify-between  items-center  text-center gap-6 px-6 py-3
             sm:flex-row sm:justify-between sm:text-left">
 
                 <a href="/" className="flex items-center gap-2 text-xs">

@@ -50,7 +50,7 @@ function AuthPage({ setIsAuthenticated, setDisplayName }) {
                     Sign in to continue exploring affordable places to live.
                 </p>
 
-                {error && <p role="alert" className="mb-4 text-sm text-[#EF4444]">{error}</p>}
+                {error && <p role="alert" className="mb-4 text-sm text-danger">{error}</p>}
 
                 <form onSubmit={handleSubmit} className="grid gap-6">
                     <label className="grid gap-2 text-sm font-medium text-text">
@@ -85,7 +85,7 @@ function AuthPage({ setIsAuthenticated, setDisplayName }) {
 
                 <a
                     href="/signup"
-                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors hover:text-accent2 focus:outline-none"
+                    className="mt-6 block text-center text-sm font-medium text-primary underline decoration-accent2/40 underline-offset-4 transition-colors duration-200 hover:text-accent2 focus:outline-none"
                 >Don't have an account? Sign up here</a>
                 
             </section>

@@ -2,7 +2,8 @@ import os
 import requests
 from django.shortcuts import render
 from django.http import JsonResponse
-from .models import City, CensusCost, MetroCost, CountyCost, PlaceHeatMaps, city_average_rating
+from django.db.models import Avg
+from .models import City, CensusCost, MetroCost, CountyCost, PlaceHeatMaps
 # Create your views here.
 from dotenv import load_dotenv
 
@@ -148,6 +149,7 @@ def cost_of_living(request):
                 "place_ID": place.place_ID,
                 "name": place.name,
                 "state": place.state,
+                "average_rating": place.reviews.aggregate(average_rating=Avg("rating"))["average_rating"],
             },
             "bea": {
                 "all_items": metro_cost.all_items,
@@ -182,11 +184,11 @@ def cost_of_living(request):
 # in order of population alphabetically
 def cities(request):
     # filter out records where place_ID is null
-    queries = (
-        City.objects.filter(place_ID__isnull=False)
-        .annotate(average_rating=city_average_rating("pk"))
-        .order_by("-census_costs__population", "name")
-        .values("id", "name", "state", "place_ID", "average_rating")
+    queries = City.objects.filter(place_ID__isnull=False).order_by("-census_costs__population", "name").values(
+        "id",
+        "name",
+        "state",
+        "place_ID",
     )
     return JsonResponse(list(queries), safe=False)
 

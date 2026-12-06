@@ -49,12 +49,12 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                         trigger.current.focus();
                         setOpen(!open);
                     }}
-                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl bg-white px-2 text-text-primary shadow-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-secondary disabled:cursor-not-allowed disabled:opacity-50">
+                    className="flex min-h-[38px] cursor-pointer items-center gap-1 rounded-xl border bg-white px-2 text-text-primary transition-colors duration-200 hover:bg-bg disabled:cursor-not-allowed disabled:opacity-50">
                     <span className="grid text-left">
                         <span aria-hidden="true" className="invisible col-start-1 row-start-1">{widestLabel}</span>
                         <span id={`${id}-value`} className="col-start-1 row-start-1">{selected.label}</span>
                     </span>
-                    <ChevronDown size={14} aria-hidden="true" />
+                    <ChevronDown className="h-4 w-4" aria-hidden="true" />
                 </button>
                 {expanded && (
                     <ul id={`${id}-options`} aria-labelledby={`${id}-label`}
@@ -67,7 +67,7 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
                                         closeAndFocus();
                                         onChange(option.value);
                                     }}
-                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary hover:bg-gray-100 focus-visible:bg-gray-100 focus-visible:outline-none aria-pressed:bg-gray-100">
+                                    className="block w-full cursor-pointer px-2 py-2 text-left text-text-primary transition-colors duration-200 hover:bg-bg focus-visible:bg-bg aria-pressed:bg-bg">
                                     {option.label}
                                 </button>
                             </li>
@@ -82,14 +82,13 @@ function ReviewDropdown({ label, value, options, onChange, disabled }) {
 function Stars({ rating }) {
     return (
         <span
-            className="inline-flex gap-1 text-amber-500"
+            className="inline-flex gap-1 text-warning"
             role="img"
             aria-label={`${rating} out of 5 stars`}
         >
             {[1, 2, 3, 4, 5].map(n => (
-                <Star
+                <Star className="h-5 w-5"
                     key={n}
-                    size={18}
                     fill={n <= rating ? "currentColor" : "none"}
                     aria-hidden="true"
                 />
@@ -98,7 +97,7 @@ function Stars({ rating }) {
     );
 }
 
-export default function ReviewsTab({ placeId, cityName }) {
+export default function ReviewsTab({ placeId, cityName, onAverageRatingChange }) {
     const [data, setData] = useState({
         results: [],
         count: 0,
@@ -137,6 +136,7 @@ export default function ReviewsTab({ placeId, cityName }) {
 
                 if (!controller.signal.aborted) {
                     setData(result);
+                    onAverageRatingChange(placeId, result.average_rating);
                     setPage(result.page);
                 }
             } catch (e) {
@@ -152,7 +152,7 @@ export default function ReviewsTab({ placeId, cityName }) {
 
         load();
         return () => controller.abort();
-    }, [placeId, page, version, token, sort, ratingFilter]);
+    }, [placeId, page, version, token, sort, ratingFilter, onAverageRatingChange]);
 
     async function submit(event) {
         event.preventDefault();
@@ -232,10 +232,10 @@ export default function ReviewsTab({ placeId, cityName }) {
                 />
             )}
 
-            <div className="rounded-2xl border border-border bg-white p-6 sm:p-8">
+            <div className="rounded-xl border border-border bg-white p-4 sm:p-6">
                 <div className="flex flex-wrap items-center gap-3">
                     <MessageSquare
-                        className="text-text-primary"
+                        className="h-6 w-6 text-text-primary"
                         aria-hidden="true"
                     />
                     <h2 className="text-2xl!">Life in {cityName}</h2>
@@ -243,8 +243,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                     {!loading && (
                         <span className="inline-flex items-center gap-2 rounded-full bg-bg px-3 py-2 text-sm">
                             <Star
-                                size={18}
-                                className="text-amber-500"
+                                className="h-4 w-4 text-warning"
                                 fill="currentColor"
                                 aria-hidden="true"
                             />
@@ -283,7 +282,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                                 {[1, 2, 3, 4, 5].map(n => (
                                     <label
                                         key={n}
-                                        className="cursor-pointer rounded-lg p-1 hover:bg-bg focus-within:outline-2 focus-within:outline-primary"
+                                        className="cursor-pointer rounded-lg p-1 hover:bg-bg"
                                     >
                                         <input
                                             type="radio"
@@ -298,8 +297,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                                             }`}
                                         />
                                         <Star
-                                            size={28}
-                                            className="text-amber-500"
+                                            className="h-7 w-7 text-warning"
                                             fill={
                                                 n <= rating
                                                     ? "currentColor"
@@ -334,7 +332,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                             rows={5}
                             disabled={pending}
                             placeholder="What should someone know before moving here?"
-                            className="w-full resize-y rounded-xl border border-border bg-bg p-4 focus:outline-2 focus:outline-primary"
+                            className="w-full resize-y rounded-xl border border-border bg-bg p-4"
                         />
 
                         <div className="flex items-center justify-between gap-4">
@@ -356,7 +354,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                     <p className="mt-5 rounded-xl bg-bg p-4">
                         <Link
                             to="/auth"
-                            className="font-medium text-primary underline"
+                            className="font-medium text-primary underline transition duration-300 ease-in-out hover:text-secondary"
                         >
                             Sign in
                         </Link>{" "}
@@ -375,7 +373,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                     <button
                         type="button"
                         onClick={() => setVersion(v => v + 1)}
-                        className="underline cursor-pointer"
+                        className="underline cursor-pointer transition-opacity duration-300 ease-in-out hover:opacity-80"
                     >
                         Refresh reviews
                     </button>
@@ -416,7 +414,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                     <p role="status">Loading reviews...</p>
                 ) : error && !data.results.length ? null : (
                     data.results.length === 0 ? (
-                        <p className="rounded-2xl border border-border bg-white p-8 text-text-secondary">
+                        <p className="rounded-xl border border-border bg-white p-4 sm:p-6 text-text-secondary">
                             {ratingFilter
                                 ? "No reviews match this rating."
                                 : `No reviews yet. Be the first to share your experience in ${cityName}.`}
@@ -425,7 +423,7 @@ export default function ReviewsTab({ placeId, cityName }) {
                         data.results.map(review => (
                             <article
                                 key={review.id}
-                                className="rounded-2xl border border-border bg-white p-6"
+                                className="rounded-xl border border-border bg-white p-4 sm:p-6"
                             >
                                 <div className="flex items-start justify-between gap-4">
                                     <div>
@@ -456,10 +454,9 @@ export default function ReviewsTab({ placeId, cityName }) {
                                                 setReviewToDelete(review);
                                             }}
                                             aria-label="Delete your review"
-                                            className="flex items-center gap-1 text-sm text-danger! cursor-pointer disabled:opacity-50"
+                                            className="flex items-center gap-1 text-sm text-danger! cursor-pointer transition-opacity duration-300 ease-in-out hover:opacity-80 disabled:opacity-50"
                                         >
-                                            <Trash2
-                                                size={16}
+                                            <Trash2 className="h-4 w-4"
                                                 aria-hidden="true"
                                             />
                                             Delete

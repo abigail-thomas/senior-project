@@ -1,4 +1,3 @@
-import CitySearchResult from "../components/CitySearchResult";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
@@ -55,6 +54,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
     const [childcareSpend, setChildcareSpend] = useState("");
     const [otherSpend, setOtherSpend] = useState("");
 
+    const [validatingAccount, setValidatingAccount] = useState(false);
     const [error, setError] = useState("");
     const [citiesError, setCitiesError] = useState("");
     const navigate = useNavigate();
@@ -92,23 +92,59 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
         })
         .slice(0, 10);
 
+    const account = {
+        first_name: firstName.trim(),
+        last_name: lastName.trim(),
+        username: username.trim(),
+        email: email.trim(),
+        password,
+    };
+
     // Move to the next step
-    function handleNext(event) {
+    async function handleNext(event) {
         event.preventDefault();
         setError("");
 
-        // Step 1 validation
         if (step === 1) {
+            if (validatingAccount) return;
+
+            if (!account.first_name || !account.last_name || !account.username || !account.email) {
+                setError("Please fill in all account fields.");
+                return;
+            }
+
             if (password !== confirmPassword) {
                 setError("Passwords do not match.");
                 return;
             }
 
-            const passwordError = getPasswordError(password, username);
+            const passwordError = getPasswordError(password, account.username);
 
             if (passwordError) {
                 setError(passwordError);
                 return;
+            }
+
+            setValidatingAccount(true);
+            try {
+                const response = await fetch(`${API_BASE_URL}/api/accounts/register/?validate_account=1`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(account),
+                });
+
+                if (response.status !== 204) {
+                    const data = await response.json();
+                    const details = Array.isArray(data.details) ? ` ${data.details.join(" ")}` : "";
+                    setError(data.error ? `${data.error}${details}` : "Could not validate your account details.");
+                    return;
+                }
+            } catch (e) {
+                console.error(e);
+                setError("Could not connect to the backend server.");
+                return;
+            } finally {
+                setValidatingAccount(false);
             }
         }
 
@@ -164,11 +200,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify({
-                        first_name: firstName.trim(),
-                        last_name: lastName.trim(),
-                        username,
-                        email,
-                        password,
+                        ...account,
                         city_id: selectedCity.id,
                         salary,
                         adults,
@@ -191,6 +223,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                     ? `${data.error} ${data.details.join(" ")}`
                     : data.error || "Registration failed.";
 
+                if (data.step === "account") setStep(1);
                 setError(message);
                 return;
             }
@@ -216,18 +249,20 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
     return (
         <main className="min-h-screen bg-bg px-4 py-8 font-gabarito sm:px-6 sm:py-16">
-            <section className="mx-auto max-w-2xl rounded-3xl bg-white p-4 shadow-sm sm:p-10">
+            <section className="mx-auto max-w-2xl rounded-xl bg-white p-4 shadow-sm sm:p-10">
 
                 {/* Stepper */}
-                <ul className="mb-10 flex flex-row gap-x-1 min-[600px]:gap-x-2">
+                <ul className="mb-10 flex flex-row gap-x-2">
                     {steps.map((s) => (
                         <li
                             key={s.number}
-                            className="group flex min-w-0 basis-0 flex-1 items-center gap-1 min-[600px]:gap-2"
+                            className={`group ${
+                                step === s.number ? "flex" : "hidden sm:flex"
+                            } shrink basis-0 flex-1 items-center gap-2`}
                         >
-                            <div className="inline-flex min-w-0 min-h-6 items-center justify-center align-middle text-[10px] min-[600px]:min-h-7 min-[600px]:text-xs">
+                            <div className="inline-flex shrink-0 min-h-7 items-center justify-center align-middle text-xs">
                                 <span
-                                    className={`flex size-6 shrink-0 items-center justify-center rounded-full font-medium min-[600px]:size-7 ${
+                                    className={`flex size-7 shrink-0 items-center justify-center rounded-full font-medium ${
                                         step >= s.number
                                             ? "bg-primary text-white"
                                             : "bg-bg text-text-secondary"
@@ -236,7 +271,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                     {s.number}
                                 </span>
 
-                                    <span className="ms-1 block min-w-0 text-[10px] leading-tight font-medium text-text-primary min-[600px]:ms-2 min-[600px]:text-sm">
+                                    <span className="ms-2 block text-sm font-medium text-text-primary">
                                     {s.label}
                                 </span>
                             </div>
@@ -291,14 +326,14 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                 {/* General Error */}
                 {error && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm text-danger">
+                    <p role="alert" className="mb-6 rounded-lg bg-red-50 p-3 text-sm text-danger">
                         {error}
                     </p>
                 )}
 
                 {/* City Loading Error */}
                 {citiesError && step === 2 && (
-                    <p className="mb-6 rounded-xl bg-red-50 p-3 text-sm text-danger">
+                    <p className="mb-6 rounded-lg bg-red-50 p-3 text-sm text-danger">
                         {citiesError}
                     </p>
                 )}
@@ -310,7 +345,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                     {/* ================= STEP 1 ================= */}
                     {step === 1 && (
-                        <>
+                        <fieldset disabled={validatingAccount} className="grid min-w-0 gap-6">
                             <div className="grid gap-6 sm:grid-cols-2">
                                 <label className="grid gap-2 text-sm font-medium text-text-primary">
                                     First name
@@ -321,7 +356,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="First Name"
                                         autoComplete="given-name"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
                                     />
                                 </label>
 
@@ -334,7 +369,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Last Name"
                                         autoComplete="family-name"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
                                     />
                                 </label>
                             </div>
@@ -350,7 +385,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Enter your username"
                                         autoComplete="username"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
                                     />
                                 </label>
 
@@ -364,7 +399,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                         placeholder="Enter your email"
                                         autoComplete="email"
                                         required
-                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
+                                        className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
                                     />
                                 </label>
                             </div>
@@ -381,7 +416,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             placeholder="Create a password"
                                             autoComplete="new-password"
                                             required
-                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
                                         />
 
                                         <button
@@ -409,7 +444,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             placeholder="Re-enter your password"
                                             autoComplete="new-password"
                                             required
-                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base focus:border-primary focus:ring-2 focus:ring-primary/15"
+                                            className="w-full min-w-0 rounded-xl border border-border bg-bg p-3 pr-12 text-base text-text-primary placeholder:text-text-secondary focus:border-primary focus:ring-2 focus:ring-primary/15"
                                         />
 
                                         <button
@@ -433,10 +468,10 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
 
                             <div className="mt-2 flex justify-center sm:justify-end">
                                 <button type="submit" className="btn w-[95%] sm:w-32">
-                                    Continue
+                                    {validatingAccount ? "Checking…" : "Continue"}
                                 </button>
                             </div>
-                        </>
+                        </fieldset>
                     )}
 
                     {/* ================= STEP 2 ================= */}
@@ -456,7 +491,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             }}
                                             placeholder="Enter your city"
                                             required
-                                            className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base"
+                                            className="w-full rounded-xl border border-border bg-bg p-3 text-base text-text-primary placeholder:text-text-secondary"
                                         />
 
                                         {/* City search results */}
@@ -473,7 +508,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                                             }}
                                                             className="block w-full cursor-pointer px-4 py-3 text-left text-base text-text-primary hover:bg-bg"
                                                         >
-                                                            <CitySearchResult city={city} />
+                                                            {city.name}, {city.state}
                                                         </button>
                                                     ))
                                                 ) : (
@@ -501,7 +536,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                             placeholder="60000"
                                             min="0"
                                             required
-                                            className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary placeholder:text-text-secondary placeholder:text-xs min-[600px]:placeholder:text-base [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                                            className="w-full appearance-none rounded-xl border border-border bg-bg p-3 pl-8 text-base text-text-primary placeholder:text-text-secondary [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                                         />
                                     </div>
                                 </label>
@@ -520,7 +555,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                                 key={n}
                                                 type="button"
                                                 onClick={() => setAdults(n)}
-                                                className={`h-11 flex-1 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-400 ${
+                                                className={`h-11 flex-1 rounded-xl border text-base font-medium cursor-pointer transition ease-in-out duration-200 ${
                                                     adults === n
                                                         ? "bg-secondary text-white"
                                                         : " bg-primary text-white  hover:bg-secondary"
@@ -543,7 +578,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                                 key={n}
                                                 type="button"
                                                 onClick={() => setChildren(n)}
-                                                className={`h-11 flex-1 rounded-xl  text-base font-medium cursor-pointer transition ease-in-out duration-300 ${
+                                                className={`h-11 flex-1 rounded-xl  text-base font-medium cursor-pointer transition ease-in-out duration-200 ${
                                                     children === n
                                                         ? "bg-secondary text-white"
                                                         : " bg-primary text-white  hover:bg-secondary"
@@ -560,7 +595,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition duration-200 hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
@@ -624,7 +659,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={handleBack}
-                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition duration-200 hover:bg-bg sm:w-32"
                                 >
                                     Back
                                 </button>
@@ -632,7 +667,7 @@ function SignUpPage({ setIsAuthenticated, setDisplayName }) {
                                 <button
                                     type="button"
                                     onClick={(event) => handleSubmit(event, true)}
-                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition hover:bg-bg sm:w-32"
+                                    className="w-[95%] cursor-pointer rounded-xl border border-border px-4 py-2 text-base font-medium text-text-secondary transition duration-200 hover:bg-bg sm:w-32"
                                 >
                                     Skip for now
                                 </button>

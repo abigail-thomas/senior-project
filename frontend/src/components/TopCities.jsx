@@ -3,8 +3,11 @@ import { useEffect, useState } from "react";
 import {Trophy, ExternalLink, MoveRight, ChartColumnBig, MessageCircleWarning  } from "lucide-react";
 import {Link, useNavigate} from "react-router-dom";
 import EmptyState from "./EmptyState.jsx";
+import { API_BASE_URL } from "../utils/api.js";
 
-const MAP_URL = "http://localhost:8000/api/map/city/";
+const MAP_URL = `${API_BASE_URL}/api/map/city/`;
+
+
 
 
 
@@ -58,9 +61,9 @@ function TopCities( {placeId} ) {
 
 
     return (
-        <div className="bg-white rounded-xl border-border border p-6 flex-1 flex flex-col">
+        <div className="bg-white rounded-xl border-border border p-4 sm:p-6 flex-1 flex flex-col">
             <span className="flex items-baseline gap-2">
-                <Trophy className="translate-y-1 text-text-primary" />
+                <Trophy className="h-6 w-6 translate-y-1 text-text-primary" />
                 <h3 className="mb-2">Nearby Cities for You</h3>
             </span>
 
@@ -81,7 +84,7 @@ function TopCities( {placeId} ) {
 
 
                     <Link to={`/city/${data.top_cities[0].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">1. {data.top_cities[0].name}
                             </span>
@@ -95,12 +98,12 @@ function TopCities( {placeId} ) {
                                     data.top_cities[0].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[0].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
                     <Link to={`/city/${data.top_cities[1].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">2. {data.top_cities[1].name}
                             </span>
@@ -114,12 +117,12 @@ function TopCities( {placeId} ) {
                                     data.top_cities[1].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[1].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
                     <Link to={`/city/${data.top_cities[2].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">3. {data.top_cities[2].name}
                             </span>
@@ -133,12 +136,12 @@ function TopCities( {placeId} ) {
                                     data.top_cities[2].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[2].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
                     <Link to={`/city/${data.top_cities[3].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">4. {data.top_cities[3].name}
                             </span>
@@ -152,12 +155,12 @@ function TopCities( {placeId} ) {
                                     data.top_cities[3].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[3].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 
                     <Link to={`/city/${data.top_cities[4].place_ID}`}
-                          className="group flex items-center justify-between gap-3  py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3  py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">5. {data.top_cities[4].name}
                             </span>
@@ -171,7 +174,7 @@ function TopCities( {placeId} ) {
                                     data.top_cities[4].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{data.top_cities[4].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
 

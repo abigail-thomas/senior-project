@@ -63,17 +63,17 @@ function HometownCompare({ results }) {
                     <div className="flex flex-col gap-2 pb-4 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
                         <div className="min-w-0">
                     <span className="flex items-baseline gap-2">
-                        <ArrowLeftRight className="shrink-0 translate-y-1 text-text-primary" />
+                        <ArrowLeftRight className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                         <h3 className="mb-1">{results.location.city} vs {hometown.name}</h3>
                     </span>
                             <p className="text-xs text-text-secondary">
-                                Monthly costs comparison for same household size
+                                Monthly costs comparison for same household size.
                             </p>
                         </div>
 
                         <Link
                             to="/compare"
-                            className="group inline-flex shrink-0 items-center gap-1 self-start text-sm font-medium text-primary whitespace-nowrap sm:mt-1"
+                            className="group inline-flex shrink-0 items-center gap-1 self-start text-sm font-medium text-primary transition duration-300 ease-in-out hover:text-secondary whitespace-nowrap sm:mt-1"
                         >
                             Compare Other Cities
                             <MoveRight className="h-4 w-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
@@ -142,7 +142,7 @@ function HometownCompare({ results }) {
             {!results || !here && (
                 <>
                     <span className="flex items-baseline gap-2">
-                        <ArrowLeftRight className="shrink-0 translate-y-1 text-text-primary" />
+                        <ArrowLeftRight className="h-6 w-6 shrink-0 translate-y-1 text-text-primary" />
                         <h3 className="mb-1">Comparison Breakdown</h3>
                     </span>
                     <EmptyState

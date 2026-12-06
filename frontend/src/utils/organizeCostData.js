@@ -8,6 +8,7 @@ function organizeCostData(data) {
             placeId: data.place.place_ID,
             metroId: data.metro.metro_ID,
             population: data.census.population,
+            averageRating: data.place.average_rating ?? null,
         },
 
         housing: {

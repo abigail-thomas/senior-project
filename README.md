@@ -1,4 +1,4 @@
-## Cost of Living
+## Cost Hunter
 **CSC 4899 Senior Project**
 
 **_Authors: Abigail Thomas, Peter Woodard, Trevor Davis_**
@@ -22,7 +22,7 @@ lifestyle preferences, and financial goals.
 ### Frontend
 - React
 - Vite
-- Tailwind
+- Tailwind and Lucide Icons
 - Preline UI open-source Components
 - Utilized 'react-loading-indicators' for loading component
 - Leaflet + react-leaflet for affordability heat map
@@ -31,22 +31,28 @@ lifestyle preferences, and financial goals.
 ### Backend
 - Django
 - Authentication
-- GeoPandas (retained for future map rendering; 
-no longer used to link places to metros)
+- TIGER Shapes through mapshaper for Map Building
 
 ### Database
 - SQLite
 
-### Data Sources
-- **U.S. Census ACS 5-Year Estimates (2020–2024)** - median gross rent, median household income, median monthly housing costs, median home value, rent as a percent of income, and total population. The 5-year release is used instead of the 1-year release because 1-year estimates are only published for areas with 65,000+ population, which excludes the majority of U.S. places. The 5-year release covers every place.
-- **BEA Regional Price Parities** (`Regional` / `MARPP`, 2024) - price level index by metro area, where 100 = U.S. national average. Published for metropolitan statistical areas only.
-- **Census Gazetteer files (2024)** — place and CBSA identifiers, names, and coordinates.
-- **EPI Family Budget Calculator (2026 edition, 2025 dollars)** - annual county-level budgets for housing, food, transportation, healthcare, childcare, other necessities, and taxes, across ten household types (one or two adults with zero to four children). EPI publishes no city-level data, so each place is joined to its county.
-- **Geocorr (Missouri Census Data Center)** - place-to-CBSA and place-to-county crosswalks with population allocation factors, used to link each place to its metro area and county.
-- **Census TIGER/Line shapefiles (2024)** - geographic boundaries, retained for future map rendering.
-- **OpenStreetMap** - background map tiles, © OpenStreetMap contributors.
+## Data Sources
+- **U.S. Census Bureau, American Community Survey 5-Year Estimates (2020–2024)** - median gross rent, median household income, median monthly housing costs, median home value, rent as a percent of income, and total population. The 5-year release is used instead of the 1-year release because 1-year estimates are only published for areas with 65,000+ population, which excludes the majority of U.S. places. The 5-year release covers every place.
+- **U.S. Bureau of Economic Analysis, Regional Price Parities (`MARPP`, 2024)** - price level index by metro area, where 100 = U.S. national average. Published for metropolitan statistical areas only.
+- **U.S. Census Bureau, Gazetteer Files (2024)** - place and CBSA identifiers, names, and coordinates.
+- **Economic Policy Institute, Family Budget Calculator (2026 edition, 2025 dollars)** - annual county-level budgets for housing, food, transportation, healthcare, childcare, other necessities, and taxes, across ten household types (one or two adults with zero to four children). EPI publishes no city-level data, so each place is joined to its county.
+- **Missouri Census Data Center, Geocorr** - place-to-CBSA and place-to-county crosswalks with population allocation factors, used to link each place to its metro area and county.
+- **U.S. Census Bureau, TIGER/Line Shapefiles (2024)** - city and metro area boundaries, simplified with mapshaper and drawn on the affordability heat maps.
+- **OpenStreetMap** - background map tiles.
 
-### Geographic scope
+### Credits
+This product uses the Census Bureau Data API but is not endorsed or certified by the Census Bureau.
+
+Map data © OpenStreetMap contributors, available under the Open Database License. Tiles come from the OpenStreetMap tile server, which is suitable for development and demos but not high-traffic production use.
+
+Open-source libraries and assets: Leaflet (BSD-2-Clause), Lucide icons (ISC), Preline UI (MIT), Gabarito font (SIL Open Font License), react-loading-indicators.
+
+## Geographic scope
 U.S. states and the District of Columbia. 
 Puerto Rico and the Island Areas are excluded, 
 though the ACS does cover Puerto Rico 
@@ -57,7 +63,6 @@ Future features may include:
 1. "Vacation/Travel" mode for trip planning
 2. Adding friends for group goals and affordability with roommate
 3. Gamification such as streaks and awards
-4. National overview map showing every metro area's average score
 
 ## Requirements
 - Python 3.12 or newer (Django 6.1)

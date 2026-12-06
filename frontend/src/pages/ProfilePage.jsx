@@ -1,4 +1,3 @@
-import CitySearchResult from "../components/CitySearchResult";
 import { useEffect, useState } from "react";
 import {
     UserRound,
@@ -12,17 +11,22 @@ import MoneyInput from "../components/MoneyInput.jsx";
 import { API_BASE_URL } from "../utils/api.js";
 
 const spendingFields = [
-    ["housing_spend", "Housing", "e.g. 1500"],
-    ["utilities_spend", "Utilities", "e.g. 200"],
-    ["food_spend", "Food", "e.g. 500"],
-    ["transportation_spend", "Transportation", "e.g. 300"],
-    ["healthcare_spend", "Healthcare", "e.g. 200"],
-    ["childcare_spend", "Childcare", "e.g. 0"],
-    ["other_spend", "Other", "e.g. 250"],
+    ["housing_spend", "Rent/Housing", "1200"],
+    ["utilities_spend", "Utilities", "200"],
+    ["food_spend", "Food & Groceries", "600"],
+    ["transportation_spend", "Gas & Auto", "450"],
+    ["healthcare_spend", "Healthcare", "400"],
+    ["childcare_spend", "Childcare", "1200"],
+    ["other_spend", "Other", "400"],
 ];
-const cardClass = "rounded-xl border border-border bg-white p-6";
-const labelClass = "grid gap-2 text-sm font-medium text-text-primary";
-const inputClass = "min-h-11 w-full rounded-xl border border-border bg-bg p-3 text-text-primary";
+
+const inputClass =
+    "w-full min-w-0 rounded-xl border bg-bg px-3 py-2.5 text-base text-text-primary ";
+
+const labelClass =
+    "grid min-w-0 gap-2 text-sm font-medium text-text-primary";
+
+const cardClass = "rounded-xl border bg-white p-4 sm:p-6";
 
 function ProfilePage({ setDisplayName }) {
     const [form, setForm] = useState({
@@ -348,10 +352,10 @@ function ProfilePage({ setDisplayName }) {
         (form.first_name[0] || "") + (form.last_name[0] || "");
 
     return (
-        <main className="bg-bg px-4 py-8 sm:px-6 sm:py-12 min-h-screen">
-            <div className="mx-auto max-w-5xl">
+        <main className="bg-bg px-6 py-12 min-h-screen">
+            <div className="mx-auto max-w-7xl">
                 <header className="mb-8">
-                    <p className="mb-2 text-xs! font-semibold uppercase tracking-widest text-primary!">
+                    <p className="mb-2 uppercase-label">
                         Your account
                     </p>
 
@@ -395,7 +399,7 @@ function ProfilePage({ setDisplayName }) {
                         {/* Summary */}
                         <aside className={cardClass}>
                             <div className="flex items-center gap-4">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/15 text-md font-light text-secondary">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary/15 font-light text-secondary">
                                     {initials}
                                 </div>
 
@@ -519,7 +523,7 @@ function ProfilePage({ setDisplayName }) {
                                             />
 
                                             {query && !selectedCity && (
-                                                <div className="absolute top-full z-50 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border bg-card shadow-lg">
+                                                <div className="absolute top-full z-20 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border bg-white shadow-lg">
                                                     {filteredCities.length > 0 ? (
                                                         filteredCities.map(city => (
                                                             <button
@@ -531,9 +535,9 @@ function ProfilePage({ setDisplayName }) {
                                                                         `${city.name}, ${city.state}`
                                                                     );
                                                                 }}
-                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary hover:bg-bg "
+                                                                className="block w-full cursor-pointer px-4 py-3 text-left text-sm text-text-primary transition-colors duration-200 hover:bg-bg"
                                                             >
-                                                                <CitySearchResult city={city} />
+                                                                {city.name}, {city.state}
                                                             </button>
                                                         ))
                                                     ) : (
@@ -603,10 +607,10 @@ function ProfilePage({ setDisplayName }) {
                                                         onClick={() =>
                                                             updateField(name, number)
                                                         }
-                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition  ${
+                                                        className={`h-11 w-10 cursor-pointer rounded-xl border text-sm font-medium transition duration-200  ${
                                                             form[name] === number
                                                                 ? "border-primary bg-primary text-white"
-                                                                : "bg-card text-text-primary hover:border-primary hover:bg-primary/5"
+                                                                : "bg-white text-text-primary hover:border-primary hover:bg-primary/5"
                                                         }`}
                                                     >
                                                         {number}
@@ -709,12 +713,12 @@ function ProfilePage({ setDisplayName }) {
                                     setShowPasswords(value => !value)
                                 }
                                 aria-pressed={showPasswords}
-                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary "
+                                className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg text-sm text-primary transition duration-300 ease-in-out hover:text-secondary"
                             >
                                 {showPasswords ? (
-                                    <EyeOff size={17} aria-hidden="true" />
+                                    <EyeOff className="h-4 w-4" aria-hidden="true" />
                                 ) : (
-                                    <Eye size={17} aria-hidden="true" />
+                                    <Eye className="h-4 w-4" aria-hidden="true" />
                                 )}
                                 {showPasswords
                                     ? "Hide passwords"

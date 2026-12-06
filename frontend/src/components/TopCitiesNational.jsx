@@ -121,9 +121,9 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
 
     return (
 
-    <div className="bg-white rounded-xl border-border border p-6 flex-1 flex flex-col">
+    <div className="bg-white rounded-xl border-border border p-4 sm:p-6 flex-1 flex flex-col">
             <span className="flex items-baseline gap-2">
-                <BuildingComplexPlus className="translate-y-1 text-text-primary" />
+                <BuildingComplexPlus className="h-6 w-6 translate-y-1 text-text-primary" />
                 <h3 className="mb-1">Affordable Cities for You</h3>
             </span>
 
@@ -162,7 +162,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                         style={{ "--fill": `${(popStep / (POP_SLIDER.length - 1)) * 100}%` }}
                     />
 
-                    <div className="flex justify-between text-[10px] text-text-secondary">
+                    <div className="flex justify-between text-tiny text-text-secondary">
                         <span>Any</span>
                         <span>10k</span>
                         <span>25k</span>
@@ -195,7 +195,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 {/* row 1 */}
                 {topTen[0] && (
                     <Link to={`/city/${topTen[0].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">1. {topTen[0].name}
                             </span>
@@ -209,7 +209,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[0].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[0].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -217,7 +217,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 {/* row 2 */}
                 {topTen[1] && (
                     <Link to={`/city/${topTen[1].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">2. {topTen[1].name}</span>
                             <span className="block text-xs text-text-secondary">
@@ -231,7 +231,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[1].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[1].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -240,7 +240,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 {/* row 3 */}
                 {topTen[2] && (
                     <Link to={`/city/${topTen[2].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">3. {topTen[2].name}
                             </span>
@@ -255,7 +255,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[2].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[2].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -263,7 +263,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 {/* row 4 */}
                 {topTen[3] && (
                     <Link to={`/city/${topTen[3].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">4. {topTen[3].name}
                             </span>
@@ -278,7 +278,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[3].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[3].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -286,7 +286,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                 {/* row 5 -- maybe just gonna do top 5... */}
                 {topTen[4] && (
                     <Link to={`/city/${topTen[4].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                         <span className="min-w-0">
                             <span className="block truncate">5. {topTen[4].name}
                             </span>
@@ -301,13 +301,13 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[4].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[4].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
                 {topTen[5] && (
                     <Link to={`/city/${topTen[5].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                                     <span className="min-w-0">
                                         <span className="block truncate">6. {topTen[5].name}
                                         </span>
@@ -322,13 +322,13 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                                 topTen[5].score >= 70 ? "text-success" :
                                                     "text-warning"
                                         }`}>{topTen[5].score}</span>
-                                        <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                                        <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                                     </span>
                     </Link>
                 )}
                 {topTen[6] && (
                     <Link to={`/city/${topTen[6].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">7. {topTen[6].name}
                                 </span>
@@ -343,14 +343,14 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                         topTen[6].score >= 70 ? "text-success" :
                                             "text-warning"
                                 }`}>{topTen[6].score}</span>
-                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                                <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                             </span>
                     </Link>
                 )}
 
                 {topTen[7] && (
                     <Link to={`/city/${topTen[7].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">8. {topTen[7].name}
                                 </span>
@@ -365,7 +365,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[7].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[7].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
@@ -374,7 +374,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
 
                  {topTen[8] && (
                     <Link to={`/city/${topTen[8].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">9. {topTen[8].name}
                                 </span>
@@ -389,13 +389,13 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[8].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[8].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}
                 {topTen[9] && (
                     <Link to={`/city/${topTen[9].place_ID}`}
-                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary">
+                          className="group flex items-center justify-between gap-3 border-b border-border py-2 text-sm text-text-primary transition duration-300 ease-in-out hover:text-primary">
                             <span className="min-w-0">
                                 <span className="block truncate">10. {topTen[9].name}
                                 </span>
@@ -410,7 +410,7 @@ function TopCitiesNational( {metroId, onMetroClick} ) {
                                     topTen[9].score >= 70 ? "text-success" :
                                         "text-warning"
                             }`}>{topTen[9].score}</span>
-                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 group-hover:translate-x-1" />
+                            <MoveRight className="h-4 w-4 text-primary transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
                         </span>
                     </Link>
                 )}

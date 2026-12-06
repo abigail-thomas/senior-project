@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { getCityCosts } from "../utils/api";
 import useFavorites from "../hooks/useFavorites";
@@ -18,6 +18,13 @@ function ViewDetails() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [searchParams, setSearchParams] = useSearchParams();
+
+    const updateAverageRating = useCallback((reviewedPlaceId, averageRating) => {
+        setResults(current => {
+            if (current?.location.placeId !== reviewedPlaceId || current.location.averageRating === averageRating) return current;
+            return { ...current, location: { ...current.location, averageRating } };
+        });
+    }, []);
 
     function setActiveTab(tab) {
         const nextParams = new URLSearchParams(searchParams);
@@ -111,9 +118,9 @@ function ViewDetails() {
                                 className="mt-1.5 h-6 w-6 shrink-0"
                                 aria-hidden="true"
                             />
-                            <h1 className="min-w-0 break-words text-3xl!">
+                            <h2 className="min-w-0 break-words">
                                 {results.location.city}, {results.location.state}
-                            </h1>
+                            </h2>
                         </div>
 
 
@@ -140,10 +147,9 @@ function ViewDetails() {
                                     ? "Toggle favorite city"
                                     : "Sign in to save favorite cities"
                             }
-                            className="shrink-0 rounded-full p-3 text-[#EF4444] transition hover:bg-[#EF4444]/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                            className="shrink-0 rounded-full p-3 text-danger transition duration-200 hover:bg-danger/10 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                         >
-                            <Heart
-                                size={25}
+                            <Heart className="h-6 w-6"
                                 fill={isFavorite ? "currentColor" : "none"}
                                 aria-hidden="true"
                             />
@@ -180,6 +186,12 @@ function ViewDetails() {
                     </p>
                 )}
 
+                {Number.isFinite(results.location.averageRating) && (
+                    <p className="mt-1 pl-8 text-xs text-text-secondary">
+                        Average Review Rating: {results.location.averageRating.toFixed(1)}
+                    </p>
+                )}
+
                 {(favoritesError || mutationError) && (
                     <p role="alert" className="mt-2 pl-8 text-sm text-danger!">
                         {favoritesError || mutationError}
@@ -190,20 +202,20 @@ function ViewDetails() {
             { /* tabs */ }
             <div className="mx-auto max-w-7xl mb-6 pl-8 flex gap-4 border-b border-border">
                 <button type="button" onClick={() => setActiveTab("overview")}
-                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "overview"
                             ? "border-b-2 !border-primary text-text-primary"
-                            : "border-transparent text-text-secondary"
+                            : "border-transparent text-text-secondary hover:text-text-primary"
                         }`}>
                     Overview
                 </button>
 
                 {canCompare && (
                     <button type="button" onClick={() => setActiveTab("comparison")}
-                            className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                            className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "comparison"
                                 ? "border-b-2 !border-primary text-text-primary"
-                                : "border-transparent text-text-secondary "
+                                : "border-transparent text-text-secondary hover:text-text-primary"
                             }`}>
                         Comparison
                     </button>
@@ -211,10 +223,10 @@ function ViewDetails() {
 
                 <button type="button" onClick={() => setActiveTab("reviews")}
                         aria-pressed={activeTab === "reviews"}
-                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-300 ease-in-out
+                        className={`cursor-pointer px-1 pb-1 text-sm font-medium transition duration-200 ease-in-out
                             ${activeTab === "reviews"
                             ? "border-b-2 !border-primary text-text-primary"
-                            : "border-transparent text-text-secondary"
+                            : "border-transparent text-text-secondary hover:text-text-primary"
                         }`}>
                     Reviews
                 </button>
@@ -232,7 +244,8 @@ function ViewDetails() {
                 )}
 
                 {activeTab === "reviews" && (
-                    <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city} />
+                    <ReviewsTab key={placeId} placeId={placeId} cityName={results.location.city}
+                        onAverageRatingChange={updateAverageRating} />
                 )}
             </div>
 

@@ -39,7 +39,7 @@ function AmountTooltip({ children, description }) {
     <span className="relative block">
       <button
         type="button"
-        className="cursor-help text-left focus-visible:outline-2 focus-visible:outline-primary"
+        className="cursor-help text-left"
         aria-describedby={id}
         onPointerEnter={event => {
           if (event.pointerType === 'mouse') setVisible(true);
@@ -62,7 +62,7 @@ function AmountTooltip({ children, description }) {
         id={id}
         role="tooltip"
         className={visible
-          ? 'pointer-events-none absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-borders bg-card px-3 py-2 text-left text-xs leading-snug font-medium text-text-primary shadow-lg sm:text-sm'
+          ? 'pointer-events-none absolute inset-x-0 bottom-full z-20 mb-2 rounded-xl border border-border bg-white px-3 py-2 text-left text-xs leading-snug font-medium text-text-primary shadow-lg sm:text-sm'
           : 'sr-only'}
       >
         {description}
@@ -151,23 +151,23 @@ function DashboardPage({ username }) {
   ];
 
   return (
-    <main className="min-h-screen bg-bg px-5 py-10 sm:px-6 lg:py-14">
-      <div className="mx-auto max-w-6xl space-y-10">
+    <main className="min-h-screen bg-bg px-6 py-12">
+      <div className="mx-auto max-w-7xl space-y-10">
         <header className="flex flex-wrap items-end justify-between gap-5">
           <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.18em] text-secondary">Your dashboard</p>
-            <h1>{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
-            <p className="mt-3">Your budget and the places you want to compare.</p>
+            <p className="uppercase-label">Your dashboard</p>
+            <h1 className="mt-2">{username ? `Welcome, ${username}` : 'Your cost of living overview'}</h1>
+            <p className="mt-2">Keep track of the cities you want to compare.</p>
           </div>
-          <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition hover:border-secondary hover:text-secondary">
-            <UserRound size={18} aria-hidden="true" /> Edit profile
+          <Link to="/profile" className="inline-flex items-center gap-2 rounded-xl border bg-white px-4 py-3 text-sm font-medium text-text-primary transition duration-300 ease-in-out hover:border-primary hover:text-primary">
+            <UserRound className="h-4 w-4" aria-hidden="true" /> Edit profile
           </Link>
         </header>
 
-        <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-2xl border bg-white ">
+        <section aria-labelledby="current-city-heading" className="max-sm:-mx-2 overflow-hidden rounded-xl border bg-white ">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b bg-primary/5 px-4 py-5 sm:px-8 sm:py-6">
             <div>
-              <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-primary"><MapPin size={17} aria-hidden="true" /> YOUR CURRENT CITY</div>
+              <div className="mb-2 flex items-center gap-1 text-sm font-semibold text-primary uppercase-label"><MapPin className="h-4 w-4 translate-y-[-0.05em]" aria-hidden="true" /> Your Current City</div>
               <h2 id="current-city-heading">{city ? `${city.name}, ${city.state} overview` : loading ? 'Loading city...' : 'City overview'}</h2>
               <p className="mt-2 hidden text-sm sm:block">Your saved profile alongside local housing and income figures.</p>
             </div>
@@ -200,7 +200,7 @@ function DashboardPage({ username }) {
               </div>
             </div>
             <aside className="rounded-xl border border-secondary/25 bg-secondary/5 p-5">
-              <TrendingUp className="mb-4 text-secondary" size={24} aria-hidden="true" />
+              <TrendingUp className="h-6 w-6 mb-4 text-secondary" aria-hidden="true" />
               <h3 className="text-xl">How do you compare?</h3>
               <div className="mt-5 space-y-4 border-t pt-4 text-sm">
                 <div>
@@ -218,7 +218,7 @@ function DashboardPage({ username }) {
               </div>
               {city.place_ID &&
                   <Link to={`/city/${city.place_ID}`}
-                        className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:text-secondary">
+                        className="group mt-5 inline-flex items-center gap-2 text-sm font-semibold text-primary transition duration-300 ease-in-out hover:text-secondary">
                     View city details
                 <MoveRight className="w-4 h-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1 hover:text-secondary" />
               </Link>}

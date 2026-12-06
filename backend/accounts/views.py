@@ -10,7 +10,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from .models import UserProfile, FavoriteCity, SavedBudget
 from rest_framework.authentication import TokenAuthentication
-from locations.models import City, city_average_rating
+from locations.models import City
 
 # Create your views here.
 User = get_user_model()
@@ -30,6 +30,39 @@ def register(request):
     email = request.data.get("email", "").strip()
     password = request.data.get("password", "")
 
+    if not username or not email or not password:
+        return Response(
+            {"step": "account", "error": "One or more account fields are missing."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if User.objects.filter(username=username).exists():
+        return Response(
+            {"step": "account", "error": "Username already exists."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if User.objects.filter(email=email).exists():
+        return Response(
+            {"step": "account", "error": "Email already exists."},
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    try:
+        validate_password(password)
+    except ValidationError as error:
+        return Response(
+            {
+                "step": "account",
+                "error": "Password does not meet the requirements.",
+                "details": error.messages
+            },
+            status=status.HTTP_400_BAD_REQUEST,
+        )
+
+    if request.query_params.get("validate_account") == "1":
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
     city_id = request.data.get("city_id")
     salary = request.data.get("salary")
 
@@ -44,38 +77,9 @@ def register(request):
     childcare_spend = money(request.data.get("childcare_spend"))
     other_spend = money(request.data.get("other_spend"))
 
-    if not username or not email or not password:
-        return Response(
-            {"error": "One or more account fields are missing."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
     if not city_id or salary is None or salary == "":
         return Response(
             {"error": "City and salary are required."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    if User.objects.filter(username=username).exists():
-        return Response(
-            {"error": "Username already exists."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    if User.objects.filter(email=email).exists():
-        return Response(
-            {"error": "Email already exists."},
-            status=status.HTTP_400_BAD_REQUEST,
-        )
-
-    try:
-        validate_password(password)
-    except ValidationError as error:
-        return Response(
-            {
-                "error": "Password does not meet the requirements.",
-                "details": error.messages
-            },
             status=status.HTTP_400_BAD_REQUEST,
         )
 
@@ -248,18 +252,13 @@ def profile(request):
 @permission_classes([IsAuthenticated])
 def favorites(request):
     # Only load favorites belonging to the signed-in user.
-    saved = (
-        FavoriteCity.objects.filter(user=request.user)
-        .select_related("city")
-        .annotate(average_rating=city_average_rating("city_id"))
-    )
+    saved = FavoriteCity.objects.filter(user=request.user).select_related("city")
     cities = []
     for favorite in saved:
         cities.append({
             "place_ID": favorite.city.place_ID,
             "name": favorite.city.name,
             "state": favorite.city.state,
-            "average_rating": favorite.average_rating,
         })
     return Response(cities)
 
