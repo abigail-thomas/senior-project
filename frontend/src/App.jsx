@@ -67,8 +67,12 @@ function App() {
           <Route
               path="/city/:placeId"
               element={
-                 <ViewDetails setDisplayName={setDisplayName} />
-             }
+
+                  isAuthenticated
+                  ?
+                  <ViewDetails setDisplayName={setDisplayName} />
+                  : <AuthPage setIsAuthenticated={setIsAuthenticated} setDisplayName={setDisplayName} />
+          }
           />
       </Routes>
 
